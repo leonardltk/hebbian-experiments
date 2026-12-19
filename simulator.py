@@ -205,6 +205,10 @@ async def launch(directory: Path, args):
 
 
 if __name__ == "__main__":
+    # Background shells can start Python with SIGINT ignored. Restore Ctrl-C so
+    # asyncio unwinds both child contexts when the workspace stop command runs.
+    signal.signal(signal.SIGINT, signal.default_int_handler)
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", default=8792, type=int)
     parser.add_argument(
