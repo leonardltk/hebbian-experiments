@@ -1,0 +1,94 @@
+{
+  "job": "1002e104-c9ea-4431-8d45-93c01db1f403",
+  "source_frames": 360,
+  "detected": 360,
+  "duration_s": 12.0,
+  "last_source_pts_s": 11.96666667,
+  "controller_samples": 611,
+  "max_sample_interval_ms": 33.37099999999893,
+  "model_check_max_mm": 0.00019806998080379773,
+  "admission_ms": 22.127,
+  "completed_s": 12.173492,
+  "final_joint_error_rad": 0.00947413582109946,
+  "travel_rad": [
+    0.8503388957403951,
+    0.16938079590540156,
+    0.32765573036309836,
+    0.2663152012790766,
+    0.5307636953254224
+  ],
+  "planar_rmse_mm": 21.817927452532338,
+  "planar_p95_mm": 35.48035997619973,
+  "planar_max_mm": 38.069162890094574,
+  "source_crossings": 9,
+  "matched": 9,
+  "extra_crossings": 0,
+  "timing_mae_ms": 154.61381298270416,
+  "timing_bias_ms": 154.61381298270416,
+  "timing_max_abs_ms": 237.5028869677056,
+  "crossings": [
+    {
+      "direction": "down",
+      "threshold_m": 0.21186756,
+      "source_s": 2.0617258980480893,
+      "measured_s": 2.195818406590689,
+      "error_ms": 134.09250854259992
+    },
+    {
+      "direction": "left",
+      "threshold_m": 0.00014042499999999958,
+      "source_s": 2.942460742142004,
+      "measured_s": 3.1166179501361633,
+      "error_ms": 174.15720799415934
+    },
+    {
+      "direction": "up",
+      "threshold_m": 0.21186756,
+      "source_s": 3.587848110147167,
+      "measured_s": 3.7473605797098646,
+      "error_ms": 159.5124695626975
+    },
+    {
+      "direction": "down",
+      "threshold_m": 0.21186756,
+      "source_s": 5.561150748622473,
+      "measured_s": 5.671713560601253,
+      "error_ms": 110.56281197878005
+    },
+    {
+      "direction": "right",
+      "threshold_m": 0.00014042499999999958,
+      "source_s": 6.000343379939446,
+      "measured_s": 6.168447373812533,
+      "error_ms": 168.1039938730873
+    },
+    {
+      "direction": "up",
+      "threshold_m": 0.21186756,
+      "source_s": 8.175330808693392,
+      "measured_s": 8.412833695661098,
+      "error_ms": 237.5028869677056
+    },
+    {
+      "direction": "left",
+      "threshold_m": 0.00014042499999999958,
+      "source_s": 9.05732865464513,
+      "measured_s": 9.243592802711555,
+      "error_ms": 186.26414806642623
+    },
+    {
+      "direction": "down",
+      "threshold_m": 0.21186756,
+      "source_s": 9.700344527705177,
+      "measured_s": 9.741485720263151,
+      "error_ms": 41.14119255797455
+    },
+    {
+      "direction": "up",
+      "threshold_m": 0.21186756,
+      "source_s": 11.60651493705444,
+      "measured_s": 11.786702034355347,
+      "error_ms": 180.187097300907
+    }
+  ]
+}

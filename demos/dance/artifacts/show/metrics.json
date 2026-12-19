@@ -1,0 +1,94 @@
+{
+  "job": "b25b59fb-dda7-4920-81b6-b3f82373fee8",
+  "source_frames": 360,
+  "detected": 360,
+  "duration_s": 12.0,
+  "last_source_pts_s": 11.96666667,
+  "controller_samples": 605,
+  "max_sample_interval_ms": 28.87100000000009,
+  "model_check_max_mm": 0.00019843884983431674,
+  "admission_ms": 8.032,
+  "completed_s": 12.063274,
+  "final_joint_error_rad": 0.009446729513990504,
+  "travel_rad": [
+    0.9103695497259476,
+    0.1873293287171709,
+    0.3601327969006634,
+    0.293447115174029,
+    0.5078198857120151
+  ],
+  "planar_rmse_mm": 11.144902355163739,
+  "planar_p95_mm": 21.984666995755035,
+  "planar_max_mm": 27.929705164108945,
+  "source_crossings": 9,
+  "matched": 9,
+  "extra_crossings": 0,
+  "timing_mae_ms": 33.81028643624563,
+  "timing_bias_ms": 12.125659854804491,
+  "timing_max_abs_ms": 72.75160535198522,
+  "crossings": [
+    {
+      "direction": "down",
+      "threshold_m": 0.21186756,
+      "source_s": 2.0617258980480893,
+      "measured_s": 1.988974292696104,
+      "error_ms": -72.75160535198522
+    },
+    {
+      "direction": "left",
+      "threshold_m": 0.00014042499999999958,
+      "source_s": 2.942460742142004,
+      "measured_s": 2.9604705311642,
+      "error_ms": 18.009789022196188
+    },
+    {
+      "direction": "up",
+      "threshold_m": 0.21186756,
+      "source_s": 3.587848110147167,
+      "measured_s": 3.6428329678972995,
+      "error_ms": 54.9848577501324
+    },
+    {
+      "direction": "down",
+      "threshold_m": 0.21186756,
+      "source_s": 5.561150748622473,
+      "measured_s": 5.5781794153389015,
+      "error_ms": 17.028666716428553
+    },
+    {
+      "direction": "right",
+      "threshold_m": 0.00014042499999999958,
+      "source_s": 6.000343379939446,
+      "measured_s": 6.071293853333828,
+      "error_ms": 70.95047339438221
+    },
+    {
+      "direction": "up",
+      "threshold_m": 0.21186756,
+      "source_s": 8.175330808693392,
+      "measured_s": 8.178127461689094,
+      "error_ms": 2.796652995701976
+    },
+    {
+      "direction": "left",
+      "threshold_m": 0.00014042499999999958,
+      "source_s": 9.05732865464513,
+      "measured_s": 9.07467141279467,
+      "error_ms": 17.34275814954067
+    },
+    {
+      "direction": "down",
+      "threshold_m": 0.21186756,
+      "source_s": 9.700344527705177,
+      "measured_s": 9.675515313440677,
+      "error_ms": -24.82921426449991
+    },
+    {
+      "direction": "up",
+      "threshold_m": 0.21186756,
+      "source_s": 11.60651493705444,
+      "measured_s": 11.632113497335784,
+      "error_ms": 25.598560281343552
+    }
+  ]
+}

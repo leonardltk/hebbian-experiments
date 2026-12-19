@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "transcript": "carrot and tomato and cucumber",
+  "requested": [
+    "carrot",
+    "tomato",
+    "cucumber"
+  ],
+  "excluded": [],
+  "clarify": "",
+  "enabled": true,
+  "jobs": [
+    "carrot",
+    "tomato",
+    "cucumber"
+  ],
+  "samples": 1018,
+  "sim_seconds": 20.34,
+  "unexpected": [],
+  "props": {
+    "tomato": {
+      "start_m": [
+        0.1301,
+        0.1126754
+      ],
+      "end_m": [
+        0.1907556,
+        0.0015364
+      ],
+      "delta_mm": 126.614,
+      "max_delta_mm": 126.615,
+      "contact_samples": 79,
+      "plate_samples_last_10": 10,
+      "plate_distance_mm": 38.11,
+      "drift_last_10_mm": 0.001,
+      "plated": true,
+      "ok": true
+    },
+    "cucumber": {
+      "start_m": [
+        0.1584236,
+        0.1476436
+      ],
+      "end_m": [
+        0.2350069,
+        0.0014314
+      ],
+      "delta_mm": 165.055,
+      "max_delta_mm": 165.056,
+      "contact_samples": 79,
+      "plate_samples_last_10": 10,
+      "plate_distance_mm": 6.34,
+      "drift_last_10_mm": 0.0,
+      "plated": true,
+      "ok": true
+    },
+    "carrot": {
+      "start_m": [
+        0.1867471,
+        0.1826119
+      ],
+      "end_m": [
+        0.2823832,
+        0.0013947
+      ],
+      "delta_mm": 204.905,
+      "max_delta_mm": 204.906,
+      "contact_samples": 78,
+      "plate_samples_last_10": 10,
+      "plate_distance_mm": 53.57,
+      "drift_last_10_mm": 0.002,
+      "plated": true,
+      "ok": true
+    }
+  }
+}

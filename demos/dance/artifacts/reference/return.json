@@ -1,0 +1,135 @@
+{
+  "arms": [
+    "arm"
+  ],
+  "compilation_id": "1e98498db1cd004560befeea046f39d43e7f9b0f0db787f485b8fe26d29f61f5",
+  "continuation": null,
+  "id": "3cf5511a-1b46-4bb0-a9db-45c840f4f134",
+  "phase": {
+    "state": "completed"
+  },
+  "requested_steps": [
+    {
+      "arms": {
+        "arm": {
+          "at_seconds": null,
+          "goal": {
+            "joints": [
+              0.07891966541281548,
+              -1.6297870492490552,
+              1.5385190574005267,
+              1.2591465489242029,
+              -1.5376140364109376
+            ],
+            "kind": "joints"
+          },
+          "gripper_opening": null,
+          "kind": "move",
+          "max_joint_acceleration": null,
+          "max_joint_jerk": null,
+          "max_joint_speed": 0.75,
+          "waypoints": []
+        }
+      }
+    }
+  ],
+  "steps": [
+    [
+      {
+        "arm": "arm",
+        "record": {
+          "accepted_unix_nano": "1797698472530964000",
+          "checkpoints": [
+            {
+              "destination_position": null,
+              "destination_quaternion": null,
+              "label": "waypoint_0",
+              "measured_joints": [
+                0.07733822919447264,
+                -1.6319484326270142,
+                1.540369534650502,
+                1.2519104940368235,
+                -1.5289548173141103
+              ]
+            }
+          ],
+          "command": {
+            "destination_joints": [
+              0.07891966541281548,
+              -1.6297870492490552,
+              1.5385190574005267,
+              1.2591465489242029,
+              -1.5376140364109376
+            ],
+            "destination_position": null,
+            "destination_quaternion": null,
+            "effective_motion_limits": {
+              "max_joint_acceleration": 5.0,
+              "max_joint_jerk": 80.0,
+              "max_joint_speed": 0.75
+            },
+            "group_id": null,
+            "joint_speed": 0.75,
+            "kind": "move",
+            "path_limited": null,
+            "pose_limited": null
+          },
+          "command_id": "6b26b39a00000004",
+          "label": "move_to_joints",
+          "phase": {
+            "achieved": {
+              "joint_error_radians": 0.008659219096827098,
+              "joint_errors_radians": [
+                0.0015814362183428354,
+                0.002161383377959014,
+                0.001850477249975224,
+                0.007236054887379328,
+                0.008659219096827098
+              ],
+              "joints": [
+                0.07733822919447264,
+                -1.6319484326270142,
+                1.540369534650502,
+                1.2519104940368235,
+                -1.5289548173141103
+              ],
+              "orientation": {
+                "approach": [
+                  0.3978,
+                  -0.0308,
+                  -0.9169
+                ],
+                "goal": null,
+                "jaw_yaw_radians": 1.4796529741100064,
+                "jaw_yaw_reference": "world_x",
+                "radians_from_down": 0.4104710131298371
+              },
+              "orientation_error_radians": null,
+              "position": [
+                0.15645099513403907,
+                -0.008517964901179887,
+                0.0016771774500287109
+              ],
+              "position_error_meters": null,
+              "quaternion": [
+                0.7207793032340516,
+                0.6625282495569872,
+                0.13894028865400967,
+                0.1490943015582083
+              ],
+              "sampled_at": 1797698474.894157
+            },
+            "completion": {
+              "detail": "Final joint error 0.0087 rad",
+              "finished_unix_nano": "1797698474894157000",
+              "gripper": null,
+              "outcome": "completed"
+            },
+            "kind": "finished"
+          },
+          "trace_context": null
+        }
+      }
+    ]
+  ]
+}

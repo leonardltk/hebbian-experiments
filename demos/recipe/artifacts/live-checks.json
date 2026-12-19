@@ -1,0 +1,482 @@
+[
+  {
+    "order": [
+      "RICE",
+      "NORI",
+      "TUNA"
+    ],
+    "xyz_sha256": "e40fbe8d07f4d8e9da271af7c0dbc993fe6771e8e8d2ea8148a5872a21bf9f34",
+    "pass": true,
+    "stdout": [
+      "Read RICE NORI TUNA",
+      "21 measured strokes. Simulated stack from bottom to top RICE / NORI / TUNA",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "RICE",
+      "NORI",
+      "TUNA"
+    ]
+  },
+  {
+    "order": [
+      "RICE",
+      "NORI",
+      "EGG"
+    ],
+    "xyz_sha256": "7ae4ce07d24f3749819f523df2fd39522743b6c6ef362ed422360f0ffcf25c3c",
+    "pass": true,
+    "stdout": [
+      "Read RICE NORI EGG",
+      "19 measured strokes. Simulated stack from bottom to top RICE / NORI / EGG",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "RICE",
+      "NORI",
+      "EGG"
+    ]
+  },
+  {
+    "order": [
+      "RICE",
+      "TUNA",
+      "NORI"
+    ],
+    "xyz_sha256": "77d19e71b6dd75c97a66bb9a80d84376e890050dbe7e7a5ef6412a3015c0a6f9",
+    "pass": true,
+    "stdout": [
+      "Read RICE TUNA NORI",
+      "21 measured strokes. Simulated stack from bottom to top RICE / TUNA / NORI",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "RICE",
+      "TUNA",
+      "NORI"
+    ]
+  },
+  {
+    "order": [
+      "RICE",
+      "TUNA",
+      "EGG"
+    ],
+    "xyz_sha256": "3960feca86a102e88ac99fbeeb34b0a892f38ba80947fc719164a7ca6d177fd7",
+    "pass": true,
+    "stdout": [
+      "Read RICE TUNA EGG",
+      "18 measured strokes. Simulated stack from bottom to top RICE / TUNA / EGG",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "RICE",
+      "TUNA",
+      "EGG"
+    ]
+  },
+  {
+    "order": [
+      "RICE",
+      "EGG",
+      "NORI"
+    ],
+    "xyz_sha256": "88f2a19ce14e67e974b4719cb19582da55dddff66d1615f4e4a454a04560236c",
+    "pass": true,
+    "stdout": [
+      "Read RICE EGG NORI",
+      "19 measured strokes. Simulated stack from bottom to top RICE / EGG / NORI",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "RICE",
+      "EGG",
+      "NORI"
+    ]
+  },
+  {
+    "order": [
+      "RICE",
+      "EGG",
+      "TUNA"
+    ],
+    "xyz_sha256": "233cc38d7b5ae9f3d43e9f4711998d17b4227883c8d4701461730afa1de92ec3",
+    "pass": true,
+    "stdout": [
+      "Read RICE EGG TUNA",
+      "18 measured strokes. Simulated stack from bottom to top RICE / EGG / TUNA",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "RICE",
+      "EGG",
+      "TUNA"
+    ]
+  },
+  {
+    "order": [
+      "NORI",
+      "RICE",
+      "TUNA"
+    ],
+    "xyz_sha256": "033552d0d04d821e90c1fe6d6608ebf39b2a81d6b05e8d0aa4948e9250d913eb",
+    "pass": true,
+    "stdout": [
+      "Read NORI RICE TUNA",
+      "21 measured strokes. Simulated stack from bottom to top NORI / RICE / TUNA",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "NORI",
+      "RICE",
+      "TUNA"
+    ]
+  },
+  {
+    "order": [
+      "NORI",
+      "RICE",
+      "EGG"
+    ],
+    "xyz_sha256": "d22266e052bf6e0ba9a720a7e5f4205f43358e03c85804cdbf626ccaf1548bad",
+    "pass": true,
+    "stdout": [
+      "Read NORI RICE EGG",
+      "19 measured strokes. Simulated stack from bottom to top NORI / RICE / EGG",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "NORI",
+      "RICE",
+      "EGG"
+    ]
+  },
+  {
+    "order": [
+      "NORI",
+      "TUNA",
+      "RICE"
+    ],
+    "xyz_sha256": "628fd5912736978af161912f42389a6ddabda0a142798860c6c0966d25d5905c",
+    "pass": true,
+    "stdout": [
+      "Read NORI TUNA RICE",
+      "21 measured strokes. Simulated stack from bottom to top NORI / TUNA / RICE",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "NORI",
+      "TUNA",
+      "RICE"
+    ]
+  },
+  {
+    "order": [
+      "NORI",
+      "TUNA",
+      "EGG"
+    ],
+    "xyz_sha256": "bcbfd31bc405a1094a21afb61c77c2a375213daee5fb9f94523f2c99ad33f33a",
+    "pass": true,
+    "stdout": [
+      "Read NORI TUNA EGG",
+      "17 measured strokes. Simulated stack from bottom to top NORI / TUNA / EGG",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "NORI",
+      "TUNA",
+      "EGG"
+    ]
+  },
+  {
+    "order": [
+      "NORI",
+      "EGG",
+      "RICE"
+    ],
+    "xyz_sha256": "251f1c1b6aa7e21813de36174114901e9d61ca2943b0176eb2e03ad2169064c9",
+    "pass": true,
+    "stdout": [
+      "Read NORI EGG RICE",
+      "19 measured strokes. Simulated stack from bottom to top NORI / EGG / RICE",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "NORI",
+      "EGG",
+      "RICE"
+    ]
+  },
+  {
+    "order": [
+      "NORI",
+      "EGG",
+      "TUNA"
+    ],
+    "xyz_sha256": "f0139fb975f740fa97dc8fc165a84a757226eb6891ace645f19d4ef4900dbcab",
+    "pass": true,
+    "stdout": [
+      "Read NORI EGG TUNA",
+      "17 measured strokes. Simulated stack from bottom to top NORI / EGG / TUNA",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "NORI",
+      "EGG",
+      "TUNA"
+    ]
+  },
+  {
+    "order": [
+      "TUNA",
+      "RICE",
+      "NORI"
+    ],
+    "xyz_sha256": "65b1a04ab9984d81b1791e8632d46fff28599658bbe1c8bad738666e362a162f",
+    "pass": true,
+    "stdout": [
+      "Read TUNA RICE NORI",
+      "21 measured strokes. Simulated stack from bottom to top TUNA / RICE / NORI",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "TUNA",
+      "RICE",
+      "NORI"
+    ]
+  },
+  {
+    "order": [
+      "TUNA",
+      "RICE",
+      "EGG"
+    ],
+    "xyz_sha256": "fd91db5b6bbfa09426e2d304df07f3fdc8913937efbfbe8250621d00e36dbbdf",
+    "pass": true,
+    "stdout": [
+      "Read TUNA RICE EGG",
+      "18 measured strokes. Simulated stack from bottom to top TUNA / RICE / EGG",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "TUNA",
+      "RICE",
+      "EGG"
+    ]
+  },
+  {
+    "order": [
+      "TUNA",
+      "NORI",
+      "RICE"
+    ],
+    "xyz_sha256": "753b2a720567afe23f1bf9fb5c9f9d2d9a9c8e628d366678bb52b014b1793e30",
+    "pass": true,
+    "stdout": [
+      "Read TUNA NORI RICE",
+      "21 measured strokes. Simulated stack from bottom to top TUNA / NORI / RICE",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "TUNA",
+      "NORI",
+      "RICE"
+    ]
+  },
+  {
+    "order": [
+      "TUNA",
+      "NORI",
+      "EGG"
+    ],
+    "xyz_sha256": "04719dd5fed10dca03a014f36146a2a313de06e1f2acdeb724df6ba495f0a647",
+    "pass": true,
+    "stdout": [
+      "Read TUNA NORI EGG",
+      "17 measured strokes. Simulated stack from bottom to top TUNA / NORI / EGG",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "TUNA",
+      "NORI",
+      "EGG"
+    ]
+  },
+  {
+    "order": [
+      "TUNA",
+      "EGG",
+      "RICE"
+    ],
+    "xyz_sha256": "5e2a3a8cfdd54a56c601a68331408bb9d8491238d55f62055f9ad003b21dc1b3",
+    "pass": true,
+    "stdout": [
+      "Read TUNA EGG RICE",
+      "18 measured strokes. Simulated stack from bottom to top TUNA / EGG / RICE",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "TUNA",
+      "EGG",
+      "RICE"
+    ]
+  },
+  {
+    "order": [
+      "TUNA",
+      "EGG",
+      "NORI"
+    ],
+    "xyz_sha256": "46e6d239a8dabd2b0902ed6f27ceb37d17abbfaf1d74356f33979433a02ee001",
+    "pass": true,
+    "stdout": [
+      "Read TUNA EGG NORI",
+      "17 measured strokes. Simulated stack from bottom to top TUNA / EGG / NORI",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "TUNA",
+      "EGG",
+      "NORI"
+    ]
+  },
+  {
+    "order": [
+      "EGG",
+      "RICE",
+      "NORI"
+    ],
+    "xyz_sha256": "a1d84b8e858970a5bbcfdfddc8526c470563def6fcf2a448c494223ea5824b14",
+    "pass": true,
+    "stdout": [
+      "Read EGG RICE NORI",
+      "19 measured strokes. Simulated stack from bottom to top EGG / RICE / NORI",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "EGG",
+      "RICE",
+      "NORI"
+    ]
+  },
+  {
+    "order": [
+      "EGG",
+      "RICE",
+      "TUNA"
+    ],
+    "xyz_sha256": "4037ecbb67ce77293def3b9da736e233e2d862ee0c4ffb8d815046a164e4325e",
+    "pass": true,
+    "stdout": [
+      "Read EGG RICE TUNA",
+      "18 measured strokes. Simulated stack from bottom to top EGG / RICE / TUNA",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "EGG",
+      "RICE",
+      "TUNA"
+    ]
+  },
+  {
+    "order": [
+      "EGG",
+      "NORI",
+      "RICE"
+    ],
+    "xyz_sha256": "429d66654be24b61fd5f3df4ffc5acf542ef6c77054d58b111bd651bc66e2a31",
+    "pass": true,
+    "stdout": [
+      "Read EGG NORI RICE",
+      "19 measured strokes. Simulated stack from bottom to top EGG / NORI / RICE",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "EGG",
+      "NORI",
+      "RICE"
+    ]
+  },
+  {
+    "order": [
+      "EGG",
+      "NORI",
+      "TUNA"
+    ],
+    "xyz_sha256": "86c1e13552d275c43a7c0f66c3cd1f32dedd371c73523a47b2f0b21301d319eb",
+    "pass": true,
+    "stdout": [
+      "Read EGG NORI TUNA",
+      "17 measured strokes. Simulated stack from bottom to top EGG / NORI / TUNA",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "EGG",
+      "NORI",
+      "TUNA"
+    ]
+  },
+  {
+    "order": [
+      "EGG",
+      "TUNA",
+      "RICE"
+    ],
+    "xyz_sha256": "b2641b0bdc0da8b3a333f52e029872b6643d23f78a388ef3c7fc0aa61b9f976f",
+    "pass": true,
+    "stdout": [
+      "Read EGG TUNA RICE",
+      "18 measured strokes. Simulated stack from bottom to top EGG / TUNA / RICE",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "EGG",
+      "TUNA",
+      "RICE"
+    ]
+  },
+  {
+    "order": [
+      "EGG",
+      "TUNA",
+      "NORI"
+    ],
+    "xyz_sha256": "a53416958a77154a0133fb9bc93e70b115fad47d0e06512068cc2d1dc9fa2587",
+    "pass": true,
+    "stdout": [
+      "Read EGG TUNA NORI",
+      "17 measured strokes. Simulated stack from bottom to top EGG / TUNA / NORI",
+      "PASS. All three free blocks lifted, carried and supported in order."
+    ],
+    "stderr": [],
+    "observed": [
+      "EGG",
+      "TUNA",
+      "NORI"
+    ]
+  }
+]

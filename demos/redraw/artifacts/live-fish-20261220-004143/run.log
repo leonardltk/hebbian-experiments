@@ -1,0 +1,14 @@
+37 moves, 106 joint targets
+2026-12-19T16:41:58.760669Z  INFO hebbian_rua_server::serve: Simulator plant sockets are ready socket_directory=/tmp/redraw-iexv2sx_/run arms=["arm"]
+2026-12-19T16:41:59.135466Z  INFO hebbian_rua_server::media: Media HTTP endpoint address=127.0.0.1:19223
+2026-12-19T16:41:59.135630Z  INFO hebbian_rua_server::run::fleet: Started controller controller="main"
+HTTP on http://127.0.0.1:19123
+2026-12-19T16:41:59.316424Z  INFO hebbian_rua_server::controller_backend::setup: Waiting for the simulator to connect arm="arm"
+Simulator socket ready at /tmp/redraw-iexv2sx_/run
+READY http://127.0.0.1:19123 so101-mujoco [-2.2212521609092657e-13, -0.5999999999990151, 0.5999999999995014, 1.0000000000000513, 1.15707814181066e-14]
+Verified {'profile': 'so101-mujoco', 'arm': 'arm', 'joints': ['shoulder_pan', 'shoulder_lift', 'elbow_flex', 'wrist_flex', 'wrist_roll'], 'driver': 'sim_plant', 'before': [-1.1354478125424717e-13, -0.5999999999988833, 0.5999999999994351, 1.000000000000061, 1.8776245165435454e-14], 'stamps': ['1797698520329074000', '1797698520533565000']}
+Job {'state': 'completed'}
+sim_overview (640, 480) 31738 bytes
+sim_wrist (640, 480) 28007 bytes
+2026-12-19T16:42:40.135489Z  WARN hebbian_rua_server::controller_supervisor: Controller connection ended group=Some("main") error=code: 'Unknown error', message: "h2 protocol error: error reading a body from connection", source: Error { inner: Status { code: Unknown, message: "h2 protocol error: error reading a body from connection", source: Some(hyper::Error(Body, Error { kind: Io(Custom { kind: BrokenPipe, error: "stream closed because of a broken pipe" }) })) } }
+2026-12-19T16:42:40.135561Z  WARN hebbian_rua_server::controller_supervisor: Motor controller unavailable reason=Controller connection ended: code: 'Unknown error', message: "h2 protocol error: error reading a body from connection", source: Error { inner: Status { code: Unknown, message: "h2 protocol error: error reading a body from connection", source: Some(hyper::Error(Body, Error { kind: Io(Custom { kind: BrokenPipe, error: "stream closed because of a broken pipe" }) })) } }

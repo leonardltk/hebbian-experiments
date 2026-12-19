@@ -1,0 +1,18 @@
+open grip 0.517 hand [156.8  10.2  66.6] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+descend grip 0.519 hand [156.5  10.2  22.6] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+pinch grip 0.267 hand [156.6   9.3  22.5] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('tab', 'arm_moving_jaw_so101_v1_link'), ('tab', 'arm_gripper_link'), ('board', 'lid')}
+arc00 grip 0.267 hand [160.9   9.2  45.6] tab [156.9   0.   54.4] deg [ 6.9 10. ] fill [274.   0.  52.] contacts {('rice', 'base'), ('base', 'side'), ('tab', 'arm_moving_jaw_so101_v1_link'), ('tab', 'arm_gripper_link')}
+arc01 grip 0.267 hand [173.6   9.2  73.9] tab [169.9   0.   82.4] deg [16.7 23.6] fill [274.   0.  52.] contacts {('rice', 'base'), ('base', 'side'), ('tab', 'arm_moving_jaw_so101_v1_link'), ('tab', 'arm_gripper_link')}
+arc02 grip 0.207 hand [192.8   9.9  97.8] tab [159.1   0.   56.3] deg [-0.  22.9] fill [274.   0.  52.] contacts {('rice', 'base')}
+arc03 grip 0.01 hand [216.9  10.5 112.9] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+arc04 grip 0.001 hand [242.7  10.5 120.4] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+arc05 grip 0.001 hand [264.5  10.5 121.2] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+arc06 grip 0.001 hand [283.   10.5 117.3] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+arc07 grip 0.001 hand [296.2  10.5 108.9] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+arc08 grip 0.001 hand [309.8  10.5  93.2] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+arc09 grip 0.001 hand [317.   10.5  73.6] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+arc10 grip 0.001 hand [318.5  10.5  63.4] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+release grip 0.437 hand [318.9  10.6  63.7] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+clear grip 0.519 hand [319.6  10.6 123.7] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+park grip 0.519 hand [227.   10.  126.6] tab [154.   0.  32.] deg [-0.  -0.1] fill [274.   0.  52.] contacts {('rice', 'base'), ('board', 'lid')}
+0.01 0.01 bilateral 1.8760000000000001 deg [-0.  -0.1] fill [274.   0.  52.]

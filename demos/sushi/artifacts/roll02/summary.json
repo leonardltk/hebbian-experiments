@@ -1,0 +1,36 @@
+{
+  "passed": false,
+  "tests": {
+    "rolled_first": true,
+    "no_later_push": true,
+    "started_flat": true,
+    "held_through_fold": true,
+    "crossed": true,
+    "folded": true,
+    "filling_between_panels": true,
+    "released_and_stable": false,
+    "no_other_arm_contacts": true
+  },
+  "pre_grasp_delta_x_mm": -28.082,
+  "pre_grasp_turn_y_deg": -94.67,
+  "samples": 1166,
+  "seconds": 23.3,
+  "max_dt": 0.02,
+  "longest_bilateral_s": 7.98,
+  "grip_intervals": 1,
+  "held_lift_mm": 97.4,
+  "held_bend_deg": 180.75,
+  "tab_travel_x_mm": 159.29,
+  "hinge_deg": [
+    88.98,
+    91.46
+  ],
+  "bend_deg": 180.44,
+  "final_800ms_tab_drift_mm": 0.002,
+  "filling_delta_mm": [
+    -26.544,
+    0.212,
+    0.055
+  ],
+  "filling_turn_y_deg": -89.53
+}

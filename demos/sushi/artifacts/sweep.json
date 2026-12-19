@@ -1,0 +1,576 @@
+[
+  {
+    "offset_error_mm": 0,
+    "filling_error_mm": 0,
+    "hinge_gap_mm": 4.0,
+    "passed": true,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": true,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -28.22,
+    "pre_grasp_turn_y_deg": -94.95,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 7.06,
+    "grip_intervals": 1,
+    "held_lift_mm": 97.83,
+    "grip_start_deg": -0.09,
+    "held_bend_deg": 180.68,
+    "tab_travel_x_mm": 160.06,
+    "hinge_deg": [
+      90.09,
+      90.39
+    ],
+    "bend_deg": 180.49,
+    "final_800ms_min_clearance_mm": 74.24,
+    "final_800ms_tab_drift_mm": 0.002,
+    "filling_delta_mm": [
+      -26.977,
+      0.735,
+      0.054
+    ],
+    "filling_turn_y_deg": -90.74
+  },
+  {
+    "offset_error_mm": -6,
+    "filling_error_mm": 0,
+    "hinge_gap_mm": 4.0,
+    "passed": false,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": false,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -28.22,
+    "pre_grasp_turn_y_deg": -94.95,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 0.4,
+    "grip_intervals": 2,
+    "held_lift_mm": 0,
+    "grip_start_deg": -0.55,
+    "held_bend_deg": -0.28,
+    "tab_travel_x_mm": 151.63,
+    "hinge_deg": [
+      77.96,
+      100.48
+    ],
+    "bend_deg": 178.44,
+    "final_800ms_min_clearance_mm": 68.16,
+    "final_800ms_tab_drift_mm": 0.041,
+    "filling_delta_mm": [
+      -32.958,
+      0.699,
+      0.055
+    ],
+    "filling_turn_y_deg": -111.86
+  },
+  {
+    "offset_error_mm": -2,
+    "filling_error_mm": 0,
+    "hinge_gap_mm": 4.0,
+    "passed": false,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": false,
+      "crossed": false,
+      "folded": false,
+      "filling_between_panels": false,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -28.22,
+    "pre_grasp_turn_y_deg": -94.95,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 0.54,
+    "grip_intervals": 2,
+    "held_lift_mm": 0.17,
+    "grip_start_deg": -0.57,
+    "held_bend_deg": 0.04,
+    "tab_travel_x_mm": -0.0,
+    "hinge_deg": [
+      -0.05,
+      -0.06
+    ],
+    "bend_deg": -0.1,
+    "final_800ms_min_clearance_mm": 119.67,
+    "final_800ms_tab_drift_mm": 0.0,
+    "filling_delta_mm": [
+      -28.22,
+      0.732,
+      0.077
+    ],
+    "filling_turn_y_deg": -94.95
+  },
+  {
+    "offset_error_mm": -1,
+    "filling_error_mm": 0,
+    "hinge_gap_mm": 4.0,
+    "passed": true,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": true,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -28.22,
+    "pre_grasp_turn_y_deg": -94.95,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 7.08,
+    "grip_intervals": 1,
+    "held_lift_mm": 96.93,
+    "grip_start_deg": -0.16,
+    "held_bend_deg": 180.92,
+    "tab_travel_x_mm": 161.89,
+    "hinge_deg": [
+      92.71,
+      87.71
+    ],
+    "bend_deg": 180.41,
+    "final_800ms_min_clearance_mm": 75.06,
+    "final_800ms_tab_drift_mm": 0.002,
+    "filling_delta_mm": [
+      -26.736,
+      0.736,
+      0.052
+    ],
+    "filling_turn_y_deg": -90.02
+  },
+  {
+    "offset_error_mm": -0.5,
+    "filling_error_mm": 0,
+    "hinge_gap_mm": 4.0,
+    "passed": true,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": true,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -28.22,
+    "pre_grasp_turn_y_deg": -94.95,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 7.08,
+    "grip_intervals": 1,
+    "held_lift_mm": 97.94,
+    "grip_start_deg": -0.08,
+    "held_bend_deg": 180.63,
+    "tab_travel_x_mm": 162.61,
+    "hinge_deg": [
+      93.75,
+      86.57
+    ],
+    "bend_deg": 180.32,
+    "final_800ms_min_clearance_mm": 75.51,
+    "final_800ms_tab_drift_mm": 0.004,
+    "filling_delta_mm": [
+      -26.904,
+      0.736,
+      0.051
+    ],
+    "filling_turn_y_deg": -90.47
+  },
+  {
+    "offset_error_mm": 0.5,
+    "filling_error_mm": 0,
+    "hinge_gap_mm": 4.0,
+    "passed": true,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": true,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -28.22,
+    "pre_grasp_turn_y_deg": -94.95,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 6.4,
+    "grip_intervals": 2,
+    "held_lift_mm": 97.14,
+    "grip_start_deg": 7.08,
+    "held_bend_deg": 180.79,
+    "tab_travel_x_mm": 159.14,
+    "hinge_deg": [
+      88.77,
+      91.67
+    ],
+    "bend_deg": 180.44,
+    "final_800ms_min_clearance_mm": 73.8,
+    "final_800ms_tab_drift_mm": 0.002,
+    "filling_delta_mm": [
+      -26.847,
+      0.734,
+      0.054
+    ],
+    "filling_turn_y_deg": -90.42
+  },
+  {
+    "offset_error_mm": 1,
+    "filling_error_mm": 0,
+    "hinge_gap_mm": 4.0,
+    "passed": false,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": false,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -28.22,
+    "pre_grasp_turn_y_deg": -94.95,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 5.92,
+    "grip_intervals": 2,
+    "held_lift_mm": 98.38,
+    "grip_start_deg": 25.88,
+    "held_bend_deg": 180.42,
+    "tab_travel_x_mm": 160.52,
+    "hinge_deg": [
+      90.75,
+      89.76
+    ],
+    "bend_deg": 180.51,
+    "final_800ms_min_clearance_mm": 74.69,
+    "final_800ms_tab_drift_mm": 0.001,
+    "filling_delta_mm": [
+      -27.703,
+      0.735,
+      0.052
+    ],
+    "filling_turn_y_deg": -93.23
+  },
+  {
+    "offset_error_mm": 2,
+    "filling_error_mm": 0,
+    "hinge_gap_mm": 4.0,
+    "passed": false,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": false,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -28.22,
+    "pre_grasp_turn_y_deg": -94.95,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 4.32,
+    "grip_intervals": 1,
+    "held_lift_mm": 92.93,
+    "grip_start_deg": 68.39,
+    "held_bend_deg": 180.89,
+    "tab_travel_x_mm": 160.36,
+    "hinge_deg": [
+      90.52,
+      89.88
+    ],
+    "bend_deg": 180.4,
+    "final_800ms_min_clearance_mm": 74.7,
+    "final_800ms_tab_drift_mm": 0.002,
+    "filling_delta_mm": [
+      -23.04,
+      0.736,
+      0.057
+    ],
+    "filling_turn_y_deg": -78.1
+  },
+  {
+    "offset_error_mm": 6,
+    "filling_error_mm": 0,
+    "hinge_gap_mm": 4.0,
+    "passed": false,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": false,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -28.22,
+    "pre_grasp_turn_y_deg": -94.95,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 0.6,
+    "grip_intervals": 2,
+    "held_lift_mm": 39.45,
+    "grip_start_deg": 179.52,
+    "held_bend_deg": 180.13,
+    "tab_travel_x_mm": 160.12,
+    "hinge_deg": [
+      90.17,
+      90.19
+    ],
+    "bend_deg": 180.36,
+    "final_800ms_min_clearance_mm": 75.5,
+    "final_800ms_tab_drift_mm": 0.001,
+    "filling_delta_mm": [
+      -21.141,
+      0.74,
+      0.058
+    ],
+    "filling_turn_y_deg": -71.77
+  },
+  {
+    "offset_error_mm": 0,
+    "filling_error_mm": -4,
+    "hinge_gap_mm": 4.0,
+    "passed": true,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": true,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -25.493,
+    "pre_grasp_turn_y_deg": -85.42,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 7.06,
+    "grip_intervals": 1,
+    "held_lift_mm": 97.83,
+    "grip_start_deg": -0.09,
+    "held_bend_deg": 180.7,
+    "tab_travel_x_mm": 160.09,
+    "hinge_deg": [
+      90.14,
+      90.39
+    ],
+    "bend_deg": 180.52,
+    "final_800ms_min_clearance_mm": 74.29,
+    "final_800ms_tab_drift_mm": 0.002,
+    "filling_delta_mm": [
+      -24.253,
+      0.902,
+      0.052
+    ],
+    "filling_turn_y_deg": -81.23
+  },
+  {
+    "offset_error_mm": 0,
+    "filling_error_mm": -2,
+    "hinge_gap_mm": 4.0,
+    "passed": true,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": true,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -26.798,
+    "pre_grasp_turn_y_deg": -90.47,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 7.06,
+    "grip_intervals": 1,
+    "held_lift_mm": 97.83,
+    "grip_start_deg": -0.09,
+    "held_bend_deg": 180.69,
+    "tab_travel_x_mm": 160.07,
+    "hinge_deg": [
+      90.1,
+      90.4
+    ],
+    "bend_deg": 180.5,
+    "final_800ms_min_clearance_mm": 74.26,
+    "final_800ms_tab_drift_mm": 0.002,
+    "filling_delta_mm": [
+      -25.556,
+      0.828,
+      0.053
+    ],
+    "filling_turn_y_deg": -86.26
+  },
+  {
+    "offset_error_mm": 0,
+    "filling_error_mm": 2,
+    "hinge_gap_mm": 4.0,
+    "passed": true,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": true,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -29.585,
+    "pre_grasp_turn_y_deg": -99.74,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 7.06,
+    "grip_intervals": 1,
+    "held_lift_mm": 97.83,
+    "grip_start_deg": -0.09,
+    "held_bend_deg": 180.66,
+    "tab_travel_x_mm": 160.06,
+    "hinge_deg": [
+      90.08,
+      90.39
+    ],
+    "bend_deg": 180.47,
+    "final_800ms_min_clearance_mm": 74.22,
+    "final_800ms_tab_drift_mm": 0.002,
+    "filling_delta_mm": [
+      -28.343,
+      0.665,
+      0.054
+    ],
+    "filling_turn_y_deg": -95.53
+  },
+  {
+    "offset_error_mm": 0,
+    "filling_error_mm": 4,
+    "hinge_gap_mm": 4.0,
+    "passed": true,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": true,
+      "crossed": true,
+      "folded": true,
+      "filling_between_panels": true,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -31.007,
+    "pre_grasp_turn_y_deg": -104.67,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 7.06,
+    "grip_intervals": 1,
+    "held_lift_mm": 97.83,
+    "grip_start_deg": -0.09,
+    "held_bend_deg": 180.65,
+    "tab_travel_x_mm": 160.05,
+    "hinge_deg": [
+      90.08,
+      90.38
+    ],
+    "bend_deg": 180.45,
+    "final_800ms_min_clearance_mm": 74.21,
+    "final_800ms_tab_drift_mm": 0.002,
+    "filling_delta_mm": [
+      -29.766,
+      0.609,
+      0.055
+    ],
+    "filling_turn_y_deg": -100.46
+  },
+  {
+    "offset_error_mm": 0,
+    "filling_error_mm": 0,
+    "hinge_gap_mm": 0.0,
+    "passed": false,
+    "tests": {
+      "rolled_first": true,
+      "no_later_push": true,
+      "started_flat": true,
+      "held_through_fold": false,
+      "crossed": false,
+      "folded": false,
+      "filling_between_panels": false,
+      "released_and_stable": true,
+      "no_other_arm_contacts": true
+    },
+    "pre_grasp_delta_x_mm": -28.22,
+    "pre_grasp_turn_y_deg": -94.95,
+    "samples": 995,
+    "seconds": 19.88,
+    "max_dt": 0.02,
+    "longest_bilateral_s": 4.1,
+    "grip_intervals": 2,
+    "held_lift_mm": 84.47,
+    "grip_start_deg": -0.09,
+    "held_bend_deg": 125.0,
+    "tab_travel_x_mm": -0.0,
+    "hinge_deg": [
+      -0.05,
+      -0.06
+    ],
+    "bend_deg": -0.1,
+    "final_800ms_min_clearance_mm": 119.89,
+    "final_800ms_tab_drift_mm": 0.0,
+    "filling_delta_mm": [
+      -28.22,
+      0.732,
+      0.077
+    ],
+    "filling_turn_y_deg": -94.95
+  }
+]

@@ -1,0 +1,8 @@
+2026-12-19T16:42:21.436038Z  INFO hebbian_rua_server::serve: Simulator plant sockets are ready socket_directory=demos/dance/.dabnfhe6x/r arms=["arm"]
+2026-12-19T16:42:21.914416Z  INFO hebbian_rua_server::media: Media HTTP endpoint address=127.0.0.1:19222
+2026-12-19T16:42:21.914590Z  INFO hebbian_rua_server::run::fleet: Started controller controller="main"
+HTTP on http://127.0.0.1:19122
+2026-12-19T16:42:22.156439Z  INFO hebbian_rua_server::controller_backend::setup: Waiting for the simulator to connect arm="arm"
+2026-12-19T16:42:37.849478Z ERROR hebbian_rua_controller::controller_session: Controller output failed error=Controller gRPC stream closed
+{"arm":"arm","cycles":712,"max_ms":20.015,"median_ms":20.015,"overruns":0,"p999_ms":20.015,"p99_ms":20.015,"trace":{"dropped":0,"error":null,"path":"demos/dance/.dabnfhe6x/traces/main/controller-1797698542973577000-trace.jsonl","segments":["demos/dance/.dabnfhe6x/traces/main/controller-1797698542973577000-trace.jsonl"],"written":687},"tripped":null}
+2026-12-19T16:42:37.902021Z  INFO hebbian_rua_server::controller_supervisor: Controller shut down cleanly

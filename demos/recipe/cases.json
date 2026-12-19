@@ -1,0 +1,5 @@
+{
+  "worker_sha256":"5326938d9930b3071d64e844ebee28153b82fe5988bf9a1c3127779cd6c9d695",
+  "demo":{"words":["RICE","TUNA","NORI"],"writing_seed":41,"sensor_seed":121},
+  "holdout":{"words":["RICE","NORI","EGG"],"writing_seed":77,"sensor_seed":217}
+}

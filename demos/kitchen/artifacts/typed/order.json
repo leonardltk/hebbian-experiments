@@ -1,0 +1,13 @@
+{
+  "source": "text",
+  "matches": [],
+  "transcript": "salad with cucumber and carrot without tomato",
+  "items": [
+    "cucumber",
+    "carrot"
+  ],
+  "excluded": [
+    "tomato"
+  ],
+  "clarify": ""
+}

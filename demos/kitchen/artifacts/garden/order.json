@@ -1,0 +1,32 @@
+{
+  "source": "wav",
+  "matches": [
+    {
+      "word": "tomato",
+      "distance": 0.103,
+      "runner_up": 0.8711
+    },
+    {
+      "word": "and",
+      "distance": 0.1265,
+      "runner_up": 0.7837
+    },
+    {
+      "word": "cucumber",
+      "distance": 0.0911,
+      "runner_up": 0.8729
+    },
+    {
+      "word": "please",
+      "distance": 0.1577,
+      "runner_up": 0.9981
+    }
+  ],
+  "transcript": "tomato and cucumber please",
+  "items": [
+    "tomato",
+    "cucumber"
+  ],
+  "excluded": [],
+  "clarify": ""
+}

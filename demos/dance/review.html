@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion echo · SO-101 replay</title>
+<style>
+:root{color-scheme:dark;background:#070b16;color:#f6f7fc;font:16px/1.48 "Avenir Next",system-ui,sans-serif;--dim:#b5bfd5;--a:#52f2d4;--line:#283046}
+body{margin:0;padding:clamp(16px,3vw,46px);max-width:1590px;margin-inline:auto}
+header,.controls,footer,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header{margin-bottom:22px}
+nav{justify-content:flex-start;gap:5px}
+small{color:var(--dim);font-size:.84rem;font-weight:600;letter-spacing:.065em;text-transform:uppercase}
+main{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:clamp(18px,2.5vw,42px);align-items:start}
+video{display:block;width:100%;aspect-ratio:1.6;background:#0b1121;border-radius:10px}
+button{cursor:pointer;color:inherit;border:1px solid transparent;border-radius:7px;font:inherit;font-weight:600;background:transparent;padding:8px 15px}
+button:hover,button:focus-visible{background:#21283f}
+button[aria-pressed=true]{color:var(--a);background:#123032;border-color:#254849}
+h1{font-size:24px;margin:0;color:#fff}p{color:var(--dim);margin:6px 0 16px}
+.controls{margin-top:12px;gap:6px}.controls button{font-size:.9rem;padding:5px 9px}
+#caption{font-size:1rem;margin-top:16px;max-width:76ch}
+aside{font-size:.95rem}
+#list button,.columns{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;text-align:right;align-items:center;width:100%;padding:9px 8px;box-sizing:border-box;gap:4px;font-variant-numeric:tabular-nums;font-size:.9rem}
+#list button{border-radius:0;border-bottom:1px solid var(--line);font-weight:500}
+.columns{color:var(--dim);font-size:.8rem;font-weight:600;border-bottom:1px solid var(--line)}
+span:first-child{text-align:left}.delta{color:var(--a)}.early{color:#ffa88b}
+#list button.selected{background:#202941;box-shadow:inset 3px 0 var(--a)}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:.9rem;color:var(--dim)}
+a{color:var(--a);text-underline-offset:4px}
+@media(max-width:990px){main{grid-template-columns:1fr}aside{max-width:660px}header{gap:7px}button{font-size:.94rem;padding:7px 10px}}
+</style>
+<header>
+<small>Hebbian &nbsp; / &nbsp; SO-101 &nbsp; / &nbsp; Simulation replay</small>
+<nav aria-label="Choose run">
+<button data-run="show" aria-pressed="true">Comet</button>
+<button data-run="reference" aria-pressed="false">Comet baseline</button>
+<button data-run="alternate" aria-pressed="false">Green ribbon</button>
+</nav>
+</header>
+<main>
+<section>
+<video controls playsinline preload="auto" poster="artifacts/show/preview.png" src="artifacts/show/preview.mp4">Use the MP4 link below to watch this replay.</video>
+<div class="controls">
+<nav aria-label="Playback speed"><button data-speed="0.25" aria-pressed="false">¼×</button><button data-speed="0.5" aria-pressed="false">½×</button><button data-speed="1" aria-pressed="true">1×</button></nav>
+<a id="movie" href="artifacts/show/preview.mp4">Open MP4</a>
+</div>
+<p id="caption"></p>
+</section>
+<aside>
+<h1>Crossing times</h1>
+<p>Select a row to pause on the source crossing. A positive gap means the gripper arrived late.</p>
+<div class="columns"><span>Motion</span><span>Clip (s)</span><span>Arm (s)</span><span>Gap (ms)</span></div>
+<div id="list"></div>
+<p id="summary" aria-live="polite"></p>
+</aside>
+</main>
+<footer>
+<span>Each pass crosses the midpoint of the source’s horizontal or vertical range. Times are interpolated.</span>
+<a id="evidence" href="artifacts/show/metrics.json">Run data</a>
+</footer>
+<script>
+const trials = {
+  "show": [
+    [
+      "down",
+      2.0617258980480893,
+      1.988974292696104,
+      -72.75160535198522
+    ],
+    [
+      "left",
+      2.942460742142004,
+      2.9604705311642,
+      18.009789022196188
+    ],
+    [
+      "up",
+      3.587848110147167,
+      3.6428329678972995,
+      54.9848577501324
+    ],
+    [
+      "down",
+      5.561150748622473,
+      5.5781794153389015,
+      17.028666716428553
+    ],
+    [
+      "right",
+      6.000343379939446,
+      6.071293853333828,
+      70.95047339438221
+    ],
+    [
+      "up",
+      8.175330808693392,
+      8.178127461689094,
+      2.796652995701976
+    ],
+    [
+      "left",
+      9.05732865464513,
+      9.07467141279467,
+      17.34275814954067
+    ],
+    [
+      "down",
+      9.700344527705177,
+      9.675515313440677,
+      -24.82921426449991
+    ],
+    [
+      "up",
+      11.60651493705444,
+      11.632113497335784,
+      25.598560281343552
+    ]
+  ],
+  "reference": [
+    [
+      "down",
+      2.0617258980480893,
+      2.195818406590689,
+      134.09250854259992
+    ],
+    [
+      "left",
+      2.942460742142004,
+      3.1166179501361633,
+      174.15720799415934
+    ],
+    [
+      "up",
+      3.587848110147167,
+      3.7473605797098646,
+      159.5124695626975
+    ],
+    [
+      "down",
+      5.561150748622473,
+      5.671713560601253,
+      110.56281197878005
+    ],
+    [
+      "right",
+      6.000343379939446,
+      6.168447373812533,
+      168.1039938730873
+    ],
+    [
+      "up",
+      8.175330808693392,
+      8.412833695661098,
+      237.5028869677056
+    ],
+    [
+      "left",
+      9.05732865464513,
+      9.243592802711555,
+      186.26414806642623
+    ],
+    [
+      "down",
+      9.700344527705177,
+      9.741485720263151,
+      41.14119255797455
+    ],
+    [
+      "up",
+      11.60651493705444,
+      11.786702034355347,
+      180.187097300907
+    ]
+  ],
+  "alternate": [
+    [
+      "down",
+      1.4531266211492535,
+      1.4998393854288752,
+      46.71276427962168
+    ],
+    [
+      "left",
+      1.785983099902647,
+      1.8193894093928709,
+      33.40630949022394
+    ],
+    [
+      "up",
+      3.5858371680936476,
+      3.5979812515453657,
+      12.144083451718135
+    ],
+    [
+      "down",
+      5.888996559680466,
+      5.825814264578444,
+      -63.18229510202222
+    ],
+    [
+      "right",
+      6.236495996553298,
+      6.225449929291208,
+      -11.046067262090453
+    ],
+    [
+      "up",
+      7.709741206766734,
+      7.696710717928074,
+      -13.03048883865987
+    ]
+  ]
+};
+const notes = {
+  show:"The comet drives five joints. Orange shows the tracked target, teal shows the measured gripper. The controller looks ahead by 150 ms. The music was synthesized after the run.",
+  reference:"Same comet, same scale, with direct samples at about one pose per second. Compare the orange source and the delayed teal response. Switch between comet runs at the same playback time.",
+  alternate:"A different local clip contains a green marker moving in a figure eight at 24 fps. The orange chart line tracks that marker. The same five-joint mapping and timing corrections apply."
+};
+const video = document.querySelector('video'), list = document.querySelector('#list');
+let active = 'show', speed = 1;
+function rate(value) {
+  speed = value;
+  video.playbackRate = value;
+  document.querySelectorAll('[data-speed]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.speed)===value));
+}
+function select(run) {
+  const time = run!=='alternate' && active!=='alternate' ? video.currentTime : 0;
+  if (run!==active) {
+    video.pause();
+    if(time>0)video.removeAttribute('poster');
+    else video.poster='artifacts/'+run+'/preview.png';
+    video.src = 'artifacts/'+run+'/preview.mp4';
+    video.currentTime = time;
+    video.onloadedmetadata = () => rate(speed);
+  }
+  active = run;
+  document.querySelectorAll('[data-run]').forEach(b => b.setAttribute('aria-pressed',b.dataset.run===run));
+  document.querySelector('#movie').href = video.src;
+  document.querySelector('#evidence').href = 'artifacts/'+run+'/metrics.json';
+  document.querySelector('#caption').textContent = notes[run];
+  list.replaceChildren();
+  for (const [direction,source,actual,gap] of trials[run]) {
+    const row = document.createElement('button');
+    const fields=[direction[0].toUpperCase()+direction.slice(1),source.toFixed(3),actual.toFixed(3),(gap<0?'−':'+')+Math.abs(gap).toFixed(1)];
+    fields.forEach((text,i) => {
+      const span=document.createElement('span');
+      span.textContent=text;
+      if(i===3) span.className=gap<0?'early':'delta';
+      row.append(span);
+    });
+    row.onclick=()=>{video.pause();video.removeAttribute('poster');video.currentTime=source;mark();};
+    row.dataset.time=source;
+    list.append(row);
+  }
+  const mae=trials[run].reduce((sum,r)=>sum+Math.abs(r[3]),0)/trials[run].length;
+  document.querySelector('#summary').textContent=mae.toFixed(1)+' ms mean absolute error over '+trials[run].length+' passes.';
+  mark();
+}
+function mark(){
+  for(const row of list.children) row.classList.toggle('selected',Math.abs(video.currentTime-Number(row.dataset.time))<.17);
+}
+video.ontimeupdate=mark;
+video.onseeked=mark;
+document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>select(b.dataset.run));
+document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>rate(Number(b.dataset.speed)));
+select('show');
+</script>
+</html>

@@ -1,0 +1,124 @@
+{
+  "samples": 1939,
+  "strokes": 6,
+  "raw_intervals": 7,
+  "groups": 6,
+  "lifts": [
+    {
+      "after_s": 15.16,
+      "clearance_mm": 13.5,
+      "duration_s": 2.24
+    },
+    {
+      "after_s": 19.9,
+      "clearance_mm": 13.45,
+      "duration_s": 2.22
+    },
+    {
+      "after_s": 24.24,
+      "clearance_mm": 13.51,
+      "duration_s": 2.06
+    },
+    {
+      "after_s": 27.56,
+      "clearance_mm": 13.49,
+      "duration_s": 2.14
+    },
+    {
+      "after_s": 32.52,
+      "clearance_mm": 13.49,
+      "duration_s": 2.1
+    }
+  ],
+  "small_gaps": 1,
+  "largest_small_gap_s": 0.02,
+  "ink_travel_mm": 423.09,
+  "reference_mm": 426.5,
+  "started_up": true,
+  "ended_up": true,
+  "target_to_ink_mm": {
+    "rms": 0.4503,
+    "p95": 0.7651,
+    "max": 1.1272
+  },
+  "ink_to_target_mm": {
+    "rms": 0.4473,
+    "p95": 0.7524,
+    "max": 1.3543
+  },
+  "combined_mm": {
+    "rms": 0.4488,
+    "p95": 0.7578,
+    "max": 1.3543
+  },
+  "endpoint_mm": {
+    "rms": 1.2219,
+    "p95": 1.704,
+    "max": 1.7123
+  },
+  "target_within_nib_pct": 100.0,
+  "by_stroke": [
+    {
+      "raw_intervals": 1,
+      "reference_points": 1178,
+      "measured_points": 1172,
+      "combined_mm": {
+        "rms": 0.4279,
+        "p95": 0.6902,
+        "max": 0.8813
+      }
+    },
+    {
+      "raw_intervals": 2,
+      "reference_points": 161,
+      "measured_points": 160,
+      "combined_mm": {
+        "rms": 0.3767,
+        "p95": 0.5394,
+        "max": 1.0267
+      }
+    },
+    {
+      "raw_intervals": 1,
+      "reference_points": 81,
+      "measured_points": 77,
+      "combined_mm": {
+        "rms": 0.4653,
+        "p95": 0.725,
+        "max": 0.7693
+      }
+    },
+    {
+      "raw_intervals": 1,
+      "reference_points": 42,
+      "measured_points": 44,
+      "combined_mm": {
+        "rms": 0.7163,
+        "p95": 1.1219,
+        "max": 1.3543
+      }
+    },
+    {
+      "raw_intervals": 1,
+      "reference_points": 101,
+      "measured_points": 97,
+      "combined_mm": {
+        "rms": 0.4857,
+        "p95": 0.7985,
+        "max": 0.8767
+      }
+    },
+    {
+      "raw_intervals": 1,
+      "reference_points": 152,
+      "measured_points": 153,
+      "combined_mm": {
+        "rms": 0.5361,
+        "p95": 0.9032,
+        "max": 0.9288
+      }
+    }
+  ],
+  "pass": true,
+  "completed_holding": true
+}

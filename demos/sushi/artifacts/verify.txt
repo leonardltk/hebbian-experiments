@@ -1,0 +1,4 @@
+maki1 22 jobs verified PASS
+maki2 22 jobs verified PASS
+maki3 22 jobs verified PASS
+miss 22 jobs verified FAIL held_through_fold crossed folded filling_between_panels no_other_arm_contacts

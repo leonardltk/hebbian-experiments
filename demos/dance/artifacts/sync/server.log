@@ -1,0 +1,7 @@
+2026-12-19T16:39:43.287057Z  INFO hebbian_rua_server::serve: Simulator plant sockets are ready socket_directory=demos/dance/.dx3az2sbl/r arms=["arm"]
+2026-12-19T16:39:43.764339Z  INFO hebbian_rua_server::media: Media HTTP endpoint address=127.0.0.1:19222
+2026-12-19T16:39:43.764496Z  INFO hebbian_rua_server::run::fleet: Started controller controller="main"
+HTTP on http://127.0.0.1:19122
+2026-12-19T16:39:44.007779Z  INFO hebbian_rua_server::controller_backend::setup: Waiting for the simulator to connect arm="arm"
+{"arm":"arm","cycles":883,"max_ms":20.015,"median_ms":20.015,"overruns":0,"p999_ms":20.015,"p99_ms":20.015,"trace":{"dropped":0,"error":null,"path":"demos/dance/.dx3az2sbl/traces/main/controller-1797698384688274000-trace.jsonl","segments":["demos/dance/.dx3az2sbl/traces/main/controller-1797698384688274000-trace.jsonl"],"written":860},"tripped":null}
+2026-12-19T16:40:02.896678Z  INFO hebbian_rua_server::controller_supervisor: Controller shut down cleanly

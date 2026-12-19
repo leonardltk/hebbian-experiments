@@ -1,0 +1,73 @@
+{
+  "job": "67e55e30-0eec-4b63-abfc-405739539e91",
+  "source_frames": 240,
+  "detected": 240,
+  "duration_s": 8.0,
+  "last_source_pts_s": 7.96666667,
+  "controller_samples": 406,
+  "max_sample_interval_ms": 34.03900000000037,
+  "model_check_max_mm": 0.00019715675918205843,
+  "admission_ms": 12.909,
+  "completed_s": 8.070381,
+  "final_joint_error_rad": 0.00943732832404498,
+  "travel_rad": [
+    0.6967577307230639,
+    0.10521894599560788,
+    0.1975161323041275,
+    0.16023040192159754,
+    0.3513415442553329
+  ],
+  "planar_rmse_mm": 8.472281263978045,
+  "planar_p95_mm": 21.559717451248222,
+  "planar_max_mm": 25.23549029607929,
+  "source_crossings": 6,
+  "matched": 6,
+  "extra_crossings": 0,
+  "timing_mae_ms": 29.920334737389382,
+  "timing_bias_ms": 0.8340510031318663,
+  "timing_max_abs_ms": 63.18229510202222,
+  "crossings": [
+    {
+      "direction": "down",
+      "threshold_m": 0.211989545,
+      "source_s": 1.4531266211492535,
+      "measured_s": 1.4998393854288752,
+      "error_ms": 46.71276427962168
+    },
+    {
+      "direction": "left",
+      "threshold_m": -9.855000000003056e-06,
+      "source_s": 1.785983099902647,
+      "measured_s": 1.8193894093928709,
+      "error_ms": 33.40630949022394
+    },
+    {
+      "direction": "up",
+      "threshold_m": 0.211989545,
+      "source_s": 3.5858371680936476,
+      "measured_s": 3.5979812515453657,
+      "error_ms": 12.144083451718135
+    },
+    {
+      "direction": "down",
+      "threshold_m": 0.211989545,
+      "source_s": 5.888996559680466,
+      "measured_s": 5.825814264578444,
+      "error_ms": -63.18229510202222
+    },
+    {
+      "direction": "right",
+      "threshold_m": -9.855000000003056e-06,
+      "source_s": 6.236495996553298,
+      "measured_s": 6.225449929291208,
+      "error_ms": -11.046067262090453
+    },
+    {
+      "direction": "up",
+      "threshold_m": 0.211989545,
+      "source_s": 7.709741206766734,
+      "measured_s": 7.696710717928074,
+      "error_ms": -13.03048883865987
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"failure":{"arm":"arm","detail":"Waypoints at zero-based indices [34, 39] require a stop or reversal. End a step at each listed waypoint and resubmit for validation.","reason":"invalid_target","stage":"preparation","step":3,"stop_required_waypoint_indices":[34,39]},"state":"stopped"}

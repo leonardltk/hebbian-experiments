@@ -1,0 +1,38 @@
+{
+  "source": "wav",
+  "matches": [
+    {
+      "word": "carrot",
+      "distance": 0.1084,
+      "runner_up": 0.7803
+    },
+    {
+      "word": "and",
+      "distance": 0.1448,
+      "runner_up": 0.7968
+    },
+    {
+      "word": "tomato",
+      "distance": 0.112,
+      "runner_up": 0.8643
+    },
+    {
+      "word": "and",
+      "distance": 0.1447,
+      "runner_up": 0.7969
+    },
+    {
+      "word": "cucumber",
+      "distance": 0.0938,
+      "runner_up": 0.8789
+    }
+  ],
+  "transcript": "carrot and tomato and cucumber",
+  "items": [
+    "carrot",
+    "tomato",
+    "cucumber"
+  ],
+  "excluded": [],
+  "clarify": ""
+}

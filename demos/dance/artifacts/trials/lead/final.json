@@ -1,0 +1,359 @@
+{
+  "arms": [
+    {
+      "active_command": null,
+      "active_trip": null,
+      "arm": "arm",
+      "base_pose": null,
+      "commanded_joints": [
+        0.019759297051928373,
+        -0.7916343427704046,
+        0.3741058622363368,
+        0.5503746605722163,
+        -0.05896580287267257
+      ],
+      "controller": "ik",
+      "fault": null,
+      "fixed_joint_origins": [
+        {
+          "joint": "shoulder_pan",
+          "origin_meters": [
+            0.0388353,
+            -8.97657e-9,
+            0.0624
+          ]
+        }
+      ],
+      "gripper_opening": -0.07735634402573173,
+      "interlocks": [],
+      "last_command": {
+        "accepted_unix_nano": "1797698304357477000",
+        "checkpoints": [
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_0",
+            "measured_joints": [
+              -0.4615138310287677,
+              -0.859485340204504,
+              0.22967550768379932,
+              0.44006981655647454,
+              0.2564115956890415
+            ]
+          },
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_1",
+            "measured_joints": [
+              -0.5043248833435842,
+              -0.7427858567177346,
+              0.4691264585219929,
+              0.610376625908392,
+              0.2776034422916562
+            ]
+          },
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_2",
+            "measured_joints": [
+              0.11921695234983572,
+              -0.6583164293912193,
+              0.6152720893061416,
+              0.731242717426482,
+              0.015507585861671436
+            ]
+          },
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_3",
+            "measured_joints": [
+              0.58964555931161,
+              -0.8235847495847639,
+              0.2904278731473794,
+              0.4943960441860764,
+              -0.015452376957905911
+            ]
+          },
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_4",
+            "measured_joints": [
+              0.340369204760649,
+              -0.7980737976425157,
+              0.3628504305674111,
+              0.53455624005704,
+              -0.12890124213085685
+            ]
+          },
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_5",
+            "measured_joints": [
+              0.005771444865400441,
+              -0.7011432105186421,
+              0.540212646837863,
+              0.6701764030387759,
+              -0.2003681911456723
+            ]
+          },
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_6",
+            "measured_joints": [
+              -0.38670588816922874,
+              -0.6210256612894948,
+              0.6743606239978274,
+              0.7702557423805405,
+              -0.15841042145104728
+            ]
+          },
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_7",
+            "measured_joints": [
+              -0.5370283712271825,
+              -0.7311419516353456,
+              0.4866190475570564,
+              0.6467344190275922,
+              0.24157856680494197
+            ]
+          },
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_8",
+            "measured_joints": [
+              0.012484484120760211,
+              -0.8541759162192789,
+              0.2607969475066709,
+              0.4628752818109432,
+              0.3746354890305218
+            ]
+          },
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_9",
+            "measured_joints": [
+              0.567489064064695,
+              -0.6724077691866663,
+              0.5854032317471841,
+              0.6967019402975827,
+              -0.24417083768236528
+            ]
+          },
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_10",
+            "measured_joints": [
+              0.3812869109851743,
+              -0.6888947872249817,
+              0.5602737755929039,
+              0.6960141909778398,
+              -0.31666552126819414
+            ]
+          },
+          {
+            "destination_position": null,
+            "destination_quaternion": null,
+            "label": "waypoint_11",
+            "measured_joints": [
+              0.0251490292203369,
+              -0.7864224614826762,
+              0.3835098251757635,
+              0.5589000485938579,
+              -0.06320359746165508
+            ]
+          }
+        ],
+        "command": {
+          "destination_joints": [
+            0.019759297051928373,
+            -0.7916343427704046,
+            0.3741058622363368,
+            0.5503746605722163,
+            -0.05896580287267257
+          ],
+          "destination_position": null,
+          "destination_quaternion": null,
+          "effective_motion_limits": {
+            "max_joint_acceleration": 5.0,
+            "max_joint_jerk": 80.0,
+            "max_joint_speed": 1.25
+          },
+          "group_id": null,
+          "joint_speed": 1.25,
+          "kind": "move",
+          "path_limited": null,
+          "pose_limited": null
+        },
+        "command_id": "6b26b2fe00000003",
+        "label": "continuous_move",
+        "phase": {
+          "achieved": {
+            "joint_error_radians": 0.009403962939426693,
+            "joint_errors_radians": [
+              0.005389732168408528,
+              0.005211881287728315,
+              0.009403962939426693,
+              0.0085253880216416,
+              0.004237794588982505
+            ],
+            "joints": [
+              0.0251490292203369,
+              -0.7864224614826762,
+              0.3835098251757635,
+              0.5589000485938579,
+              -0.06320359746165508
+            ],
+            "orientation": {
+              "approach": [
+                0.9875,
+                -0.0248,
+                -0.1553
+              ],
+              "goal": null,
+              "jaw_yaw_radians": 1.4550039716268672,
+              "jaw_yaw_reference": "world_y",
+              "radians_from_down": 1.414817990332621
+            },
+            "orientation_error_radians": null,
+            "position": [
+              0.29696914307981354,
+              -0.005739739493460193,
+              0.24687984403271265
+            ],
+            "position_error_meters": null,
+            "quaternion": [
+              0.052032146071035734,
+              0.7582651068430108,
+              0.028178298282784044,
+              0.6492554713096268
+            ],
+            "sampled_at": 1797698316.72807
+          },
+          "completion": {
+            "detail": "Final joint error 0.0094 rad",
+            "finished_unix_nano": "1797698316728070000",
+            "gripper": null,
+            "outcome": "completed"
+          },
+          "kind": "finished"
+        },
+        "trace_context": null
+      },
+      "measured_joint_efforts": [
+        0.7505141963259869,
+        1.531704701370478,
+        3.0533337436150485,
+        1.9445298922688583,
+        0.5026343653996037
+      ],
+      "measured_joint_velocities": [
+        -0.018734817742822485,
+        -0.0008634627357662856,
+        -0.0011059701875534434,
+        -0.011636949359339855,
+        0.019106839290754705
+      ],
+      "measured_joints": [
+        0.022822620302238524,
+        -0.7864943941080875,
+        0.3834148065766266,
+        0.5574714849965552,
+        -0.0608625363270107
+      ],
+      "mode": "holding",
+      "recovery_issue": null,
+      "rest_pose": [
+        0.07891966541281548,
+        -1.6297870492490552,
+        1.5385190574005267,
+        1.2591465489242029,
+        -1.5376140364109376
+      ],
+      "revision": 0,
+      "sampled_unix_nano": "1797698316808380000",
+      "segment": null,
+      "tool": {
+        "model_points": [
+          [
+            0.0388353,
+            -8.97657e-9,
+            0.0624
+          ],
+          [
+            0.06880952255101691,
+            -0.01896684244278107,
+            0.11659994966978406
+          ],
+          [
+            0.008915803227676246,
+            -0.01760031616472172,
+            0.21593211913943905
+          ],
+          [
+            0.13093308138942772,
+            -0.020384934501500543,
+            0.27363029701982094
+          ],
+          [
+            0.19170357038190128,
+            -0.003666995238553225,
+            0.26423465045260464
+          ],
+          [
+            0.29700708702331746,
+            -0.005141366555214225,
+            0.2471580814000416
+          ]
+        ],
+        "orientation": {
+          "approach": [
+            0.9878,
+            -0.0225,
+            -0.1538
+          ],
+          "goal": null,
+          "jaw_yaw_radians": 1.457742606955578,
+          "jaw_yaw_reference": "world_y",
+          "radians_from_down": 1.4164135120123995
+        },
+        "position": [
+          0.29700708702331746,
+          -0.005141366555214225,
+          0.2471580814000416
+        ],
+        "quaternion": [
+          0.050228113215848656,
+          0.7578669266767234,
+          0.028199817898574328,
+          0.6498612377752964
+        ]
+      }
+    }
+  ],
+  "description": "SO-101 with TPU fingers and a wrist camera attached to the gripper body;\nthe camera follows wrist_roll. Relative to the base, world +X is forward,\n+Y left, and +Z up, not relative to the camera image.\nWhen the base is on the workspace surface at world Z=0, that surface is the\nnominal tabletop. Tool position is the nominal midpoint between the inward distal\nfinger surfaces at gripper angle zero, not the lowest point of the fingers.\nTool local +Z points from palm toward fingertips; the jaws close along local X.\nOne finger is fixed; the other swings toward it when closing.\nThe camera is above the gripper in the resting pose and looks toward the fingers.\nIts board connector is on the rear edge nearest the gripper. The hardware profile\nprovides no optical calibration for pose, image rotation or mirroring. Use the\nimages to establish the current scene.\nThe arm swings in a vertical plane through shoulder_pan: the target direction from\nthat axis guides approach heading; use preview to check reachability. Jaw yaw is a world-frame orientation, not the\nwrist_roll joint angle. For the same approach, yaw + 90 degrees gives a perpendicular\nclosing line; yaw + 180 gives the same line but swaps the fingers and turns the camera.\nWhen either 180-degree alternative suits the task, preview both and prefer less wrist\nrotation from the current pose. Wrist limits exclude some yaws. Gripper opening uses the configured\nendpoints. TPU deformation and secure grasp are not established by\nmodel geometry or estimated contact.",
+  "jaw_closing_axis": "x",
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll"
+  ],
+  "max_joint_speed": 2.5,
+  "robot": "so101-mujoco",
+  "surface_guard": {
+    "leeway_meters": 0.01,
+    "surface_height_meters": 0.0
+  }
+}

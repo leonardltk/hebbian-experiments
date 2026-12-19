@@ -1,0 +1,26 @@
+{
+  "frames": 158,
+  "expected_strokes": 2,
+  "observed_strokes": 2,
+  "interpolated": [
+    20
+  ],
+  "missed_contact": 0,
+  "false_contact": 0,
+  "xy_mm": {
+    "rms": 0.0511,
+    "p95": 0.0837,
+    "max": 0.1075
+  },
+  "drawing_xy_mm": {
+    "rms": 0.0487,
+    "p95": 0.0817,
+    "max": 0.1075
+  },
+  "height_mm": {
+    "rms": 0.064,
+    "p95": 0.1337,
+    "max": 0.19
+  },
+  "pass": true
+}

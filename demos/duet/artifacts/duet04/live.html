@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duet • two arms, one page</title>
+<style>
+  body { background:#101f33;color:white;margin:0;font:18px system-ui;display:grid;place-items:center;height:100dvh }
+  img { display:block;width:min(100vw,177.77vh);max-height:100dvh;object-fit:contain }
+  [hidden] {display:none}
+</style>
+<body>
+<p>Waiting for the local simulation…</p>
+<img alt="Two simulated arms, measured pen contact and the active artist's camera" hidden>
+<script>
+const panel=document.querySelector('img'), message=document.querySelector('p');
+function update(tick) {
+  const next=new Image();
+  next.onload=()=>{ panel.src=next.src;panel.hidden=false;message.hidden=true; };
+  next.src='live.jpg?frame='+tick;
+  if (tick<1100) setTimeout(()=>update(tick+1),200);
+}
+update(0);
+</script>
+</body>
+</html>

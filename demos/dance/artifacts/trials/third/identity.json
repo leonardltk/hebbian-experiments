@@ -1,0 +1,124 @@
+{
+  "arms": [
+    {
+      "active_command": null,
+      "active_trip": null,
+      "arm": "arm",
+      "base_pose": null,
+      "commanded_joints": null,
+      "controller": "ik",
+      "fault": null,
+      "fixed_joint_origins": [
+        {
+          "joint": "shoulder_pan",
+          "origin_meters": [
+            0.0388353,
+            -8.97657e-9,
+            0.0624
+          ]
+        }
+      ],
+      "gripper_opening": -0.05011302677954398,
+      "interlocks": [],
+      "last_command": null,
+      "measured_joint_efforts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_joint_velocities": [
+        0.7061855114606501,
+        0.1278496874482702,
+        -0.06546637277130052,
+        -0.08540675105058868,
+        0.02620680735553868
+      ],
+      "measured_joints": [
+        0.0487749590000147,
+        -1.6312949864698312,
+        1.539399403224661,
+        1.2617387011047252,
+        -1.5381035898957809
+      ],
+      "mode": "disabled",
+      "recovery_issue": null,
+      "rest_pose": null,
+      "revision": 0,
+      "sampled_unix_nano": "1797698258602800000",
+      "segment": null,
+      "tool": {
+        "model_points": [
+          [
+            0.0388353,
+            -8.97657e-9,
+            0.0624
+          ],
+          [
+            0.06830725423951928,
+            -0.0197382693983057,
+            0.1165999476227369
+          ],
+          [
+            -0.04561419891448734,
+            -0.014178123262136286,
+            0.13774213734433183
+          ],
+          [
+            0.0880802696322246,
+            -0.02070344022641721,
+            0.15529945258692754
+          ],
+          [
+            0.11278157877209216,
+            -0.003787350274103738,
+            0.09904546403943051
+          ],
+          [
+            0.15519922061677155,
+            -0.005092678540411891,
+            0.001159543821612402
+          ]
+        ],
+        "orientation": {
+          "approach": [
+            0.3898,
+            -0.019,
+            -0.9207
+          ],
+          "goal": null,
+          "jaw_yaw_radians": 1.501847697895139,
+          "jaw_yaw_reference": "world_x",
+          "radians_from_down": 0.40095954269762246
+        },
+        "position": [
+          0.15519922061677155,
+          -0.005092678540411891,
+          0.001159543821612402
+        ],
+        "quaternion": [
+          0.7150131954487126,
+          0.67014892642657,
+          0.1384873259443259,
+          0.14310068936355955
+        ]
+      }
+    }
+  ],
+  "description": "SO-101 with TPU fingers and a wrist camera attached to the gripper body;\nthe camera follows wrist_roll. Relative to the base, world +X is forward,\n+Y left, and +Z up, not relative to the camera image.\nWhen the base is on the workspace surface at world Z=0, that surface is the\nnominal tabletop. Tool position is the nominal midpoint between the inward distal\nfinger surfaces at gripper angle zero, not the lowest point of the fingers.\nTool local +Z points from palm toward fingertips; the jaws close along local X.\nOne finger is fixed; the other swings toward it when closing.\nThe camera is above the gripper in the resting pose and looks toward the fingers.\nIts board connector is on the rear edge nearest the gripper. The hardware profile\nprovides no optical calibration for pose, image rotation or mirroring. Use the\nimages to establish the current scene.\nThe arm swings in a vertical plane through shoulder_pan: the target direction from\nthat axis guides approach heading; use preview to check reachability. Jaw yaw is a world-frame orientation, not the\nwrist_roll joint angle. For the same approach, yaw + 90 degrees gives a perpendicular\nclosing line; yaw + 180 gives the same line but swaps the fingers and turns the camera.\nWhen either 180-degree alternative suits the task, preview both and prefer less wrist\nrotation from the current pose. Wrist limits exclude some yaws. Gripper opening uses the configured\nendpoints. TPU deformation and secure grasp are not established by\nmodel geometry or estimated contact.",
+  "jaw_closing_axis": "x",
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll"
+  ],
+  "max_joint_speed": 2.5,
+  "robot": "so101-mujoco",
+  "surface_guard": {
+    "leeway_meters": 0.01,
+    "surface_height_meters": 0.0
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "urdf": "workspace/rua/robots/so101/model/robot-soft-gripper-camera.urdf",
+  "driven_joints": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "tool_link": "gripper_frame_link",
+  "base_pose": null,
+  "lower_limits": [
+    -1.91986,
+    -1.74533,
+    -1.69,
+    -1.65806,
+    -2.74385
+  ],
+  "upper_limits": [
+    1.91986,
+    1.74533,
+    1.69,
+    1.65806,
+    2.84121
+  ],
+  "joint_effort_limits": [
+    80.0,
+    80.0,
+    80.0,
+    80.0,
+    80.0
+  ],
+  "reported_load_percent_per_radian_of_lead": [
+    245.0,
+    298.0,
+    328.0,
+    274.0,
+    265.0
+  ],
+  "server": {
+    "joint_names": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll"
+    ]
+  },
+  "simulation_model": {
+    "effort_unit": "percent_of_rated_load",
+    "initial_joint_positions_radians": [
+      -0.0037,
+      -1.8435,
+      1.5765,
+      1.3296,
+      -1.5536
+    ],
+    "gripper_force_fraction": 0.1
+  },
+  "sim_plant": {
+    "reply_timeout_seconds": 5.0
+  }
+}

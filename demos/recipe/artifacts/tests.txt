@@ -1,0 +1,13 @@
+test_audit_denies_open (__main__.Boundary.test_audit_denies_open) ... ok
+test_no_ink_blank_shuffle_and_labels_rejected (__main__.Boundary.test_no_ink_blank_shuffle_and_labels_rejected) ... ok
+test_replay_saved_measurements (__main__.Boundary.test_replay_saved_measurements) ... ok
+test_reviewed_worker (__main__.Boundary.test_reviewed_worker) ... ok
+test_swapping_motion_swaps_result_despite_decoy_labels (__main__.Boundary.test_swapping_motion_swaps_result_despite_decoy_labels) ... ok
+test_rack_rejects_unstocked_or_duplicate_before_motion (__main__.Mechanics.test_rack_rejects_unstocked_or_duplicate_before_motion) ... ok
+test_refuse_non_simulated_profile (__main__.Mechanics.test_refuse_non_simulated_profile) ... ok
+test_stack_requires_order_and_both_jaws (__main__.Mechanics.test_stack_requires_order_and_both_jaws) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.983s
+
+OK

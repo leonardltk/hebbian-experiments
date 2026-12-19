@@ -1,0 +1,28 @@
+{
+  "source": "wav",
+  "matches": [
+    {
+      "word": "carrot",
+      "distance": 0.1084,
+      "runner_up": 0.7803
+    },
+    {
+      "word": "without",
+      "distance": 0.1823,
+      "runner_up": 0.8817
+    },
+    {
+      "word": "tomato",
+      "distance": 0.1058,
+      "runner_up": 0.8743
+    }
+  ],
+  "transcript": "carrot without tomato",
+  "items": [
+    "carrot"
+  ],
+  "excluded": [
+    "tomato"
+  ],
+  "clarify": ""
+}

@@ -1,0 +1,15 @@
+test_faults_and_incomplete_feedback (__main__.GuardTest.test_faults_and_incomplete_feedback) ... ok
+test_identity (__main__.GuardTest.test_identity) ... ok
+test_reject_cross_contact (__main__.GuardTest.test_reject_cross_contact) ... ok
+test_change_only_right_preference (__main__.PerceptionTest.test_change_only_right_preference) ... ok
+test_incomplete_wing_no_answer (__main__.PerceptionTest.test_incomplete_wing_no_answer) ... ok
+test_left_tracks_coral_spot (__main__.PerceptionTest.test_left_tracks_coral_spot) ... ok
+test_no_wing_no_answer (__main__.PerceptionTest.test_no_wing_no_answer) ... ok
+test_remove_only_coral_spot (__main__.PerceptionTest.test_remove_only_coral_spot) ... ok
+test_replay_evidence (__main__.PerceptionTest.test_replay_evidence) ... ok
+test_right_tracks_different_real_contours (__main__.PerceptionTest.test_right_tracks_different_real_contours) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.408s
+
+OK

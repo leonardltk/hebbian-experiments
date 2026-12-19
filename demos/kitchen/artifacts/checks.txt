@@ -1,0 +1,26 @@
+test_held_out_orders (test_kitchen.Audio.test_held_out_orders) ... ok
+test_invalid_silent_and_noise (test_kitchen.Audio.test_invalid_silent_and_noise) ... ok
+test_signal_is_used (test_kitchen.Audio.test_signal_is_used) ... ok
+test_accidental_move_then_return (test_kitchen.Evidence.test_accidental_move_then_return) ... ok
+test_missing_paddle_contact (test_kitchen.Evidence.test_missing_paddle_contact) ... ok
+test_moving_arm_on_ambiguous_audio (test_kitchen.Evidence.test_moving_arm_on_ambiguous_audio) ... ok
+test_unsupported_final_pose (test_kitchen.Evidence.test_unsupported_final_pose) ... ok
+test_clarifications_never_preserve_partial_orders (test_kitchen.Grammar.test_clarifications_never_preserve_partial_orders) ... ok
+test_every_distinct_list (test_kitchen.Grammar.test_every_distinct_list) ... ok
+test_typed_fallback (test_kitchen.Grammar.test_typed_fallback) ... ok
+test_feedback (test_kitchen.Guard.test_feedback) ... ok
+test_finite_calibrated_jobs (test_kitchen.Guard.test_finite_calibrated_jobs) ... ok
+test_wrong_profile_or_arm_never_accepted (test_kitchen.Guard.test_wrong_profile_or_arm_never_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.164s
+
+OK
+PASS  garden                              683 samples   2 jobs   tomato 126.3 mm   cucumber 166.2 mm   carrot 0.0 mm
+PASS  sunset                              398 samples   1 jobs   tomato 0.0 mm   cucumber 0.0 mm   carrot 204.9 mm
+PASS  choice                               61 samples   0 jobs   tomato 0.0 mm   cucumber 0.0 mm   carrot 0.0 mm
+PASS  fallback                            716 samples   2 jobs   tomato 0.0 mm   cucumber 164.9 mm   carrot 204.9 mm
+PASS  trio                               1018 samples   3 jobs   tomato 126.6 mm   cucumber 165.1 mm   carrot 204.9 mm
+PASS  live-20261220-004049-475257         870 samples   2 jobs   tomato 126.9 mm   cucumber 166.3 mm   carrot 0.0 mm
+PASS  live-20261220-004217-377155         557 samples   1 jobs   tomato 0.0 mm   cucumber 0.0 mm   carrot 205.1 mm
+PASS  live-20261220-004153-961389         135 samples   0 jobs   tomato 0.0 mm   cucumber 0.0 mm   carrot 0.0 mm

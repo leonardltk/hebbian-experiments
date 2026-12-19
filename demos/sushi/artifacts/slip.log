@@ -1,0 +1,54 @@
+2026-12-19T16:43:09.196883Z  INFO hebbian_rua_server::serve: Simulator plant sockets are ready socket_directory=demos/sushi/.sopsg1evq/w arms=["arm"]
+2026-12-19T16:43:09.709584Z  INFO hebbian_rua_server::media: Media HTTP endpoint address=127.0.0.1:19221
+2026-12-19T16:43:09.709795Z  INFO hebbian_rua_server::run::fleet: Started controller controller="main"
+HTTP on http://127.0.0.1:19121
+2026-12-19T16:43:09.959420Z  INFO hebbian_rua_server::controller_backend::setup: Waiting for the simulator to connect arm="arm"
+Verified so101-mujoco / arm, fresh samples [0.001977425237547461, 0.26188950840330677, -0.6210428613570159, 1.309949679748606, -1.519696463412883]
+ 1.50s   reach       filling 304.0 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 3.42s   roll        filling 275.8 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 4.42s   rise        filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 5.42s   return      filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 6.62s   align       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 8.06s   open        filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 9.12s   descend     filling 275.9 mm   jaws 1/2   tab z  31.4 mm   fold  -0.6°
+ 9.90s   pinch       filling 275.9 mm   jaws 1/2   tab z  31.3 mm   fold  -0.6°
+10.56s   arc00       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+11.40s   arc01       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+12.24s   arc02       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+13.02s   arc03       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+13.76s   arc04       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+14.44s   arc05       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+15.06s   arc06       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+15.60s   arc07       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+16.26s   arc08       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+16.96s   arc09       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+17.52s   arc10       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+18.14s   release     filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+19.26s   clear       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+20.88s   park        filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+{"arm":"arm","cycles":1152,"max_ms":20.015,"median_ms":20.015,"overruns":0,"p999_ms":20.015,"p99_ms":20.015,"trace":{"dropped":0,"error":null,"path":"demos/sushi/.sopsg1evq/recordings/api-groups/traces/main/controller-1797698590535400000-trace.jsonl","segments":["demos/sushi/.sopsg1evq/recordings/api-groups/traces/main/controller-1797698590535400000-trace.jsonl"],"written":1133},"tripped":null}
+2026-12-19T16:43:34.161628Z  INFO hebbian_rua_server::controller_supervisor: Controller shut down cleanly
+Traceback (most recent call last):
+  File "demos/sushi/native.py", line 111, in <module>
+    },
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/asyncio/tasks.py", line 488, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "demos/sushi/native.py", line 86, in run
+    )
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "demos/sushi/experiments/simulator.py", line 59, in child
+    os.killpg(process.pid, signal.SIGTERM)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted

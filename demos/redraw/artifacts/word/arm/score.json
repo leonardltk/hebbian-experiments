@@ -1,0 +1,109 @@
+{
+  "samples": 1765,
+  "strokes": 5,
+  "raw_intervals": 7,
+  "groups": 5,
+  "lifts": [
+    {
+      "after_s": 5.48,
+      "clearance_mm": 14.0,
+      "duration_s": 2.32
+    },
+    {
+      "after_s": 9.02,
+      "clearance_mm": 13.48,
+      "duration_s": 2.06
+    },
+    {
+      "after_s": 18.26,
+      "clearance_mm": 13.45,
+      "duration_s": 1.74
+    },
+    {
+      "after_s": 26.74,
+      "clearance_mm": 13.9,
+      "duration_s": 2.38
+    }
+  ],
+  "small_gaps": 2,
+  "largest_small_gap_s": 0.02,
+  "ink_travel_mm": 385.61,
+  "reference_mm": 390.51,
+  "started_up": true,
+  "ended_up": true,
+  "target_to_ink_mm": {
+    "rms": 0.4594,
+    "p95": 0.7722,
+    "max": 0.9886
+  },
+  "ink_to_target_mm": {
+    "rms": 0.47,
+    "p95": 0.8012,
+    "max": 1.676
+  },
+  "combined_mm": {
+    "rms": 0.4647,
+    "p95": 0.7812,
+    "max": 1.676
+  },
+  "endpoint_mm": {
+    "rms": 1.2093,
+    "p95": 1.6928,
+    "max": 1.7066
+  },
+  "target_within_nib_pct": 100.0,
+  "by_stroke": [
+    {
+      "raw_intervals": 1,
+      "reference_points": 191,
+      "measured_points": 190,
+      "combined_mm": {
+        "rms": 0.4815,
+        "p95": 0.7117,
+        "max": 0.9954
+      }
+    },
+    {
+      "raw_intervals": 1,
+      "reference_points": 26,
+      "measured_points": 25,
+      "combined_mm": {
+        "rms": 0.6043,
+        "p95": 0.8978,
+        "max": 1.0917
+      }
+    },
+    {
+      "raw_intervals": 1,
+      "reference_points": 483,
+      "measured_points": 478,
+      "combined_mm": {
+        "rms": 0.3735,
+        "p95": 0.5613,
+        "max": 0.628
+      }
+    },
+    {
+      "raw_intervals": 3,
+      "reference_points": 491,
+      "measured_points": 486,
+      "combined_mm": {
+        "rms": 0.5322,
+        "p95": 0.8894,
+        "max": 1.6503
+      }
+    },
+    {
+      "raw_intervals": 1,
+      "reference_points": 378,
+      "measured_points": 374,
+      "combined_mm": {
+        "rms": 0.4562,
+        "p95": 0.8667,
+        "max": 1.676
+      }
+    }
+  ],
+  "pass": true,
+  "completed_holding": true
+}

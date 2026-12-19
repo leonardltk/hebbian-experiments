@@ -1,0 +1,23 @@
+{
+  "profile": "so101-mujoco",
+  "arm": "arm",
+  "joints": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll"
+  ],
+  "driver": "sim_plant",
+  "before": [
+    -4.038407594507871e-13,
+    -0.5999999999983667,
+    0.5999999999991702,
+    1.0000000000000848,
+    1.821259891251949e-14
+  ],
+  "stamps": [
+    "1797698357215713000",
+    "1797698357417764000"
+  ]
+}

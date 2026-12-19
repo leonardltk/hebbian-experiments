@@ -1,0 +1,94 @@
+{
+  "job": "951d0814-15ff-4a7d-a907-7bb7caed80d0",
+  "source_frames": 360,
+  "detected": 360,
+  "duration_s": 12.0,
+  "last_source_pts_s": 11.96666667,
+  "controller_samples": 619,
+  "max_sample_interval_ms": 44.25699999999999,
+  "model_check_max_mm": 0.00019903772289987004,
+  "admission_ms": 11.268,
+  "completed_s": 12.384576,
+  "final_joint_error_rad": 0.009403962939426693,
+  "travel_rad": [
+    1.147006426782462,
+    0.2459818980020162,
+    0.45530521839807014,
+    0.3454384047652939,
+    0.693910559231112
+  ],
+  "planar_rmse_mm": 19.080034417384383,
+  "planar_p95_mm": 37.38815287735221,
+  "planar_max_mm": 44.56276061089605,
+  "source_crossings": 9,
+  "matched": 9,
+  "extra_crossings": 0,
+  "timing_mae_ms": 96.62929324434498,
+  "timing_bias_ms": 87.38495697023518,
+  "timing_max_abs_ms": 322.46881330309486,
+  "crossings": [
+    {
+      "direction": "down",
+      "threshold_m": 0.21183996500000002,
+      "source_s": 2.0617259401447314,
+      "measured_s": 2.0201264269112373,
+      "error_ms": -41.59951323349409
+    },
+    {
+      "direction": "left",
+      "threshold_m": 0.00016968499999998887,
+      "source_s": 2.942460694983152,
+      "measured_s": 2.9965517879694286,
+      "error_ms": 54.091092986276564
+    },
+    {
+      "direction": "up",
+      "threshold_m": 0.21183996500000002,
+      "source_s": 3.5878481115746728,
+      "measured_s": 3.68231276480722,
+      "error_ms": 94.46465323254705
+    },
+    {
+      "direction": "down",
+      "threshold_m": 0.21183996500000002,
+      "source_s": 5.561150737885482,
+      "measured_s": 5.621675693939112,
+      "error_ms": 60.52495605363006
+    },
+    {
+      "direction": "right",
+      "threshold_m": 0.00016968499999998887,
+      "source_s": 6.000343520586496,
+      "measured_s": 6.102223517840379,
+      "error_ms": 101.8799972538833
+    },
+    {
+      "direction": "up",
+      "threshold_m": 0.21183996500000002,
+      "source_s": 8.175330780133194,
+      "measured_s": 8.219017716752235,
+      "error_ms": 43.686936619041106
+    },
+    {
+      "direction": "left",
+      "threshold_m": 0.00016968499999998887,
+      "source_s": 9.057328636397498,
+      "measured_s": 9.11756405108916,
+      "error_ms": 60.23541469166105
+    },
+    {
+      "direction": "down",
+      "threshold_m": 0.21183996500000002,
+      "source_s": 9.700344565692882,
+      "measured_s": 9.791056827518359,
+      "error_ms": 90.71226182547676
+    },
+    {
+      "direction": "up",
+      "threshold_m": 0.21183996500000002,
+      "source_s": 11.60651488437413,
+      "measured_s": 11.928983697677225,
+      "error_ms": 322.46881330309486
+    }
+  ]
+}

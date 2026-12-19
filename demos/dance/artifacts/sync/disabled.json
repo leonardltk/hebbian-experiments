@@ -1,0 +1,179 @@
+{
+  "arms": [
+    {
+      "active_command": null,
+      "active_trip": null,
+      "arm": "arm",
+      "base_pose": null,
+      "commanded_joints": null,
+      "controller": "ik",
+      "fault": null,
+      "fixed_joint_origins": [
+        {
+          "joint": "shoulder_pan",
+          "origin_meters": [
+            0.0388353,
+            -8.97657e-9,
+            0.0624
+          ]
+        }
+      ],
+      "gripper_opening": -0.07257602921453118,
+      "interlocks": [],
+      "last_command": {
+        "accepted_unix_nano": "1797698402683903000",
+        "checkpoints": [],
+        "command": {
+          "action": "disable",
+          "kind": "control"
+        },
+        "command_id": "6b26b35100000009",
+        "label": "release",
+        "phase": {
+          "achieved": {
+            "joint_error_radians": null,
+            "joint_errors_radians": null,
+            "joints": [
+              0.07316261145131733,
+              -1.6325747302352631,
+              1.539130683928301,
+              1.2547118200356515,
+              -1.5369897375209212
+            ],
+            "orientation": {
+              "approach": [
+                0.3971,
+                -0.0291,
+                -0.9173
+              ],
+              "goal": null,
+              "jaw_yaw_radians": 1.4761993896387444,
+              "jaw_yaw_reference": "world_x",
+              "radians_from_down": 0.4095348251904525
+            },
+            "orientation_error_radians": null,
+            "position": [
+              0.156301375732207,
+              -0.008020177995717342,
+              0.0017944808731517189
+            ],
+            "position_error_meters": null,
+            "quaternion": [
+              0.7221266878868386,
+              0.6612005141727163,
+              0.1395334731715415,
+              0.14790989339461572
+            ],
+            "sampled_at": 1797698402.717013
+          },
+          "completion": {
+            "detail": null,
+            "finished_unix_nano": "1797698402717013000",
+            "gripper": null,
+            "outcome": "completed"
+          },
+          "kind": "finished"
+        },
+        "trace_context": null
+      },
+      "measured_joint_efforts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "measured_joint_velocities": [
+        0.0008860893411429902,
+        -0.03811496043284326,
+        0.012760911884046131,
+        0.01667340448314232,
+        -0.00006157618945488062
+      ],
+      "measured_joints": [
+        0.07318521550615849,
+        -1.633548656395564,
+        1.5395062531837282,
+        1.2550929317173585,
+        -1.5370001557361666
+      ],
+      "mode": "disabled",
+      "recovery_issue": null,
+      "rest_pose": null,
+      "revision": 0,
+      "sampled_unix_nano": "1797698402758591000",
+      "segment": null,
+      "tool": {
+        "model_points": [
+          [
+            0.0388353,
+            -8.97657e-9,
+            0.0624
+          ],
+          [
+            0.06781670944534471,
+            -0.020451735626445505,
+            0.11659994572949368
+          ],
+          [
+            -0.04598232330232979,
+            -0.012109207045546144,
+            0.13748504239124232
+          ],
+          [
+            0.08747514872896889,
+            -0.02189299459391251,
+            0.15532966791893466
+          ],
+          [
+            0.11307434954244962,
+            -0.005620945619550129,
+            0.0992875289529116
+          ],
+          [
+            0.15630350664822043,
+            -0.008023011649146605,
+            0.0017781260568348611
+          ]
+        ],
+        "orientation": {
+          "approach": [
+            0.3973,
+            -0.0291,
+            -0.9172
+          ],
+          "goal": null,
+          "jaw_yaw_radians": 1.4761568635033284,
+          "jaw_yaw_reference": "world_x",
+          "radians_from_down": 0.4097520703261463
+        },
+        "position": [
+          0.15630350664822043,
+          -0.008023011649146605,
+          0.0017781260568348611
+        ],
+        "quaternion": [
+          0.722121310391452,
+          0.6611736715364704,
+          0.13960555058476154,
+          0.1479881055742025
+        ]
+      }
+    }
+  ],
+  "description": "SO-101 with TPU fingers and a wrist camera attached to the gripper body;\nthe camera follows wrist_roll. Relative to the base, world +X is forward,\n+Y left, and +Z up, not relative to the camera image.\nWhen the base is on the workspace surface at world Z=0, that surface is the\nnominal tabletop. Tool position is the nominal midpoint between the inward distal\nfinger surfaces at gripper angle zero, not the lowest point of the fingers.\nTool local +Z points from palm toward fingertips; the jaws close along local X.\nOne finger is fixed; the other swings toward it when closing.\nThe camera is above the gripper in the resting pose and looks toward the fingers.\nIts board connector is on the rear edge nearest the gripper. The hardware profile\nprovides no optical calibration for pose, image rotation or mirroring. Use the\nimages to establish the current scene.\nThe arm swings in a vertical plane through shoulder_pan: the target direction from\nthat axis guides approach heading; use preview to check reachability. Jaw yaw is a world-frame orientation, not the\nwrist_roll joint angle. For the same approach, yaw + 90 degrees gives a perpendicular\nclosing line; yaw + 180 gives the same line but swaps the fingers and turns the camera.\nWhen either 180-degree alternative suits the task, preview both and prefer less wrist\nrotation from the current pose. Wrist limits exclude some yaws. Gripper opening uses the configured\nendpoints. TPU deformation and secure grasp are not established by\nmodel geometry or estimated contact.",
+  "jaw_closing_axis": "x",
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll"
+  ],
+  "max_joint_speed": 2.5,
+  "robot": "so101-mujoco",
+  "surface_guard": {
+    "leeway_meters": 0.01,
+    "surface_height_meters": 0.0
+  }
+}

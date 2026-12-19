@@ -1,0 +1,26 @@
+./artifacts/duet03
+Open this local display: file://./artifacts/duet03/live.html
+2026-12-19T16:42:25.963295Z  INFO hebbian_rua_server::serve: Simulator plant sockets are ready socket_directory=./<temp>/r arms=["left", "right"]
+2026-12-19T16:42:27.167195Z  INFO hebbian_rua_server::media: Media HTTP endpoint address=127.0.0.1:19225
+2026-12-19T16:42:27.167946Z  INFO hebbian_rua_server::run::fleet: Started controller controller="main"
+HTTP on http://127.0.0.1:19125
+2026-12-19T16:42:27.715435Z  INFO hebbian_rua_server::controller_backend::setup: Waiting for the simulator to connect arm="left"
+2026-12-19T16:42:28.527709Z  INFO hebbian_rua_server::controller_backend::setup: Waiting for the simulator to connect arm="right"
+READY http://127.0.0.1:19125 so101-bimanual-mujoco [('left', [-0.18, -0.6, 0.6, 1.0, 4.5950938360200666e-21]), ('right', [0.18, -0.6, 0.6, 1.0, 6.834903452597076e-20])]
+Cameras ['left_page', 'right_page', 'overview', 'left_wrist', 'right_wrist']
+Start with a blue wing on the empty page {}
+Turn 1 left 22 moves
+2026-12-19T16:42:38.460565Z  WARN hebbian_rua_controller::control_loop::inter_arm: Cumulative inter-arm clearance misses budget_cycles=1 feedback_pairs=0 geometry_pairs=0
+JobRunCompleted
+Reflect the observed blue contour and add a coral spot {'arc_samples': 24, 'bounds_mm': [[-0.0, -52.833333333333336], [84.0, 53.0]], 'spot_mm': [60.48, 26.541666666666664]}
+Turn 2 right 38 moves
+2026-12-19T16:42:56.131284Z  WARN hebbian_rua_controller::control_loop::inter_arm: Cumulative inter-arm clearance misses budget_cycles=2 feedback_pairs=0 geometry_pairs=0
+JobRunCompleted
+Reflect the coral spot and finish the body and feelers {'coral_spot_mm': [61.5, 26.5], 'radius_mm': 8.5}
+Turn 3 left 26 moves
+JobRunCompleted
+All jobs complete, both arms parked and disabled
+{"arm":"left","cycles":4197,"max_ms":20.015,"median_ms":20.015,"overruns":0,"p999_ms":20.015,"p99_ms":20.015,"trace":{"dropped":0,"error":null,"path":"./<temp>/recordings/api-groups/traces/main/left/controller-1797698548529564000-trace.jsonl","segments":["./<temp>/recordings/api-groups/traces/main/left/controller-1797698548529564000-trace.jsonl"],"written":3718},"tripped":null}
+{"arm":"right","cycles":4197,"max_ms":20.015,"median_ms":20.015,"overruns":0,"p999_ms":20.015,"p99_ms":20.015,"trace":{"dropped":0,"error":null,"path":"./<temp>/recordings/api-groups/traces/main/right/controller-1797698549073034000-trace.jsonl","segments":["./<temp>/recordings/api-groups/traces/main/right/controller-1797698549073034000-trace.jsonl"],"written":4107},"tripped":null}
+2026-12-19T16:43:55.800845Z  INFO hebbian_rua_server::controller_supervisor: Controller shut down cleanly
+Verified in 90.03s {'left': {'contact_samples': 1295, 'intervals': 4, 'sampled_path_mm': 492.9}, 'right': {'contact_samples': 1022, 'intervals': 2, 'sampled_path_mm': 343.9}}

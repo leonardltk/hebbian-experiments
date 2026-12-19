@@ -1,0 +1,64 @@
+{
+  "samples": 642,
+  "strokes": 2,
+  "raw_intervals": 37,
+  "groups": 2,
+  "lifts": [
+    {
+      "after_s": 7.8,
+      "clearance_mm": 14.33,
+      "duration_s": 1.88
+    }
+  ],
+  "small_gaps": 35,
+  "largest_small_gap_s": 0.04,
+  "ink_travel_mm": 155.67,
+  "reference_mm": 189.02,
+  "started_up": true,
+  "ended_up": true,
+  "target_to_ink_mm": {
+    "rms": 1.3676,
+    "p95": 1.7929,
+    "max": 1.9544
+  },
+  "ink_to_target_mm": {
+    "rms": 1.3417,
+    "p95": 1.7991,
+    "max": 2.5913
+  },
+  "combined_mm": {
+    "rms": 1.3555,
+    "p95": 1.7959,
+    "max": 2.5913
+  },
+  "endpoint_mm": {
+    "rms": 2.2086,
+    "p95": 2.7843,
+    "max": 2.8183
+  },
+  "target_within_nib_pct": 85.51,
+  "by_stroke": [
+    {
+      "raw_intervals": 21,
+      "reference_points": 520,
+      "measured_points": 483,
+      "combined_mm": {
+        "rms": 1.2655,
+        "p95": 1.5505,
+        "max": 2.5913
+      }
+    },
+    {
+      "raw_intervals": 16,
+      "reference_points": 239,
+      "measured_points": 189,
+      "combined_mm": {
+        "rms": 1.5461,
+        "p95": 1.8321,
+        "max": 2.511
+      }
+    }
+  ],
+  "pass": false,
+  "completed_holding": false
+}

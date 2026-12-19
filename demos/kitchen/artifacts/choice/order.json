@@ -1,0 +1,24 @@
+{
+  "source": "wav",
+  "matches": [
+    {
+      "word": "cucumber",
+      "distance": 0.0909,
+      "runner_up": 0.8731
+    },
+    {
+      "word": "or",
+      "distance": 0.0839,
+      "runner_up": 0.8619
+    },
+    {
+      "word": "carrot",
+      "distance": 0.1039,
+      "runner_up": 0.7967
+    }
+  ],
+  "transcript": "cucumber or carrot",
+  "items": [],
+  "excluded": [],
+  "clarify": "Which ingredient would you like? Say “and” for both."
+}

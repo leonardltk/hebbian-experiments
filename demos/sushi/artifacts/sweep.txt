@@ -1,0 +1,14 @@
+PASS   grip   +0 mm   filling  +0 mm   gap 4 mm   held 7.06 s   bend  180.5°
+FAIL   grip   -6 mm   filling  +0 mm   gap 4 mm   held 0.40 s   bend  178.4°
+FAIL   grip   -2 mm   filling  +0 mm   gap 4 mm   held 0.54 s   bend   -0.1°
+PASS   grip   -1 mm   filling  +0 mm   gap 4 mm   held 7.08 s   bend  180.4°
+PASS   grip -0.5 mm   filling  +0 mm   gap 4 mm   held 7.08 s   bend  180.3°
+PASS   grip +0.5 mm   filling  +0 mm   gap 4 mm   held 6.40 s   bend  180.4°
+FAIL   grip   +1 mm   filling  +0 mm   gap 4 mm   held 5.92 s   bend  180.5°
+FAIL   grip   +2 mm   filling  +0 mm   gap 4 mm   held 4.32 s   bend  180.4°
+FAIL   grip   +6 mm   filling  +0 mm   gap 4 mm   held 0.60 s   bend  180.4°
+PASS   grip   +0 mm   filling  -4 mm   gap 4 mm   held 7.06 s   bend  180.5°
+PASS   grip   +0 mm   filling  -2 mm   gap 4 mm   held 7.06 s   bend  180.5°
+PASS   grip   +0 mm   filling  +2 mm   gap 4 mm   held 7.06 s   bend  180.5°
+PASS   grip   +0 mm   filling  +4 mm   gap 4 mm   held 7.06 s   bend  180.4°
+FAIL   grip   +0 mm   filling  +0 mm   gap 0 mm   held 4.10 s   bend   -0.1°

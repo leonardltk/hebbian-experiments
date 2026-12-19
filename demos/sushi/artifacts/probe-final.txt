@@ -1,0 +1,43 @@
+0.20 grip 0.0209 hand [156.5   9.2  67.5] tab [154.   0.  32.] {'world'}
+0.40 grip 0.0962 hand [156.5   9.2  67.5] tab [154.   0.  32.] {'world'}
+0.60 grip 0.1775 hand [156.5   9.2  67.5] tab [154.   0.  32.] {'world'}
+0.80 grip 0.2588 hand [156.5   9.2  67.5] tab [154.   0.  32.] {'world'}
+1.00 grip 0.3402 hand [156.5   9.2  67.5] tab [154.   0.  32.] {'world'}
+1.20 grip 0.4215 hand [156.5   9.2  67.5] tab [154.   0.  32.] {'world'}
+1.35 grip 0.4823 hand [156.5   9.2  67.5] tab [154.   0.  32.] {'world'}
+1.55 grip 0.514 hand [155.3   9.1  62.5] tab [154.   0.  32.] {'world'}
+1.75 grip 0.518 hand [153.6   9.   47. ] tab [154.   0.  32.] {'world'}
+1.95 grip 0.5185 hand [157.4  10.5  35.4] tab [156.1   0.5  31.1] {'world'}
+2.15 grip 0.5186 hand [154.5   9.3  23.3] tab [159.7   0.   32. ] {'world'}
+2.35 grip 0.5186 hand [156.    9.3  23.5] tab [163.4   0.   32. ] {'world'}
+2.55 grip 0.4852 hand [156.3   9.3  23.5] tab [1.671e+02 1.000e-01 3.200e+01] {'world'}
+2.75 grip 0.4055 hand [156.3   9.3  23.5] tab [1.708e+02 1.000e-01 3.200e+01] {'world'}
+2.95 grip 0.3242 hand [156.3   9.3  23.5] tab [1.744e+02 1.000e-01 3.200e+01] {'world'}
+3.15 grip 0.2429 hand [156.3   9.3  23.5] tab [1.781e+02 1.000e-01 3.200e+01] {'world'}
+3.35 grip 0.1616 hand [156.3   9.3  23.5] tab [1.818e+02 1.000e-01 3.200e+01] {'world'}
+3.55 grip 0.1325 hand [158.    8.6  28. ] tab [185.4   0.2  32. ] {'world'}
+3.75 grip 0.0599 hand [161.8   9.3  44.6] tab [189.1   0.2  31.9] {'world'}
+3.95 grip 0.0095 hand [161.6   9.4  61. ] tab [209.1   0.4   9.9] {'world'}
+4.15 grip 0.0024 hand [158.6   9.2  67.9] tab [241.8   0.6  10. ] {'world'}
+4.35 grip 0.0015 hand [156.9   9.   67.6] tab [274.4   0.8  10. ] {'world'}
+4.55 grip 0.0014 hand [156.7   9.   67.5] tab [307.1   1.1  10. ] {'world'}
+4.75 grip 0.0014 hand [156.7   9.   67.5] tab [339.7   1.3  10. ] {'world'}
+4.85 grip 0.0014 hand [156.7   9.   67.5] tab [356.1   1.5  10. ] {'world'}
+5.05 grip 0.0388 hand [156.7   9.   67.5] tab [388.7   1.7  10. ] {'world'}
+5.25 grip 0.1189 hand [156.7   9.   67.5] tab [421.4   1.9  10. ] {'world'}
+5.45 grip 0.2002 hand [156.7   9.   67.5] tab [454.    2.2  10. ] {'world'}
+5.65 grip 0.2816 hand [156.7   9.   67.5] tab [486.7   2.4  10. ] {'world'}
+5.75 grip 0.3222 hand [156.7   9.   67.5] tab [503.    2.5  10. ] {'world'}
+test 0.009 0.009 0.28 0.0 bilateral_s 0.0 peak_lift_mm 0 end [0.503  0.0025 0.01  ]
+offset 9 mm   depth 7 mm   held 0.000 s   peak lift 0.00 mm
+offset 9 mm   depth 10 mm   held 0.000 s   peak lift 0.00 mm
+offset 9 mm   depth 12 mm   held 0.000 s   peak lift 0.00 mm
+offset 10 mm   depth 7 mm   held 2.124 s   peak lift 43.68 mm
+offset 10 mm   depth 10 mm   held 2.142 s   peak lift 43.67 mm
+offset 10 mm   depth 12 mm   held 2.138 s   peak lift 43.56 mm
+offset 11 mm   depth 7 mm   held 1.980 s   peak lift 43.47 mm
+offset 11 mm   depth 10 mm   held 2.014 s   peak lift 43.32 mm
+offset 11 mm   depth 12 mm   held 2.000 s   peak lift 43.17 mm
+offset 12 mm   depth 7 mm   held 1.774 s   peak lift 42.54 mm
+offset 12 mm   depth 10 mm   held 1.776 s   peak lift 42.54 mm
+offset 12 mm   depth 12 mm   held 1.786 s   peak lift 42.56 mm

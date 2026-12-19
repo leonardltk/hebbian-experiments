@@ -1,0 +1,17 @@
+test_config_has_only_sim (test_dance.Constraints.test_config_has_only_sim) ... ok
+test_refuse_hardware_and_busy_or_faulted_arm (test_dance.Constraints.test_refuse_hardware_and_busy_or_faulted_arm) ... ok
+test_reversal_has_through_motion (test_dance.Constraints.test_reversal_has_through_motion) ... ok
+test_workspace_and_fk (test_dance.Constraints.test_workspace_and_fk) ... ok
+test_codec_and_detector (test_dance.Detection.test_codec_and_detector) ... ok
+test_letterbox_and_24hz_input (test_dance.Detection.test_letterbox_and_24hz_input) ... ok
+test_local_only (test_dance.Detection.test_local_only) ... ok
+test_multiple_markers (test_dance.Detection.test_multiple_markers) ... ok
+test_short_gaps_and_rejections (test_dance.Detection.test_short_gaps_and_rejections) ... ok
+test_deadband (test_dance.Metrics.test_deadband) ... ok
+test_known_delay_and_unmatched_events (test_dance.Metrics.test_known_delay_and_unmatched_events) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.905s
+
+OK
+Maximum compressed marker error 0.564 px.

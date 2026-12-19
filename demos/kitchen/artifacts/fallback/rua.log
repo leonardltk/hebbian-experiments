@@ -1,0 +1,7 @@
+2026-12-19T16:39:59.596331Z  INFO hebbian_rua_server::serve: Simulator plant sockets are ready socket_directory=demos/kitchen/c1_g0haz/w arms=["arm"]
+2026-12-19T16:39:59.976184Z  INFO hebbian_rua_server::media: Media HTTP endpoint address=127.0.0.1:19224
+2026-12-19T16:39:59.976319Z  INFO hebbian_rua_server::run::fleet: Started controller controller="main"
+HTTP on http://127.0.0.1:19124
+2026-12-19T16:40:00.195683Z  INFO hebbian_rua_server::controller_backend::setup: Waiting for the simulator to connect arm="arm"
+{"arm":"arm","cycles":716,"max_ms":20.015,"median_ms":20.015,"overruns":0,"p999_ms":20.015,"p99_ms":20.015,"trace":{"dropped":0,"error":null,"path":"demos/kitchen/c1_g0haz/recordings/api-groups/traces/main/controller-1797698400734645000-trace.jsonl","segments":["demos/kitchen/c1_g0haz/recordings/api-groups/traces/main/controller-1797698400734645000-trace.jsonl"],"written":661},"tripped":null}
+2026-12-19T16:40:15.738633Z  INFO hebbian_rua_server::controller_supervisor: Controller shut down cleanly

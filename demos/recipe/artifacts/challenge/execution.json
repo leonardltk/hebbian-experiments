@@ -1,0 +1,45 @@
+{
+  "observed_bottom_up": [
+    "RICE",
+    "EGG",
+    "TUNA"
+  ],
+  "layers": [
+    {
+      "name": "RICE",
+      "lift_with_both_jaws_mm": 58.063,
+      "carry_both_jaws": 440,
+      "carry_steps": 440,
+      "center_error_mm": 0.466,
+      "height_error_mm": 0.146,
+      "supported": true,
+      "speed_mm_s": 0.0,
+      "pass": true
+    },
+    {
+      "name": "EGG",
+      "lift_with_both_jaws_mm": 58.24,
+      "carry_both_jaws": 440,
+      "carry_steps": 440,
+      "center_error_mm": 0.64,
+      "height_error_mm": 0.199,
+      "supported": true,
+      "speed_mm_s": 0.0,
+      "pass": true
+    },
+    {
+      "name": "TUNA",
+      "lift_with_both_jaws_mm": 58.058,
+      "carry_both_jaws": 440,
+      "carry_steps": 440,
+      "center_error_mm": 0.375,
+      "height_error_mm": 0.226,
+      "supported": true,
+      "speed_mm_s": 0.0,
+      "pass": true
+    }
+  ],
+  "unused": "NORI",
+  "unused_displacement_mm": 0.05,
+  "pass": true
+}

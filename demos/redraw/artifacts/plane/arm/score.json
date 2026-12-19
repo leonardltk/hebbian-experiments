@@ -1,0 +1,94 @@
+{
+  "samples": 1706,
+  "strokes": 4,
+  "raw_intervals": 7,
+  "groups": 4,
+  "lifts": [
+    {
+      "after_s": 13.22,
+      "clearance_mm": 13.53,
+      "duration_s": 2.04
+    },
+    {
+      "after_s": 20.74,
+      "clearance_mm": 13.46,
+      "duration_s": 2.44
+    },
+    {
+      "after_s": 29.5,
+      "clearance_mm": 13.43,
+      "duration_s": 1.98
+    }
+  ],
+  "small_gaps": 3,
+  "largest_small_gap_s": 0.08,
+  "ink_travel_mm": 499.48,
+  "reference_mm": 504.81,
+  "started_up": true,
+  "ended_up": true,
+  "target_to_ink_mm": {
+    "rms": 0.6201,
+    "p95": 1.1412,
+    "max": 1.6313
+  },
+  "ink_to_target_mm": {
+    "rms": 0.6269,
+    "p95": 1.1422,
+    "max": 1.6651
+  },
+  "combined_mm": {
+    "rms": 0.6235,
+    "p95": 1.1415,
+    "max": 1.6651
+  },
+  "endpoint_mm": {
+    "rms": 1.2174,
+    "p95": 1.6961,
+    "max": 1.7063
+  },
+  "target_within_nib_pct": 99.95,
+  "by_stroke": [
+    {
+      "raw_intervals": 4,
+      "reference_points": 961,
+      "measured_points": 939,
+      "combined_mm": {
+        "rms": 0.5464,
+        "p95": 0.9739,
+        "max": 1.6313
+      }
+    },
+    {
+      "raw_intervals": 1,
+      "reference_points": 586,
+      "measured_points": 591,
+      "combined_mm": {
+        "rms": 0.8502,
+        "p95": 1.159,
+        "max": 1.6651
+      }
+    },
+    {
+      "raw_intervals": 1,
+      "reference_points": 449,
+      "measured_points": 443,
+      "combined_mm": {
+        "rms": 0.3867,
+        "p95": 0.6439,
+        "max": 0.7136
+      }
+    },
+    {
+      "raw_intervals": 1,
+      "reference_points": 30,
+      "measured_points": 35,
+      "combined_mm": {
+        "rms": 0.5098,
+        "p95": 0.8649,
+        "max": 1.66
+      }
+    }
+  ],
+  "pass": true,
+  "completed_holding": true
+}

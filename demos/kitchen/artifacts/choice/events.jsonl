@@ -1,0 +1,3 @@
+{"event": "verified", "robot": "so101-mujoco", "mode": "disabled", "joints": [-1.45, -0.42, 0.22, 1.235, -0.0413]}
+{"event": "clarify", "question": "Which ingredient would you like? Say \u201cand\u201d for both."}
+{"event": "done", "mode": "disabled", "joints": [-1.45, -0.42, 0.22, 1.235, -0.0413]}

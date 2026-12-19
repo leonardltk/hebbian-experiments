@@ -1,0 +1,5 @@
+{"event": "verified", "robot": "so101-mujoco", "mode": "disabled", "joints": [-1.45, -0.42, 0.22, 1.235, 0.0487]}
+{"event": "enabled"}
+{"event": "start", "item": "carrot", "plan": [["approach", [-1.175, 0.4078, -0.66353, 1.56152, 0.0487], 1.2], ["lower", [-1.175, 0.4078, -0.39853, 1.56152, 0.0487], 0.65], ["plate", [-0.08085106382978724, 0.4078, -0.39853, 1.56152, 0.0487], 0.58], ["lift", [-0.08085106382978724, 0.4078, -0.66353, 1.56152, 0.0487], 0.65], ["park", [-1.45, -0.42, 0.22, 1.235, 0.0487], 1.25]]}
+{"event": "result", "item": "carrot", "phase": {"state": "completed"}}
+{"event": "failure", "error": "RuntimeError('Unsafe simulator state. Refusing motion.')"}

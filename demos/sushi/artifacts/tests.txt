@@ -1,0 +1,13 @@
+test_free_tab (test_sushi.Tests.test_free_tab) ... ok
+test_incomplete_or_false_success (test_sushi.Tests.test_incomplete_or_false_success) ... ok
+test_late_regrasp_fails (test_sushi.Tests.test_late_regrasp_fails) ... ok
+test_misaligned_grasp (test_sushi.Tests.test_misaligned_grasp) ... ok
+test_no_hinge_clearance (test_sushi.Tests.test_no_hinge_clearance) ... ok
+test_no_scripted_prop_motion (test_sushi.Tests.test_no_scripted_prop_motion) ... ok
+test_roll_and_fold (test_sushi.Tests.test_roll_and_fold) ... ok
+test_simulator_only (test_sushi.Tests.test_simulator_only) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.142s
+
+OK

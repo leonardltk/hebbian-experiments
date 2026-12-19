@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "tests": {
+    "started_flat": true,
+    "held_through_fold": true,
+    "crossed": true,
+    "folded": true,
+    "filling_between_panels": true,
+    "released_and_stable": true,
+    "no_other_arm_contacts": true
+  },
+  "samples": 792,
+  "seconds": 15.82,
+  "max_dt": 0.02,
+  "longest_bilateral_s": 7.82,
+  "grip_intervals": 1,
+  "held_lift_mm": 97.41,
+  "held_bend_deg": 180.82,
+  "tab_travel_x_mm": 159.29,
+  "hinge_deg": [
+    88.98,
+    91.51
+  ],
+  "bend_deg": 180.49,
+  "final_800ms_tab_drift_mm": 0.002,
+  "filling_delta_mm": [
+    1.519,
+    0.0,
+    0.053
+  ],
+  "filling_turn_y_deg": 5.08
+}

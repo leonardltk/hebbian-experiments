@@ -1,0 +1,95 @@
+{
+  "text": {
+    "exact": true,
+    "reference": [
+      "RICE",
+      "NORI",
+      "EGG"
+    ],
+    "decoded": [
+      "RICE",
+      "NORI",
+      "EGG"
+    ],
+    "characters_correct": 11,
+    "characters_total": 11,
+    "words_correct": 3,
+    "words_total": 3
+  },
+  "reproduction": {
+    "source_intervals": 19,
+    "copy_intervals": 19,
+    "source_contact_samples": 4077,
+    "copy_contact_samples": 4824,
+    "mean_mm": 0.404,
+    "p95_mm": 0.99,
+    "source_within_1mm_pct": 95.27,
+    "copy_within_1mm_pct": 95.79,
+    "pass": true
+  },
+  "execution": {
+    "observed_bottom_up": [
+      "RICE",
+      "NORI",
+      "EGG"
+    ],
+    "layers": [
+      {
+        "name": "RICE",
+        "lift_with_both_jaws_mm": 58.063,
+        "carry_both_jaws": 440,
+        "carry_steps": 440,
+        "center_error_mm": 0.466,
+        "height_error_mm": 0.146,
+        "supported": true,
+        "speed_mm_s": 0.0,
+        "pass": true
+      },
+      {
+        "name": "NORI",
+        "lift_with_both_jaws_mm": 58.233,
+        "carry_both_jaws": 440,
+        "carry_steps": 440,
+        "center_error_mm": 0.666,
+        "height_error_mm": 0.183,
+        "supported": true,
+        "speed_mm_s": 0.0,
+        "pass": true
+      },
+      {
+        "name": "EGG",
+        "lift_with_both_jaws_mm": 58.24,
+        "carry_both_jaws": 440,
+        "carry_steps": 440,
+        "center_error_mm": 0.594,
+        "height_error_mm": 0.209,
+        "supported": true,
+        "speed_mm_s": 0.0,
+        "pass": true
+      }
+    ],
+    "unused": "TUNA",
+    "unused_displacement_mm": 0.05,
+    "pass": true
+  },
+  "end_to_end": true,
+  "identity": {
+    "model": "so101_soft_gripper_camera",
+    "pin": "cebc667f5c8df182d08f248ce0760b8e4e2e71a0",
+    "mujoco": "4.1.0",
+    "control": "local MuJoCo actuators",
+    "timestep_s": 0.0025
+  },
+  "sim_seconds": {
+    "author": 23.39,
+    "copy": 25.29,
+    "stack": 22.13
+  },
+  "samples_xyz": 2338,
+  "prop_qpos_order": [
+    "RICE",
+    "NORI",
+    "TUNA",
+    "EGG"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "profile": "so101-bimanual-mujoco",
+  "trace_end_s": 79.66,
+  "changed_samples": 3897,
+  "arms": {
+    "left": {
+      "contact_samples": 1232,
+      "intervals": 4,
+      "sampled_path_mm": 441.4
+    },
+    "right": {
+      "contact_samples": 912,
+      "intervals": 2,
+      "sampled_path_mm": 295.9
+    }
+  },
+  "overlapping_contact_samples": 0,
+  "arm_collision_samples": 0,
+  "mirrored_contour_p95_mm": 2.14,
+  "mirrored_spot_p95_mm": 1.36,
+  "verified_decisions": [
+    {
+      "agent": "left",
+      "frame": "00-left_page.jpg",
+      "intent": "Start with a blue wing on the empty page",
+      "blue_pixels": 0,
+      "coral_pixels": 0,
+      "features": {}
+    },
+    {
+      "agent": "right",
+      "frame": "01-right_page.jpg",
+      "intent": "Reflect the observed blue contour and add a coral spot",
+      "blue_pixels": 3018,
+      "coral_pixels": 0,
+      "features": {
+        "arc_samples": 21,
+        "bounds_mm": [
+          [
+            -0.0,
+            -56.666666666666664
+          ],
+          [
+            70.5,
+            38.6
+          ]
+        ],
+        "spot_mm": [
+          41.595,
+          14.783333333333339
+        ]
+      }
+    },
+    {
+      "agent": "left",
+      "frame": "02-left_page.jpg",
+      "intent": "Reflect the coral spot and finish the body and feelers",
+      "blue_pixels": 3656,
+      "coral_pixels": 3372,
+      "features": {
+        "coral_spot_mm": [
+          42.5,
+          15.0
+        ],
+        "radius_mm": 7.25
+      }
+    }
+  ],
+  "blank_right_strokes": 0,
+  "left_without_coral_strokes": 0,
+  "contact_intervals": [
+    {
+      "side": "left",
+      "start": 3.7,
+      "end": 17.12,
+      "mm": 264.9
+    },
+    {
+      "side": "right",
+      "start": 21.84,
+      "end": 35.66,
+      "mm": 248.8
+    },
+    {
+      "side": "right",
+      "start": 37.66,
+      "end": 42.04,
+      "mm": 47.0
+    },
+    {
+      "side": "left",
+      "start": 46.36,
+      "end": 50.74,
+      "mm": 46.5
+    },
+    {
+      "side": "left",
+      "start": 52.74,
+      "end": 56.08,
+      "mm": 66.1
+    },
+    {
+      "side": "left",
+      "start": 57.94,
+      "end": 61.36,
+      "mm": 63.9
+    }
+  ]
+}

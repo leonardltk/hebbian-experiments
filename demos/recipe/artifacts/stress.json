@@ -1,0 +1,1584 @@
+{
+  "summary": {
+    "0.12 mm exact": 24,
+    "0.30 mm exact": 24,
+    "0.60 mm reject": 21,
+    "prop pass": 24,
+    "0.60 mm exact": 2,
+    "0.60 mm wrong": 1
+  },
+  "cases": [
+    {
+      "intended": [
+        "RICE",
+        "NORI",
+        "TUNA"
+      ],
+      "writer": 1000,
+      "sensor": 4000,
+      "0.12": [
+        "RICE",
+        "NORI",
+        "TUNA"
+      ],
+      "0.3": [
+        "RICE",
+        "NORI",
+        "TUNA"
+      ],
+      "0.6": "discontinuous motion",
+      "execution": {
+        "observed_bottom_up": [
+          "RICE",
+          "NORI",
+          "TUNA"
+        ],
+        "layers": [
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.063,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.465,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.669,
+            "height_error_mm": 0.183,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.383,
+            "height_error_mm": 0.21,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "EGG",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "RICE",
+        "NORI",
+        "EGG"
+      ],
+      "writer": 1001,
+      "sensor": 4001,
+      "0.12": [
+        "RICE",
+        "NORI",
+        "EGG"
+      ],
+      "0.3": [
+        "RICE",
+        "NORI",
+        "EGG"
+      ],
+      "0.6": "discontinuous motion",
+      "execution": {
+        "observed_bottom_up": [
+          "RICE",
+          "NORI",
+          "EGG"
+        ],
+        "layers": [
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.063,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.466,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.666,
+            "height_error_mm": 0.183,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.594,
+            "height_error_mm": 0.209,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "TUNA",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "RICE",
+        "TUNA",
+        "NORI"
+      ],
+      "writer": 1002,
+      "sensor": 4002,
+      "0.12": [
+        "RICE",
+        "TUNA",
+        "NORI"
+      ],
+      "0.3": [
+        "RICE",
+        "TUNA",
+        "NORI"
+      ],
+      "0.6": "incomplete or empty note",
+      "execution": {
+        "observed_bottom_up": [
+          "RICE",
+          "TUNA",
+          "NORI"
+        ],
+        "layers": [
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.063,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.465,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.429,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.612,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "EGG",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "RICE",
+        "TUNA",
+        "EGG"
+      ],
+      "writer": 1003,
+      "sensor": 4003,
+      "0.12": [
+        "RICE",
+        "TUNA",
+        "EGG"
+      ],
+      "0.3": [
+        "RICE",
+        "TUNA",
+        "EGG"
+      ],
+      "0.6": "incomplete or empty note",
+      "execution": {
+        "observed_bottom_up": [
+          "RICE",
+          "TUNA",
+          "EGG"
+        ],
+        "layers": [
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.063,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.466,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.426,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.602,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "NORI",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "RICE",
+        "EGG",
+        "NORI"
+      ],
+      "writer": 1004,
+      "sensor": 4004,
+      "0.12": [
+        "RICE",
+        "EGG",
+        "NORI"
+      ],
+      "0.3": [
+        "RICE",
+        "EGG",
+        "NORI"
+      ],
+      "0.6": "discontinuous motion",
+      "execution": {
+        "observed_bottom_up": [
+          "RICE",
+          "EGG",
+          "NORI"
+        ],
+        "layers": [
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.063,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.466,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.64,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.612,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "TUNA",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "RICE",
+        "EGG",
+        "TUNA"
+      ],
+      "writer": 1005,
+      "sensor": 4005,
+      "0.12": [
+        "RICE",
+        "EGG",
+        "TUNA"
+      ],
+      "0.3": [
+        "RICE",
+        "EGG",
+        "TUNA"
+      ],
+      "0.6": "incomplete or empty note",
+      "execution": {
+        "observed_bottom_up": [
+          "RICE",
+          "EGG",
+          "TUNA"
+        ],
+        "layers": [
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.063,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.466,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.64,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.375,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "NORI",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "NORI",
+        "RICE",
+        "TUNA"
+      ],
+      "writer": 1006,
+      "sensor": 4006,
+      "0.12": [
+        "NORI",
+        "RICE",
+        "TUNA"
+      ],
+      "0.3": [
+        "NORI",
+        "RICE",
+        "TUNA"
+      ],
+      "0.6": "incomplete or empty note",
+      "execution": {
+        "observed_bottom_up": [
+          "NORI",
+          "RICE",
+          "TUNA"
+        ],
+        "layers": [
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.14,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.517,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.407,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.371,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "EGG",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "NORI",
+        "RICE",
+        "EGG"
+      ],
+      "writer": 1007,
+      "sensor": 4007,
+      "0.12": [
+        "NORI",
+        "RICE",
+        "EGG"
+      ],
+      "0.3": [
+        "NORI",
+        "RICE",
+        "EGG"
+      ],
+      "0.6": "discontinuous motion",
+      "execution": {
+        "observed_bottom_up": [
+          "NORI",
+          "RICE",
+          "EGG"
+        ],
+        "layers": [
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.14,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.516,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.41,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.608,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "TUNA",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "NORI",
+        "TUNA",
+        "RICE"
+      ],
+      "writer": 1008,
+      "sensor": 4008,
+      "0.12": [
+        "NORI",
+        "TUNA",
+        "RICE"
+      ],
+      "0.3": [
+        "NORI",
+        "TUNA",
+        "RICE"
+      ],
+      "0.6": "discontinuous motion",
+      "execution": {
+        "observed_bottom_up": [
+          "NORI",
+          "TUNA",
+          "RICE"
+        ],
+        "layers": [
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.14,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.517,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.425,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.356,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "EGG",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "NORI",
+        "TUNA",
+        "EGG"
+      ],
+      "writer": 1009,
+      "sensor": 4009,
+      "0.12": [
+        "NORI",
+        "TUNA",
+        "EGG"
+      ],
+      "0.3": [
+        "NORI",
+        "TUNA",
+        "EGG"
+      ],
+      "0.6": "incomplete or empty note",
+      "execution": {
+        "observed_bottom_up": [
+          "NORI",
+          "TUNA",
+          "EGG"
+        ],
+        "layers": [
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.14,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.517,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.425,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.608,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "RICE",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "NORI",
+        "EGG",
+        "RICE"
+      ],
+      "writer": 1010,
+      "sensor": 4010,
+      "0.12": [
+        "NORI",
+        "EGG",
+        "RICE"
+      ],
+      "0.3": [
+        "NORI",
+        "EGG",
+        "RICE"
+      ],
+      "0.6": "discontinuous motion",
+      "execution": {
+        "observed_bottom_up": [
+          "NORI",
+          "EGG",
+          "RICE"
+        ],
+        "layers": [
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.14,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.516,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.65,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.356,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "TUNA",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "NORI",
+        "EGG",
+        "TUNA"
+      ],
+      "writer": 1011,
+      "sensor": 4011,
+      "0.12": [
+        "NORI",
+        "EGG",
+        "TUNA"
+      ],
+      "0.3": [
+        "NORI",
+        "EGG",
+        "TUNA"
+      ],
+      "0.6": "incomplete or empty note",
+      "execution": {
+        "observed_bottom_up": [
+          "NORI",
+          "EGG",
+          "TUNA"
+        ],
+        "layers": [
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.14,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.517,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.648,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.371,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "RICE",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "TUNA",
+        "RICE",
+        "NORI"
+      ],
+      "writer": 1012,
+      "sensor": 4012,
+      "0.12": [
+        "TUNA",
+        "RICE",
+        "NORI"
+      ],
+      "0.3": [
+        "TUNA",
+        "RICE",
+        "NORI"
+      ],
+      "0.6": "incomplete or empty note",
+      "execution": {
+        "observed_bottom_up": [
+          "TUNA",
+          "RICE",
+          "NORI"
+        ],
+        "layers": [
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.057,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.491,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.403,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.607,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "EGG",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "TUNA",
+        "RICE",
+        "EGG"
+      ],
+      "writer": 1013,
+      "sensor": 4013,
+      "0.12": [
+        "TUNA",
+        "RICE",
+        "EGG"
+      ],
+      "0.3": [
+        "TUNA",
+        "RICE",
+        "EGG"
+      ],
+      "0.6": "discontinuous motion",
+      "execution": {
+        "observed_bottom_up": [
+          "TUNA",
+          "RICE",
+          "EGG"
+        ],
+        "layers": [
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.057,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.49,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.406,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.606,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "NORI",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "TUNA",
+        "NORI",
+        "RICE"
+      ],
+      "writer": 1014,
+      "sensor": 4014,
+      "0.12": [
+        "TUNA",
+        "NORI",
+        "RICE"
+      ],
+      "0.3": [
+        "TUNA",
+        "NORI",
+        "RICE"
+      ],
+      "0.6": "incomplete or empty note",
+      "execution": {
+        "observed_bottom_up": [
+          "TUNA",
+          "NORI",
+          "RICE"
+        ],
+        "layers": [
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.057,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.491,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.658,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.354,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "EGG",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "TUNA",
+        "NORI",
+        "EGG"
+      ],
+      "writer": 1015,
+      "sensor": 4015,
+      "0.12": [
+        "TUNA",
+        "NORI",
+        "EGG"
+      ],
+      "0.3": [
+        "TUNA",
+        "NORI",
+        "EGG"
+      ],
+      "0.6": [
+        "TUNA",
+        "NORI",
+        "EGG"
+      ],
+      "execution": {
+        "observed_bottom_up": [
+          "TUNA",
+          "NORI",
+          "EGG"
+        ],
+        "layers": [
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.057,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.491,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.657,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.606,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "RICE",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "TUNA",
+        "EGG",
+        "RICE"
+      ],
+      "writer": 1016,
+      "sensor": 4016,
+      "0.12": [
+        "TUNA",
+        "EGG",
+        "RICE"
+      ],
+      "0.3": [
+        "TUNA",
+        "EGG",
+        "RICE"
+      ],
+      "0.6": "incomplete or empty note",
+      "execution": {
+        "observed_bottom_up": [
+          "TUNA",
+          "EGG",
+          "RICE"
+        ],
+        "layers": [
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.057,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.49,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.646,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.353,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "NORI",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "TUNA",
+        "EGG",
+        "NORI"
+      ],
+      "writer": 1017,
+      "sensor": 4017,
+      "0.12": [
+        "TUNA",
+        "EGG",
+        "NORI"
+      ],
+      "0.3": [
+        "TUNA",
+        "EGG",
+        "NORI"
+      ],
+      "0.6": "discontinuous motion",
+      "execution": {
+        "observed_bottom_up": [
+          "TUNA",
+          "EGG",
+          "NORI"
+        ],
+        "layers": [
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.057,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.491,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.643,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.607,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "RICE",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "EGG",
+        "RICE",
+        "NORI"
+      ],
+      "writer": 1018,
+      "sensor": 4018,
+      "0.12": [
+        "EGG",
+        "RICE",
+        "NORI"
+      ],
+      "0.3": [
+        "EGG",
+        "RICE",
+        "NORI"
+      ],
+      "0.6": "incomplete or empty note",
+      "execution": {
+        "observed_bottom_up": [
+          "EGG",
+          "RICE",
+          "NORI"
+        ],
+        "layers": [
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.691,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.396,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.613,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "TUNA",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "EGG",
+        "RICE",
+        "TUNA"
+      ],
+      "writer": 1019,
+      "sensor": 4019,
+      "0.12": [
+        "EGG",
+        "RICE",
+        "TUNA"
+      ],
+      "0.3": [
+        "EGG",
+        "RICE",
+        "TUNA"
+      ],
+      "0.6": "discontinuous motion",
+      "execution": {
+        "observed_bottom_up": [
+          "EGG",
+          "RICE",
+          "TUNA"
+        ],
+        "layers": [
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.691,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.396,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.377,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "NORI",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "EGG",
+        "NORI",
+        "RICE"
+      ],
+      "writer": 1020,
+      "sensor": 4020,
+      "0.12": [
+        "EGG",
+        "NORI",
+        "RICE"
+      ],
+      "0.3": [
+        "EGG",
+        "NORI",
+        "RICE"
+      ],
+      "0.6": "incomplete or empty note",
+      "execution": {
+        "observed_bottom_up": [
+          "EGG",
+          "NORI",
+          "RICE"
+        ],
+        "layers": [
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.691,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.663,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.347,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "TUNA",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "EGG",
+        "NORI",
+        "TUNA"
+      ],
+      "writer": 1021,
+      "sensor": 4021,
+      "0.12": [
+        "EGG",
+        "NORI",
+        "TUNA"
+      ],
+      "0.3": [
+        "EGG",
+        "NORI",
+        "TUNA"
+      ],
+      "0.6": "discontinuous motion",
+      "execution": {
+        "observed_bottom_up": [
+          "EGG",
+          "NORI",
+          "TUNA"
+        ],
+        "layers": [
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.691,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.665,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.377,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "RICE",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "EGG",
+        "TUNA",
+        "RICE"
+      ],
+      "writer": 1022,
+      "sensor": 4022,
+      "0.12": [
+        "EGG",
+        "TUNA",
+        "RICE"
+      ],
+      "0.3": [
+        "EGG",
+        "TUNA",
+        "RICE"
+      ],
+      "0.6": [
+        "EOG",
+        "TUNA",
+        "RICE"
+      ],
+      "execution": {
+        "observed_bottom_up": [
+          "EGG",
+          "TUNA",
+          "RICE"
+        ],
+        "layers": [
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.691,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.427,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "RICE",
+            "lift_with_both_jaws_mm": 58.064,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.347,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "NORI",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    },
+    {
+      "intended": [
+        "EGG",
+        "TUNA",
+        "NORI"
+      ],
+      "writer": 1023,
+      "sensor": 4023,
+      "0.12": [
+        "EGG",
+        "TUNA",
+        "NORI"
+      ],
+      "0.3": [
+        "EGG",
+        "TUNA",
+        "NORI"
+      ],
+      "0.6": [
+        "EGG",
+        "TUNA",
+        "NORI"
+      ],
+      "execution": {
+        "observed_bottom_up": [
+          "EGG",
+          "TUNA",
+          "NORI"
+        ],
+        "layers": [
+          {
+            "name": "EGG",
+            "lift_with_both_jaws_mm": 58.24,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.69,
+            "height_error_mm": 0.146,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "TUNA",
+            "lift_with_both_jaws_mm": 58.058,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.43,
+            "height_error_mm": 0.199,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          },
+          {
+            "name": "NORI",
+            "lift_with_both_jaws_mm": 58.233,
+            "carry_both_jaws": 440,
+            "carry_steps": 440,
+            "center_error_mm": 0.613,
+            "height_error_mm": 0.226,
+            "supported": true,
+            "speed_mm_s": 0.0,
+            "pass": true
+          }
+        ],
+        "unused": "RICE",
+        "unused_displacement_mm": 0.05,
+        "pass": true
+      }
+    }
+  ]
+}

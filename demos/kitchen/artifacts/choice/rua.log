@@ -1,0 +1,7 @@
+2026-12-19T16:39:24.210492Z  INFO hebbian_rua_server::serve: Simulator plant sockets are ready socket_directory=demos/kitchen/j_pdif97/w arms=["arm"]
+2026-12-19T16:39:24.587893Z  INFO hebbian_rua_server::media: Media HTTP endpoint address=127.0.0.1:19224
+2026-12-19T16:39:24.588037Z  INFO hebbian_rua_server::run::fleet: Started controller controller="main"
+HTTP on http://127.0.0.1:19124
+2026-12-19T16:39:24.774019Z  INFO hebbian_rua_server::controller_backend::setup: Waiting for the simulator to connect arm="arm"
+{"arm":"arm","cycles":61,"max_ms":20.015,"median_ms":20.015,"overruns":0,"p999_ms":20.015,"p99_ms":20.015,"trace":{"dropped":0,"error":null,"path":"demos/kitchen/j_pdif97/recordings/api-groups/traces/main/controller-1797698365225119000-trace.jsonl","segments":["demos/kitchen/j_pdif97/recordings/api-groups/traces/main/controller-1797698365225119000-trace.jsonl"],"written":0},"tripped":null}
+2026-12-19T16:39:27.177902Z  INFO hebbian_rua_server::controller_supervisor: Controller shut down cleanly

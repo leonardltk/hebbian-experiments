@@ -1,0 +1,4 @@
+PASS reference  360 frames, 611 controller samples, 9 matches, 154.61 ms MAE, 21.82 mm RMSE, source panel RGB MAE 0.56/255. Three jobs completed, returned, disabled, no trip, no dropped cycles.
+PASS show  360 frames, 605 controller samples, 9 matches, 33.81 ms MAE, 11.14 mm RMSE, source panel RGB MAE 0.56/255. Three jobs completed, returned, disabled, no trip, no dropped cycles.
+PASS alternate  240 frames, 406 controller samples, 6 matches, 29.92 ms MAE, 8.47 mm RMSE, source panel RGB MAE 0.79/255. Three jobs completed, returned, disabled, no trip, no dropped cycles.
+Identical source trajectories. Mean absolute timing error decreased by 78.1%.

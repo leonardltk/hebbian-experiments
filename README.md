@@ -1,5 +1,7 @@
 # SO-101 simulator practice
 
+[Explore six robot demos](demos/README.md) · [Download the replay reel](demos/All-six.mp4)
+
 The sibling `../rua` checkout provides the compiled server, media companion and MuJoCo fixture. Follow the [workspace build steps](https://github.com/leonardltk/hebbian-workspace) once. The standalone Python client here uses the matching published SDK.
 
 ## Start a practice session

@@ -1,0 +1,68 @@
+2026-12-19T16:40:59.494261Z  INFO hebbian_rua_server::serve: Simulator plant sockets are ready socket_directory=demos/sushi/.sz405o7my/w arms=["arm"]
+2026-12-19T16:40:59.962774Z  INFO hebbian_rua_server::media: Media HTTP endpoint address=127.0.0.1:19221
+2026-12-19T16:40:59.962919Z  INFO hebbian_rua_server::run::fleet: Started controller controller="main"
+HTTP on http://127.0.0.1:19121
+2026-12-19T16:41:00.294858Z  INFO hebbian_rua_server::controller_backend::setup: Waiting for the simulator to connect arm="arm"
+Verified so101-mujoco / arm, fresh samples [0.001977425237547461, 0.26188950840330677, -0.6210428613570159, 1.309949679748606, -1.519696463412883]
+ 1.48s   reach       filling 304.0 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 3.40s   roll        filling 275.8 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 4.40s   rise        filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 5.40s   return      filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 6.60s   align       filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 8.02s   open        filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+ 9.04s   descend     filling 275.9 mm   jaws 0/2   tab z  32.0 mm   fold  -0.1°
+10.04s   pinch       filling 275.9 mm   jaws 2/2   tab z  32.0 mm   fold  -0.1°
+10.70s   arc00       filling 275.9 mm   jaws 2/2   tab z  54.3 mm   fold  16.5°
+11.54s   arc01       filling 275.9 mm   jaws 2/2   tab z  82.8 mm   fold  35.2°
+12.38s   arc02       filling 275.9 mm   jaws 2/2   tab z 106.1 mm   fold  55.2°
+13.16s   arc03       filling 275.9 mm   jaws 2/2   tab z 121.2 mm   fold  73.5°
+13.90s   arc04       filling 275.9 mm   jaws 2/2   tab z 128.6 mm   fold  90.4°
+14.60s   arc05       filling 275.9 mm   jaws 2/2   tab z 129.3 mm   fold 104.1°
+15.24s   arc06       filling 275.9 mm   jaws 2/2   tab z 125.3 mm   fold 117.2°
+15.78s   arc07       filling 275.9 mm   jaws 2/2   tab z 116.6 mm   fold 131.9°
+16.44s   arc08       filling 275.9 mm   jaws 2/2   tab z 100.8 mm   fold 151.3°
+17.16s   arc09       filling 275.9 mm   jaws 2/2   tab z  81.2 mm   fold 171.2°
+17.70s   arc10       filling 277.2 mm   jaws 2/2   tab z  71.5 mm   fold 180.5°
+18.54s   release     filling 277.4 mm   jaws 0/2   tab z  71.6 mm   fold 180.4°
+19.66s   clear       filling 277.4 mm   jaws 0/2   tab z  71.6 mm   fold 180.4°
+21.26s   park        filling 277.5 mm   jaws 0/2   tab z  71.6 mm   fold 180.4°
+{"arm":"arm","cycles":1171,"max_ms":20.015,"median_ms":20.015,"overruns":0,"p999_ms":20.015,"p99_ms":20.015,"trace":{"dropped":0,"error":null,"path":"demos/sushi/.sz405o7my/recordings/api-groups/traces/main/controller-1797698461046637000-trace.jsonl","segments":["demos/sushi/.sz405o7my/recordings/api-groups/traces/main/controller-1797698461046637000-trace.jsonl"],"written":1152},"tripped":null}
+2026-12-19T16:41:24.954434Z  INFO hebbian_rua_server::controller_supervisor: Controller shut down cleanly
+Viewer consumed 1171 samples in 596 frames.
+{
+  "passed": true,
+  "tests": {
+    "rolled_first": true,
+    "no_later_push": true,
+    "started_flat": true,
+    "held_through_fold": true,
+    "crossed": true,
+    "folded": true,
+    "filling_between_panels": true,
+    "released_and_stable": true,
+    "no_other_arm_contacts": true
+  },
+  "pre_grasp_delta_x_mm": -28.082,
+  "pre_grasp_turn_y_deg": -94.67,
+  "samples": 1171,
+  "seconds": 23.4,
+  "max_dt": 0.02,
+  "longest_bilateral_s": 7.98,
+  "grip_intervals": 1,
+  "held_lift_mm": 97.41,
+  "held_bend_deg": 180.74,
+  "tab_travel_x_mm": 159.28,
+  "hinge_deg": [
+    88.97,
+    91.47
+  ],
+  "bend_deg": 180.44,
+  "final_800ms_min_clearance_mm": 68.22,
+  "final_800ms_tab_drift_mm": 0.002,
+  "filling_delta_mm": [
+    -26.545,
+    0.211,
+    0.055
+  ],
+  "filling_turn_y_deg": -89.53
+}
