@@ -4,7 +4,7 @@ import unittest
 import math
 from xml.etree import ElementTree as ET
 
-from tabletop import environment, run
+from tabletop import environment, run, restore_objects
 
 
 class TabletopTest(unittest.TestCase):
@@ -15,9 +15,18 @@ class TabletopTest(unittest.TestCase):
         )
         model.opt.timestep = 0.005
         data = mj.MjData(model)
+        data.qpos[::7] += 0.25
+        data.qvel[:] = 1
+        restore_objects(model, data)
+        self.assertTrue((data.qpos == model.qpos0).all())
+        self.assertFalse(data.qvel.any())
         mj.mj_step(model, data, nstep=2000)
         cap, pill, cup = [data.body(name).xpos for name in ("cap", "pill", "cup")]
-        self.assertEqual(model.nq, 21)
+        self.assertEqual(model.nq, 28)
+        far = data.body("far_cup")
+        self.assertLess(math.dist(far.xpos[:2], [0.055, 0.20]), 0.001)
+        self.assertGreater(far.xmat[8], 0.99)
+        self.assertLess(abs(far.xpos[2]), 0.002)
         self.assertLess(math.dist(cap[:2], pill[:2]), 0.017)
         self.assertTrue(0.006 < pill[2] - cap[2] < 0.012)
         self.assertGreater(math.dist(cap[:2], cup[:2]), 0.09)

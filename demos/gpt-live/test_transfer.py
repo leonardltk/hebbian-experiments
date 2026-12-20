@@ -38,6 +38,28 @@ class PillTests(unittest.TestCase):
         )
         self.assertEqual(location(None), "unknown")
 
+    def test_far_landing(self):
+        from transfer import inside_far, far_ready
+
+        scene = dict(
+            far_contact=True,
+            far_upright=1,
+            far_cup=[0.055, 0.20, 0],
+            held=False,
+            pill=[0.058, 0.20, 0.0115],
+        )
+        self.assertTrue(far_ready(scene))
+        self.assertEqual(location(scene), "far_cup")
+        for change in [
+            dict(far_contact=False),
+            dict(held=True),
+            dict(far_upright=0.6),
+            dict(pill=[0.055, 0.20, 0.11]),
+            dict(pill=[0.123, 0.20, 0.009]),
+            dict(pill=[0.083, 0.20, 0.0115]),
+        ]:
+            self.assertFalse(inside_far(dict(scene, **change)))
+
     def test_verify(self):
         scene = dict(
             cup_contact=True,

@@ -1,6 +1,8 @@
 """Calibrated SO-101 waypoints for the tabletop fixture only."""
 
 import asyncio, json, math, time
+import learning
+import flight
 from pathlib import Path
 from hebbian_rua.client.contract.server_api import (
     JobGripper,
@@ -57,6 +59,26 @@ def inside(s):
     )
 
 
+def inside_far(s):
+    return bool(
+        s
+        and s.get("far_contact")
+        and not s["held"]
+        and s["far_upright"] > 0.98
+        and flight.inside_cup2(
+            math.dist(s["pill"][:2], s["far_cup"][:2]), s["pill"][2] - s["far_cup"][2]
+        )
+    )
+
+
+def far_ready(s):
+    return bool(
+        s
+        and s.get("far_upright", 0) > 0.99
+        and math.dist(s["far_cup"], [*flight.CUP_XY, 0]) < 0.015
+    )
+
+
 def aligned(s):
     return (
         min(
@@ -99,6 +121,8 @@ def location(s):
         return "unknown"
     if s["held"]:
         return "gripper"
+    if inside_far(s):
+        return "far_cup"
     if inside(s):
         return "cup"
     if in_cap(s):
@@ -202,9 +226,19 @@ async def transfer(app, ack, destination="cup"):
     if ack:
         app.say("arm", ack[:180])
     peak = 0
+    pan_offset = 0
     for stage, target in steps:
         app.state["phase"] = "Pill · " + stage
         a = await app.check()
+        if stage == "Carry":
+            # Re-aim the calibrated wrist path from the current target bearing.
+            # Maintain wrist yaw while the base rotates.
+            nominal = [0.251, 0.044] if destination == "cup" else [0.245, -0.094]
+            pan_offset = learning.polar(nominal)[0] - learning.polar(s[destination])[0]
+        if stage in ("Carry", "Lower to cap", "Place", "Withdraw"):
+            target = list(target)
+            target[0] += pan_offset
+            target[4] += pan_offset
         if isinstance(target, float):
             step = JobGripper(gripper_opening=target)
         else:
@@ -258,18 +292,26 @@ async def transfer(app, ack, destination="cup"):
     )
 
 
-def swing(joints, destination, percent, speed):
+def swing(joints, destination, percent, speed, shot=None):
     """Begin opening at a pass-through waypoint. Physics determines separation."""
     from hebbian_rua.client.contract.server_api import JobWaypoint
 
     end = list(joints)
-    end[0] = {"cup": -0.28, "cap": 0.51}[destination]
-    mid = list(joints)
-    mid[0] += (end[0] - mid[0]) * percent / 100
+    if destination == "far_cup":
+        # Sweep left while raising and extending the wrist through release.
+        end[:4] = [-1.88, 0.78, -0.86, -1.0]
+        limit = 2.5
+        if shot:
+            end[3] += shot["wrist"]
+            limit = shot["speed"]
+    else:
+        end[0] = {"cup": -0.28, "cap": 0.51}[destination]
+        limit = {1: 0.55, 2: 1.8, 3: 2.2}[speed]
+    mid = [x + (y - x) * percent / 100 for x, y in zip(joints, end)]
     return JobMove(
         goal=JobJointsGoal(joints=end),
         waypoints=[JobWaypoint(at=JobJointsGoal(joints=mid), gripper_opening=0.22)],
-        max_joint_speed={1: 0.55, 2: 1.8, 3: 2.2}[speed],
+        max_joint_speed=limit,
     )
 
 
@@ -282,6 +324,9 @@ async def toss(app, destination, percent, speed):
         return dict(
             completed=False, reason="Need a pickup on the opposite side of the swing"
         )
+    far = destination == "far_cup"
+    if far and not far_ready(s):
+        return dict(completed=False, reason="Cup 2 moved. Use Reset Scene.")
     if destination == "across":
         destination = "cup" if source == "cap" else "cap"
     if not s["held"]:
@@ -299,8 +344,41 @@ async def toss(app, destination, percent, speed):
         or math.dist(s["cap"], [0.245, -0.094, 0]) > 0.003
     ):
         return dict(completed=False, reason="Raised grasp or swing origin unconfirmed")
-    move = swing(a.measured_joints, destination, percent or 50, speed)
-    app.state["phase"] = f"Swing toward {destination}"
+    if far:
+        app.state["phase"] = "Winding up"
+        windup = JobMove(
+            goal=JobJointsGoal(joints=[-0.9, -1.25, 1.25, 0.11, -1.54]),
+            max_joint_speed=1.55,
+        )
+        ready = await app.arm.run_job(
+            [windup], purpose="Wind up", expected_revision=a.revision
+        )
+        a = await app.check()
+        _, s = telemetry(app.launcher)
+        if (
+            not isinstance(ready.phase, JobRunCompleted)
+            or not s
+            or not s["held"]
+            or s["pill"][2] < 0.12
+            or math.dist(s["pill"][:2], [0.19, 0.19]) > 0.055
+        ):
+            return dict(completed=False, reason="Windup grasp unconfirmed")
+    if far and not far_ready(s):
+        return dict(completed=False, reason="Cup 2 moved. Use Reset Scene.")
+    _, s = telemetry(app.launcher)
+    if not s or not s["held"]:
+        return dict(completed=False, reason="Lost contact before swing")
+    path = app.ROOT / ".local/arm-studio/arm-only-20cm-small.jsonl"
+    end = swing(a.measured_joints, destination, 50, speed).goal.joints
+    shot = learning.plan(path, s, destination, a.measured_joints, end, percent)
+    move = swing(a.measured_joints, destination, shot["percent"], speed, shot)
+    setting = (
+        f" · {shot['speed']:.2f} rad/s limit · wrist {math.degrees(move.goal.joints[3]):.0f}°"
+        if far
+        else ""
+    )
+    app.say("event", f"Shot {shot['n']} · open at {shot['percent']:.1f}%{setting}")
+    app.state["phase"] = "Fast throw · Cup 2" if far else f"Swing toward {destination}"
     start = a.measured_joints[0]
     travel = move.goal.joints[0] - start
     last_held = 0
@@ -334,15 +412,45 @@ async def toss(app, destination, percent, speed):
     await asyncio.sleep(0.45)
     _, final = telemetry(app.launcher)
     landing = location(final)
+    if final and far and (final.get("release") or {}).get("stamp", 0) >= shot["stamp"]:
+        if release is None:
+            # Use measured release bearing if camera polling missed separation.
+            origin = learning.polar(shot["source"])[0]
+            release = round(
+                100
+                * (learning.polar(final["release"]["xyz"])[0] - origin)
+                / shot["arc"]
+            )
     if release is None or not final or final["held"]:
         return dict(
             completed=False,
             reason="Moving release unconfirmed. Check current pill location.",
         )
-    app.say(
-        "event",
-        f"Pill inside {landing} · verified"
-        if landing in ("cup", "cap")
-        else "Landing outside verified container positions",
+    hit = landing == destination
+    learning.record(path, shot, final, hit)
+    details = f"{shot['error_mm']} mm from centre"
+    if shot["flight"]:
+        rise = round(
+            1000 * (max(pt[2] for pt in shot["flight"]) - shot["flight"][0][2])
+        )
+        details += f" · {shot['travel_mm']} mm across · {rise} mm rise"
+    app.say("event", details)
+    names = {"cup": "cup 1", "cap": "cap", "far_cup": "cup 2"}
+    message = (
+        f"Pill inside {names[landing]} · verified"
+        if landing in names
+        else "Landing outside verified container positions"
     )
-    return dict(completed=True, release_percent_estimate=release, landing=landing)
+    if not hit:
+        message = f"Missed {names[destination]} · {message}"
+    app.say("event", message)
+    return dict(
+        completed=True,
+        release_percent_estimate=release,
+        landing=landing,
+        target_hit=hit,
+        destination=destination,
+        error_mm=shot["error_mm"],
+        shot_number=shot["n"],
+        tracked=bool(shot["flight"]),
+    )

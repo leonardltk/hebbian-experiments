@@ -1,6 +1,7 @@
 """Open containers and a loose capsule for the native SO-101 fixture."""
 
 import math
+import flight
 import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -37,15 +38,22 @@ def geom(obj, kind, pos, size, color, mass, **kw):
 def vessel(obj, bottom, top, height, color, mass, cup=False):
     # Sloped panels form a hollow ring. Decorative trim adds no collision hull.
     n = 40
+    # A thicker base keeps fast impacts from crossing the floor in one step.
+    far = obj.get("name") == "far_cup"
+    horizontal = flight.CUP_WIDTH_SCALE if far else 1.0
+    vertical = flight.CUP_HEIGHT_SCALE if far else 1.0
+    half_base = flight.BASE_HEIGHT / 2 if far else 0.0015
     tilt = math.atan2(top - bottom, height)
-    geom(
+    floor = geom(
         obj,
         "cylinder",
-        (0, 0, 0.0015),
-        (bottom, 0.0015),
+        (0, 0, half_base),
+        (bottom, half_base),
         CREAM if cup else color,
         mass * 0.35,
     )
+    if far:
+        floor.set("name", "cup2_base")
     for i in range(n):
         a = 2 * math.pi * i / n
         x, y = math.cos(a), math.sin(a)
@@ -69,10 +77,31 @@ def vessel(obj, bottom, top, height, color, mass, cup=False):
 
         radius = (top + bottom) / 2
         half = height / (2 * math.cos(tilt))
-        panel(radius, height / 2, 0.0013, half, color, mass * 0.65 / n)
+        # Keep the second cup walls off the floor. Its solid base supports the cup.
+        trim = 0.001 * vertical if far else 0
+        panel(
+            radius,
+            height / 2 + trim,
+            0.0013 * horizontal,
+            half - trim,
+            color,
+            mass * 0.65 / n,
+        )
         if cup:
-            panel(radius - 0.00135, height / 2, 0.00015, half, CREAM)
-            panel(bottom + 0.0005, 0.003, 0.0016, 0.0028, CREAM)
+            panel(
+                radius - 0.00135 * horizontal,
+                height / 2,
+                0.00015 * horizontal,
+                half,
+                CREAM,
+            )
+            panel(
+                bottom + 0.0005 * horizontal,
+                0.003 * vertical,
+                0.0016 * horizontal,
+                0.0028 * vertical,
+                CREAM,
+            )
         else:
             panel(top + 0.00135, height / 2, 0.00045, 0.0045, ".68 .22 .58 1", slope=0)
         rim = CREAM if cup else ".71 .26 .62 1"
@@ -81,7 +110,7 @@ def vessel(obj, bottom, top, height, color, mass, cup=False):
             obj,
             "capsule",
             (0, 0, 0),
-            (0.002 if cup else 0.0015,),
+            (0.002 * horizontal if cup else 0.0015,),
             rim,
             0,
             fromto=vec(
@@ -90,17 +119,44 @@ def vessel(obj, bottom, top, height, color, mass, cup=False):
         ).attrib.pop("pos")
 
 
-def environment():
+def environment(*, drop_only=False):
     xml = ET.parse(FIXTURE / "environment.xml")
+    ET.SubElement(xml.getroot(), "size", memory="64M")
     world = xml.find("worldbody")
     floor = xml.find(".//material[@name='floor']")
     floor.attrib.pop("texture")
     floor.set("rgba", ".56 .54 .49 1")
     floor.set("reflectance", "0")
     floor.set("specular", ".06")
-    vessel(
-        body(world, "cap", 0.245, -0.094, 0.0004), 0.033, 0.033, 0.012, PURPLE, 0.009
-    )
+    if drop_only:
+        # A purely visual tabletop guide for the nominal closed-grip arc.
+        # Each dot is massless and excluded from collision detection.
+        dx, dy = flight.CUP_XY[0] - flight.PAN_AXIS_X, flight.CUP_XY[1]
+        for i in range(45):
+            angle = (
+                flight.PAN_LIMITS[0]
+                + i * (flight.PAN_LIMITS[1] - flight.PAN_LIMITS[0]) / 44
+            )
+            x = flight.PAN_AXIS_X + dx * math.cos(angle) + dy * math.sin(angle)
+            y = dy * math.cos(angle) - dx * math.sin(angle)
+            endpoint = i in (0, 44)
+            geom(
+                world,
+                "cylinder",
+                (x, y, 0.0002),
+                (0.0075 if endpoint else 0.0021, 0.00015),
+                ".045 .23 .24 1" if endpoint else ".16 .27 .27 .68",
+                0,
+            )
+    else:
+        vessel(
+            body(world, "cap", 0.245, -0.094, 0.0004),
+            0.033,
+            0.033,
+            0.012,
+            PURPLE,
+            0.009,
+        )
     pill = body(world, "pill", 0.247, -0.092, 0.0095)
     geom(
         pill,
@@ -110,11 +166,45 @@ def environment():
         ".27 .098 .045 1",
         0.001,
         fromto="-.007 -.003 0 .007 .003 0",
+        name="capsule",
         condim="6",
     ).attrib.pop("pos")
+    if not drop_only:
+        vessel(
+            body(world, "cup", 0.251, 0.044, 0.0004),
+            0.032,
+            0.046,
+            0.102,
+            RED,
+            0.016,
+            True,
+        )
     vessel(
-        body(world, "cup", 0.251, 0.044, 0.0004), 0.032, 0.046, 0.102, RED, 0.016, True
+        body(world, "far_cup", *flight.CUP_XY, 0.0004),
+        flight.BASE_RADIUS,
+        flight.RIM_RADIUS,
+        flight.RIM_HEIGHT,
+        ".025 .45 .54 1",
+        0.065,
+        True,
     )
+    # At 2.6 m/s the generic 12 ms soft contact can penetrate the entire
+    # cup floor. Resolve only this impact faster. Keep both grip contacts,
+    # the free trajectory, vessel mass and friction unchanged.
+    contact = ET.SubElement(xml.getroot(), "contact")
+    ET.SubElement(
+        contact,
+        "pair",
+        geom1="capsule",
+        geom2="cup2_base",
+        condim="6",
+        friction=".85 .85 .002 .0001 .0001",
+        solref=".003 1",
+    )
+    # Non-colliding markers show the measured trajectory, including misses.
+    for i in range(26):
+        dot = ET.SubElement(world, "body", name=f"trace{i}", mocap="true", pos="0 0 -1")
+        geom(dot, "sphere", (0, 0, 0), (0.0048,), "1 .66 .05 1", 0)
     return xml
 
 
@@ -158,9 +248,11 @@ def fingers(urdf):
     return path, board
 
 
-def build_scene(configs, settings):
+def build_scene(configs, settings, *, drop_only=False):
+
     path = Path.cwd() / "tabletop.xml"
-    environment().write(path)
+    environment(drop_only=drop_only).write(path)
+    previous = scene.simulated_arm_model
     scene.simulated_arm_model = fingers
     configs["arm"].simulation_model.initial_joint_positions_radians = [
         0,
@@ -169,9 +261,12 @@ def build_scene(configs, settings):
         0.46,
         0,
     ]
-    model, data = native_build(
-        configs, settings.model_copy(update={"environment": path})
-    )
+    try:
+        model, data = native_build(
+            configs, settings.model_copy(update={"environment": path})
+        )
+    finally:
+        scene.simulated_arm_model = previous
     model.opt.impratio = 100
     model.opt.noslip_iterations = 4
     return model, data
@@ -179,10 +274,10 @@ def build_scene(configs, settings):
 
 def overview(configs):
     cam = native_camera(configs)
-    cam.lookat[:] = [0.158, -0.026, 0.069]
-    cam.distance = 0.56
-    cam.azimuth = 132
-    cam.elevation = -42
+    cam.lookat[:] = [0.11, 0.09, 0.15]
+    cam.distance = 0.82
+    cam.azimuth = 180
+    cam.elevation = -26
     return cam
 
 
@@ -191,12 +286,27 @@ import json, os, time
 native_serve = run.serve_plants
 
 
+def restore_objects(model, data):
+    """Reset only the loose bodies. The arm stays under controller ownership."""
+    for name in ("pill_pose", "cap_pose", "cup_pose", "far_cup_pose"):
+        joint = data.joint(name)
+        start = model.joint(name).qposadr[0]
+        joint.qpos[:] = model.qpos0[start : start + 7]
+        joint.qvel[:] = 0
+        joint.qacc_warmstart[:] = 0
+    run.mujoco.mj_forward(model, data)
+
+
+TRACE_MIN_HEIGHT = flight.RIM_HEIGHT - 0.012
+
+
 def monitored(model, data, arms, socket_directory, *, after_step):
     directory = socket_directory.parent
     path = directory / "objects.json"
     temp = directory / "objects.tmp"
     pill = model.body("pill").id
     cup = model.body("cup").id
+    far_cup = model.body("far_cup").id
     pads = {model.geom("arm_" + side + "_pad").id for side in ("fixed", "moving")}
     cam = run.mujoco.MjvCamera()
     cam.azimuth = 90
@@ -206,41 +316,103 @@ def monitored(model, data, arms, socket_directory, *, after_step):
     picture = 0
     renderer = None
 
+    request = directory / "reset.request"
+    reset_id = None
+
+    flight = []
+    release = None
+    jaw_time = None
+    ids = [model.body_mocapid[model.body(f"trace{i}").id] for i in range(26)]
+
     def tick():
-        nonlocal last, picture, renderer
+        nonlocal last, picture, renderer, reset_id
+        nonlocal release, jaw_time
         after_step()
         now = time.monotonic()
-        if now - last < 0.05:
+        if (
+            jaw_time is None
+            and (not release or data.time - release["time"] > 0.55)
+            and now - last < 0.05
+        ):
             return
-        last = now
+        if request.exists():
+            try:
+                token = request.read_text()
+                request.unlink()
+            except FileNotFoundError:
+                return
+            release = jaw_time = None
+            flight.clear()
+            data.mocap_pos[ids] = [0, 0, -1]
+            restore_objects(model, data)
+            reset_id = token
         touches = set()
         for a, b in data.contact.geom:
             if model.geom_bodyid[a] == pill:
                 touches.add(int(b))
             if model.geom_bodyid[b] == pill:
                 touches.add(int(a))
+        # Observe contact loss. Only the joint controller drives the throw.
+        joint = data.joint("pill_pose")
+        if pads <= touches and joint.qpos[2] > 0.11:
+            if jaw_time is None:
+                flight.clear()
+                release = None
+                data.mocap_pos[ids] = [0, 0, -1]
+            jaw_time = data.time
+        elif jaw_time is not None:
+            if not pads.intersection(touches) and joint.qpos[2] > 0.10:
+                release = dict(
+                    stamp=now,
+                    xyz=joint.qpos[:3].tolist(),
+                    velocity=joint.qvel[:3].tolist(),
+                    time=data.time,
+                )
+                jaw_time = None
+            elif data.time - jaw_time > 0.22 or joint.qpos[2] < 0.10:
+                jaw_time = None
+        if release and data.time - release["time"] < 0.54 and len(flight) < len(ids):
+            i = len(flight)
+            if data.time - release["time"] >= i * 0.02 and (
+                not flight or flight[-1][2] > TRACE_MIN_HEIGHT
+            ):
+                xyz = data.joint("pill_pose").qpos[:3].tolist()
+                data.mocap_pos[ids[i]] = xyz
+                flight.append(xyz)
+        if now - last < 0.025:
+            return
+        last = now
         measurement = dict(
+            release=release,
+            flight=flight,
             launcher=os.getppid(),
+            reset_id=reset_id,
             stamp=now,
             held=pads <= touches,
             cup_contact=any(model.geom_bodyid[g] == cup for g in touches),
+            far_contact=any(model.geom_bodyid[g] == far_cup for g in touches),
+            far_upright=float(data.xmat[far_cup, 8]),
             upright=float(data.xmat[cup, 8]),
             axis=data.geom(model.body("pill").geomadr[0])
             .xmat.reshape(3, 3)[:, 2]
             .tolist(),
-            **{name: data.body(name).xpos.tolist() for name in ("cap", "cup", "pill")},
+            **{
+                name: data.body(name).xpos.tolist()
+                for name in ("cap", "cup", "pill", "far_cup")
+            },
         )
         temp.write_text(json.dumps(measurement))
         temp.replace(path)
         if (
             now - picture > 0.5
-            and measurement["cup_contact"]
+            and (measurement["cup_contact"] or measurement["far_contact"])
             and not measurement["held"]
         ):
             picture = now
             if renderer is None:
                 renderer = run.mujoco.Renderer(model, 240, 320)
-            cam.lookat[:] = data.xpos[cup]
+            cam.distance = 0.185 if measurement["far_contact"] else 0.265
+            cam.lookat[:] = data.xpos[far_cup if measurement["far_contact"] else cup]
             renderer.update_scene(run.camera_snapshot(model, data), camera=cam)
             dest = directory / "cup.tmp"
             run.Image.fromarray(renderer.render()).save(dest, format="JPEG", quality=92)

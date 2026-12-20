@@ -58,6 +58,46 @@ class Goals(unittest.IsolatedAsyncioTestCase):
             self.assertGreater(point.gripper_opening, 0)
             self.assertEqual(move.goal.joints[1:], start[1:])
 
+    def test_far_throw(self):
+        from transfer import swing, HIGH
+
+        args = plan(step("toss", "far_cup"))
+        self.assertEqual(validate(args, WORLD), args["steps"])
+        with self.assertRaises(ValueError):
+            validate(plan(step("place", "far_cup")), WORLD)
+        fast = swing(HIGH, "far_cup", 63, 3)
+        self.assertGreater(
+            fast.max_joint_speed, swing(HIGH, "cup", 50, 3).max_joint_speed
+        )
+        self.assertLess(fast.goal.joints[0], fast.waypoints[0].at.joints[0])
+        self.assertGreater(fast.waypoints[0].gripper_opening, 0)
+
+    async def test_timeout_after_throw(self):
+        from types import SimpleNamespace as NS
+
+        reply = NS(
+            status="completed",
+            output=[
+                NS(type="function_call", name="simulate", arguments="{}", call_id="1")
+            ],
+        )
+        fake = NS(responses=NS(create=AsyncMock(side_effect=[reply, TimeoutError()])))
+        result = dict(
+            completed=True, finished=[dict(operation="toss", landing="far_cup")]
+        )
+        with (
+            patch.object(server, "ai", fake, create=True),
+            patch.object(server, "world", return_value=WORLD),
+            patch.object(server, "history", []),
+            patch.object(server, "state", dict(messages=[])),
+            patch.object(server, "run_plan", return_value=result) as motion,
+            patch.object(server, "identity") as identity,
+        ):
+            await server.chat("Throw to cup 2")
+            motion.assert_awaited_once()
+            identity.assert_not_called()
+            self.assertIn("landed in cup 2", server.state["messages"][-1][1])
+
     def test_bounds(self):
         for bad in [
             step("hold", "cap"),

@@ -15,8 +15,11 @@ from websockets.exceptions import ConnectionClosed
 MODEL = "gpt-realtime-2.1"
 import intent
 
+import sweep
+
+SWEEP = "--sweep" in sys.argv
 PROMPT = (
-    intent.PROMPT
+    (sweep.PROMPT if SWEEP else intent.PROMPT)
     + """ Speak briefly. Announce a clear request aloud before acting. Use status for progress while moving. Use stop immediately to halt. Don't start another plan until the user asks."""
 )
 
@@ -44,7 +47,11 @@ def config(tool):
                 noise_reduction=dict(type="near_field"),
                 transcription=dict(
                     model="gpt-4o-mini-transcribe",
-                    prompt="Robot arm, gripper, pill, purple cap, cup, elbow, wrist, pan, bend.",
+                    prompt=(
+                        "Pan, gripper, pill, teal cup, A to B, release, drop."
+                        if SWEEP
+                        else "Robot arm, gripper, pill, purple cap, cup, elbow, wrist, pan, bend."
+                    ),
                 ),
                 turn_detection=dict(
                     type="server_vad",
