@@ -153,6 +153,7 @@ async def launch(directory: Path, args):
         if key in os.environ
     }
     env.update(RUA_API_URL=url, PYTHON_DOTENV_DISABLED="1", PYTHONUNBUFFERED="1")
+    fixture = HERE / "demos/gpt-live/tabletop.py" if args.tabletop else FIXTURE
     options = configure(directory)
     checked = await asyncio.to_thread(
         subprocess.run,
@@ -189,7 +190,7 @@ async def launch(directory: Path, args):
             raise RuntimeError("Unexpected simulator manifest")
         print(f"Simulator socket ready at {work}", flush=True)
         with child(
-            [PYTHON, FIXTURE, "--socket-directory", str(work)], directory, env
+            [PYTHON, fixture, "--socket-directory", str(work)], directory, env
         ) as simulator:
             async with RuaClient(url) as client:
                 arm = await wait_ready(client, server, simulator)
@@ -217,6 +218,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--once", action="store_true", help="Exit after startup checks or verification."
     )
+    parser.add_argument("--tabletop", action="store_true", help="Pill cap and cup scene")
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("Choose a nonzero TCP port.")

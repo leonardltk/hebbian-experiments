@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arm Studio · SO-101</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f4ef;color:#202121;margin:0 auto;width:min(94%,1320px);font:15px/1.5 system-ui,sans-serif}
+header,nav,form,footer,.row{display:flex;align-items:center;gap:10px}header{padding:24px 0}h1{font-size:24px;letter-spacing:-1px;margin:0}h2{font-size:17px;margin:0;letter-spacing:-.4px}
+.logo{background:#ffda40;border-radius:11px;padding:7px;display:flex}small,.mono,label{font:12px ui-monospace,monospace;letter-spacing:.04em;color:#626565}
+.tag{margin-left:auto;border:1px solid #cfcec5;padding:6px 12px;border-radius:30px;color:#464841}
+main{display:grid;grid-template-columns:1.48fr 1fr;gap:20px}article,aside{min-width:0;background:white;border:1px solid #deded6;border-radius:20px;overflow:hidden;box-shadow:0 4px 12px #26251c06}
+nav{height:64px;padding:0 20px;border-bottom:1px solid #ecece7}nav small{margin-left:auto}figure{margin:0;position:relative;background:#25405b}img{width:100%;display:block;aspect-ratio:4/3}
+#live{position:absolute;top:16px;left:16px;color:white;background:#111a;padding:6px 10px;border-radius:7px}#live.on:before{content:'● ';color:#81f6b6}
+footer{justify-content:space-between;padding:18px 20px;flex-wrap:wrap}strong{display:block;font:15px ui-monospace,monospace;margin-top:5px}
+aside{display:flex;flex-direction:column;min-height:0;contain:size}#chat{padding:18px 20px;flex:1;height:0;min-height:0;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+.you,.arm{width:fit-content;max-width:90%;padding:11px 15px;margin-bottom:15px;border-radius:16px 16px 16px 3px;background:#f2f3ef}
+.you{margin-left:auto;background:#222423;color:white;border-radius:16px 16px 3px 16px}
+.event{font:12px/1.6 ui-monospace,monospace;color:#3a6659;margin:0 0 15px;border-left:3px solid #91c5ad;padding-left:10px}
+section{padding:14px 18px 18px;border-top:1px solid #ecece7}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #deded6;background:white;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:500}button:hover{background:#f5f4ea}button:disabled{opacity:.53;cursor:default}
+#stop{margin-left:auto;color:#ad3625;border-color:#edbeb5;background:#fff6f4}#phase{font-size:13px;color:#626565}
+form{border:1px solid #c7c8bf;border-radius:14px;padding:6px;margin-top:12px}form:focus-within{border-color:#887322}input{min-width:0;flex:1;border:none;padding:7px;outline:none}#send{background:#ffda40;border:none;font-size:22px;padding:4px 13px}
+#ideas{margin-top:12px;flex-wrap:wrap;gap:5px}#ideas button{border-radius:20px;font-size:12px}p{color:#74756d;font-size:13px}
+@media(max-width:850px){main{grid-template-columns:1fr}aside{height:540px}header{padding:14px 0}footer{padding:12px}h1{font-size:20px}.tag{font-size:10px}label{font-size:10px}strong{font-size:13px}}
+@media(min-width:851px){
+header{padding:14px 0}nav{height:52px}footer{padding:12px 18px}
+figure{display:grid;place-items:center;background:#1d3043}
+img{max-height:max(310px,calc(100dvh - 255px));object-fit:contain;object-position:center 38%}
+p{margin:9px 0}
+}
+#talk{background:#ffda40;border:0;white-space:nowrap}#talk.active{background:#222;color:white}
+#voiceStatus{letter-spacing:0;font:12px system-ui;text-align:right}
+@media(max-width:500px){aside nav{padding:0 10px}aside h2{font-size:14px}}
+#inset{position:absolute;bottom:12px;right:12px;width:32%;background:#19292b;color:white;border-radius:10px;overflow:hidden;border:2px solid white;box-shadow:0 2px 8px #0003}
+#inset small{display:block;text-align:center;color:white;font-size:11px;padding:5px}
+#inset img{height:auto;max-height:none}
+</style>
+<header><span class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 23h13M9 22l-4-9 10-8 5 5m-3 5 1-5 5-1"/><circle cx="5" cy="13" r="3" fill="#ffda40"/></svg></span><h1>Arm Studio</h1><small class="tag">SIMULATION ONLY</small></header>
+<main><article><nav><h2>SO-101</h2><small>MuJoCo / Overview</small></nav>
+<figure><img id="feed" alt="Simulated arm"><small id="live">Connecting</small><div id="inset" hidden><img id="cup" alt="Top view into the cup"><small>Inside cup</small></div></figure>
+<footer id="metrics"></footer></article>
+<aside><nav><h2>GPT Live</h2><small id="voiceStatus" role="status">Mic off</small><button id="talk">Start voice</button></nav>
+<div id="chat" role="log"></div>
+<section><div class="row"><span id="phase">Connecting…</span><button id="stop" disabled>■ &nbsp;Stop</button></div>
+<div class="row" id="ideas"><button>Wave hello</button><button>Move pill to cup</button><button>Open gripper</button></div>
+<form><input id="command" aria-label="Command" maxlength="1200" placeholder="Tell the arm what to do…" autocomplete="off" required><button id="send" aria-label="Send" disabled>↑</button></form></section>
+</aside></main><p>Local simulation · Commands, joint feedback and live voice audio go to OpenAI. Voice is AI-generated. Camera images stay on this Mac.</p>
+<script>
+const $=id=>document.getElementById(id)
+let last='',busy=true
+function buttons(lock){
+ busy=lock
+ for(const b of document.querySelectorAll('#ideas button,#send'))b.disabled=lock
+}
+const metrics=['Pan','Lift','Elbow','Bend','Roll','Grip'].map(name=>{
+ let box=document.createElement('div'),label=document.createElement('label'),v=document.createElement('strong')
+ label.textContent=name;v.textContent='—';box.append(label,v);$('metrics').append(box);return v
+})
+async function poll(){
+ try{
+ const s=await (await fetch('/state',{signal:AbortSignal.timeout(4000)})).json()
+ $('live').textContent=s.live?'LIVE':'Camera offline';$('live').className=s.live?'on':''
+ if(s.image)$('feed').src='data:image/jpeg;base64,'+s.image
+ $('inset').hidden=!s.cupView||!s.live
+ if(s.cupView)$('cup').src='data:image/jpeg;base64,'+s.cupView
+ if(s.degrees)[...s.degrees,s.grip].forEach((v,i)=>metrics[i].textContent=i===5?(v<0?'Closed':v>100?'Open':v+'%'):v+'°')
+ $('phase').textContent=s.phase;buttons(s.busy||!s.live);$('stop').disabled=!s.busy
+ if(JSON.stringify(s.messages)!==last){
+ last=JSON.stringify(s.messages);const chat=$('chat');chat.replaceChildren()
+ for(const [role,text] of [['arm','What should I do? Try a wave, a nod, or a small turn.'],...s.messages]){
+ const el=document.createElement('div');el.className=role;el.textContent=text;chat.append(el)
+ }
+ chat.scrollTop=chat.scrollHeight
+ }
+ }catch{$('live').textContent='Offline';$('live').className='';$('phase').textContent='Reconnecting…';buttons(true)}
+ setTimeout(poll,busy?110:350)
+}
+async function post(path,text){
+ buttons(true)
+ try{
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})})
+ if(!r.ok)throw Error()
+ if(text)$('command').value=''
+ }catch{alert('Request unconfirmed. Check simulator status.')}
+}
+$('stop').onclick=()=>post('/stop')
+document.querySelector('form').onsubmit=e=>{e.preventDefault();if(!busy&&$('command').value.trim())post('/send',$('command').value)}
+for(const b of document.querySelectorAll('#ideas button'))b.onclick=()=>post('/send',b.textContent)
+poll()
+</script><script src="/voice.js"></script></html>

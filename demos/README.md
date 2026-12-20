@@ -1,4 +1,6 @@
-# Six SO-101 experiments
+# SO-101 experiments
+
+**[Arm Studio · Pill transfer](gpt-live/README.md)** — Use speech or text to move a loose pill from a cap into a cup in MuJoCo. Requires a local simulator and OpenAI API access.
 
 **Watch first.** Download [the combined video](All-six.mp4) for a three-minute overview. To choose, loop or slow down a demo, extract the complete ZIP and open [Replay.html](Replay.html) in Chrome. Keep the folders together. Playback works offline without Python, an API key or hardware.
 
