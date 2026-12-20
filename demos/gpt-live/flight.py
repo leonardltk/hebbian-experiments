@@ -1,19 +1,25 @@
 """Allowlisted single-shot RUA comparisons. No network, file or robot inputs."""
 
 from dataclasses import dataclass
-from math import cos, degrees, radians, sin, sqrt
+from math import atan2, hypot, cos, degrees, radians, sin, sqrt
 
 RATES = (50, 100, 200, 500, 1000)
 DEFAULT_HZ = 200
 CUP_XY = (0.055, 0.20)
-# Practice translates only the free cup. Keep its original 20 cm depth.
-SIDE_MM = 60
 
 
-def cup_at(offset_mm):
-    if type(offset_mm) is not int or offset_mm not in (-SIDE_MM, 0, SIDE_MM):
-        raise ValueError("Choose a valid practice lane")
-    return (CUP_XY[0] + offset_mm / 1000, CUP_XY[1])
+def cup_at(angle, radial_mm=0):
+    """Position relative to the original hand arc. Positive pan is clockwise."""
+    if (
+        type(angle) is not int
+        or type(radial_mm) is not int
+        or not -22 <= angle <= 22
+        or not (18 <= radial_mm <= 40 or angle == radial_mm == 0)
+    ):
+        raise ValueError("Outside practice sector")
+    phase = NOMINAL_PHASE + radians(angle)
+    radius = ARC_RADIUS + radial_mm / 1000
+    return (PAN_AXIS_X + radius * sin(phase), radius * cos(phase))
 
 
 # Half the previous opening area means sqrt(1/2) on each horizontal axis.
@@ -63,6 +69,8 @@ PAN_MID = (PAN_A + PAN_B) / 2
 # the SO-101 shoulder axis so its world position and the cup stay unchanged.
 MOUNT_YAW = radians(85.48785)
 PAN_AXIS_X = 0.0388353
+ARC_RADIUS = hypot(CUP_XY[0] - PAN_AXIS_X, CUP_XY[1])
+NOMINAL_PHASE = atan2(CUP_XY[0] - PAN_AXIS_X, CUP_XY[1])
 SWEEP_MOUNT = dict(
     position_meters=[
         PAN_AXIS_X * (1 - cos(MOUNT_YAW)),
@@ -210,3 +218,26 @@ def summary(trial, result):
         held_drift_deg=result["held_drift_deg"],
         peak_rad_s=peaks,
     )
+
+
+# Fingertip IK solutions for 10 mm radial increments, preserving 221 mm
+# grip height and wrist pitch. The renderer checks each interpolated pose.
+REACH_KNOTS = (
+    (-0.91737996, 0.10471976, 1.33625898),
+    (-0.85809381, 0.09067750, 1.29101509),
+    (-0.79584476, 0.07006914, 1.24937440),
+    (-0.73083799, 0.04280071, 1.21163605),
+    (-0.66322518, 0.00872317, 1.17810079),
+    (-0.59308653, -0.03239181, 1.14907712),
+)
+
+
+def drop_pose(reach):
+    if type(reach) is not int or not 0 <= reach <= 50:
+        raise ValueError("Reach must be 0 to 50 mm")
+    j = min(4, reach // 10)
+    a = reach / 10 - j
+    lift, elbow, bend = [
+        x + a * (y - x) for x, y in zip(REACH_KNOTS[j], REACH_KNOTS[j + 1])
+    ]
+    return (PAN_LIMITS[0], lift, elbow, bend, -radians(90))

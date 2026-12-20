@@ -127,7 +127,7 @@ body.sweep .arm.advice{border:1px solid #bee3d9;background:#edf8f4;color:#16433c
 <div id="labTitle"><b>Cup 2 · 20 cm</b><span>Native RUA · Simulation only</span></div>
 <div class="row"><select id="profile" aria-label="Arm motion" disabled></select>
 <select id="hz" aria-label="RUA control frequency" disabled></select>
-<button id="run" disabled title="Run this motion in a fresh simulation">▶ Run drop</button><button id="practice" title="Move the cup left or right, replay the first timing and ask GPT to review misses" hidden disabled>↻ Reset &amp; train</button></div>
+<button id="run" disabled title="Run this motion in a fresh simulation">▶ Run drop</button><button id="practice" title="Move the cup outside the arc and train reach and timing" hidden disabled>↻ Reset &amp; train</button></div>
 <div id="timing" hidden>
 <span id="endpoints"></span>
 <label for="trigger">Open at <output id="triggerValue" for="trigger"></output></label>
@@ -217,7 +217,7 @@ async function loadClip(){
   recording=clip
   $('timeline').max=clip.frames.length-1
   const a=meta.advice
-  $('explanation').textContent=a?'GPT review · '+a.direction+' · '+meta.pct+'% → '+a.trigger_pct+'% · '+a.frames+' samples\n'+a.observation+'\n'+a.signals+'\n'+a.prediction:'Run '+meta.n+' · '+(meta.hit?'Verified hit':'No verified hit')+' · '+meta.hz+' Hz · '+meta.pct+'% waypoint'
+  $('explanation').textContent=a?'GPT review · Reach '+meta.reach+' → '+a.reach+' mm · '+a.direction+' · '+meta.pct+'% → '+a.trigger_pct+'% · '+a.frames+' samples\n'+a.observation+'\n'+a.signals+'\n'+a.prediction:'Run '+meta.n+' · '+(meta.hit?'Verified hit':'No verified hit')+' · '+meta.hz+' Hz · '+meta.pct+'% waypoint'
   viewFrame(Math.min((clip.opening_index??0)+8,clip.frames.length-1))
  }catch{if(ticket===fetchId)$('stamp').textContent='Recording unavailable'}
 }
@@ -225,7 +225,7 @@ $('watch').onclick=()=>{
  const list=$('chooseClip')
  list.replaceChildren()
  for(const c of recordings.slice().reverse()){
-  list.add(new Option('Run '+c.n+' · '+c.lane+' · '+c.pct+'% · '+(c.advice?'GPT review':c.hit?'Hit':'No hit'),c.id))
+  list.add(new Option('Run '+c.n+' · '+c.lane+' · Reach +'+c.reach+' mm · '+c.pct+'% · '+(c.advice?'GPT review':c.hit?'Hit':'No hit'),c.id))
  }
  const lastReview=recordings.slice().reverse().find(c=>c.advice)
  if(lastReview)list.value=lastReview.id
@@ -260,9 +260,9 @@ $('practice').onclick=()=>{if(!busy)post('/practice',null,{hz:Number($('hz').val
 function displayPractice(s,shot){
  recordings=s.clips||[]
  $('watch').disabled=!recordings.length||s.busy
- const position=s.lane?Math.abs(s.lane)/10+' cm '+(s.lane<0?'left':'right'):'Center'
+ const position=s.radial?s.radial+' mm outside arc':'Center'
  $('labTitle').querySelector('b').textContent='Teal cup · '+position
- $('labTitle').querySelector('span').textContent='Run '+s.runNumber+' · Depth 20 cm'
+ $('labTitle').querySelector('span').textContent='Run '+s.runNumber+(s.radial?' · '+(s.lane>0?'+':'')+s.lane+'°':' · Depth 20 cm')
  const key=[s.lane,s.runNumber,s.settings.hz,s.settings.trigger_pct,s.clips.length].join(':')
  if(key!==lastPosition){
   $('hz').value=s.settings.hz;$('trigger').value=s.settings.trigger_pct
@@ -270,10 +270,10 @@ function displayPractice(s,shot){
  }
  $('viewTitle').textContent='Right webcam · 1×'
  $('endpoints').textContent='Pan −110° → +110°'
- $('limits').textContent='Pan only · RUA limit 2.5 rad/s'
+ $('limits').textContent=s.radial?'Reach at A +'+s.reach+' mm'+(s.cameraFit?' · Camera '+s.cameraFit.outside_mm+' mm outside arc':''):'Pan only · RUA limit 2.5 rad/s'
  $('practice').textContent=s.practicing?(s.reviewing?'Reviewing…':'Training…'):'↻ Reset & train'
  if(s.preview?.returning){
-  $('live').textContent=s.trainingActive?s.preview.stage.toUpperCase():'STOPPED'
+  $('live').textContent=s.trainingActive?(s.preview.stage==='Carry to A'&&s.reach?'CARRY TO A · +'+s.reach+' MM':s.preview.stage.toUpperCase()):'STOPPED'
   $('phase').textContent=s.trainingActive?s.preview.stage:'Stopped'
  }else if(s.reviewing){
   $('phase').textContent='GPT review'
@@ -361,7 +361,7 @@ async function poll(){
  if(s.sweep)displayPractice(s,shot)
  if(JSON.stringify(s.messages)!==last){
  last=JSON.stringify(s.messages);const chat=$('chat');chat.replaceChildren()
- for(const [role,text] of [['arm',s.sweep?'Run drop picks up one pill and carries it to A. Reset & train moves the cup left or right. I’ll review each miss, try the next pill and stop on the first hit. The cap refills after two misses.':'What would you like me to do? Describe the result you want, or ask about the scene.'],...s.messages]){
+ for(const [role,text] of [['arm',s.sweep?'Run drop picks up one pill and carries it to A. Reset & train moves the cup outside the dotted arc. I’ll adjust reach before A and opening time during the sweep. I’ll review each miss, try the next pill and stop on the first hit. The cap refills after two misses.':'What would you like me to do? Describe the result you want, or ask about the scene.'],...s.messages]){
  const el=document.createElement('div');el.className=role;if(text.startsWith('GPT review ·'))el.classList.add('advice');el.textContent=text;chat.append(el)
  }
  chat.scrollTop=chat.scrollHeight

@@ -128,10 +128,12 @@ def build_job(start, motion, limits):
     return release_job(start, end, motion["release_fraction"], motion["opening"])
 
 
-def trial_job(start, mode, limits, trigger_pct=None, *, tracked=False):
+def trial_job(start, mode, limits, trigger_pct=None, *, tracked=False, reach=0):
     spec = flight.MODES[mode]
     if np.shape(start) != (6,) or not np.allclose(
-        start[:5], np.radians(spec.rest), atol=0.002
+        start[:5],
+        flight.drop_pose(reach) if mode == "drop" else np.radians(spec.rest),
+        atol=0.002,
     ):
         raise Rejected("Wrong trial start")
     goal = np.asarray(start[:5]) + np.asarray(spec.travel)

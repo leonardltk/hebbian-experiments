@@ -35,7 +35,9 @@ class Arena:
         posture=None,
         physics_hz=1000,
         drop_only=False,
-        offset_mm=0,
+        angle_deg=0,
+        radial=0,
+        reach=0,
         stocked=False,
         grasp=None,
     ):
@@ -62,11 +64,12 @@ class Arena:
             with_cap=stocked or grasp is not None,
         )
         self.m, self.d = m, d
-        if offset_mm and not drop_only:
+        if (angle_deg or radial or reach) and not drop_only:
             raise Rejected("Only pan practice can move Cup 2")
-        self.offset_mm = offset_mm
-        self.target_xy = config.cup_at(offset_mm)
-        if offset_mm:
+        self.angle_deg = angle_deg
+        self.reach = reach
+        self.target_xy = config.cup_at(angle_deg, radial)
+        if angle_deg or radial:
             # Place the loose cup before the stationary grasp settles. No
             # object state is written while the controller is running.
             d.joint("far_cup_pose").qpos[:2] = self.target_xy
@@ -153,15 +156,22 @@ class Arena:
         cup = probe.joint("far_cup_pose").qpos[:3]
         gap = math.dist(mid[:2], cup[:2])
         if (
-            math.dist(mid[:2], config.CUP_XY) > 0.0001
+            abs(
+                math.dist(mid[:2], (config.PAN_AXIS_X, 0))
+                - config.ARC_RADIUS
+                - self.reach / 1000
+            )
+            > 0.00025
+            or abs(mid[2] - 0.221063) > 0.00025
             or math.dist(cup[:2], self.target_xy) > 0.0001
         ):
             raise Rejected("Gripper midpoint or cup outside the selected layout")
         return dict(
-            lane_mm=self.offset_mm,
+            target_pan_deg=self.angle_deg,
+            reach_mm=self.reach,
             midpoint_xyz=mid.tolist(),
             cup_xyz=cup.tolist(),
-            offset_mm=round(gap * 1000, 5),
+            midpoint_distance_mm=round(gap * 1000, 5),
             midpoint_deg=config.PAN_MID,
         )
 
@@ -663,10 +673,14 @@ async def run_trial(choice, queue, parent):
     ):
         arena = Arena(
             work,
-            posture=np.radians(spec.rest),
+            posture=config.drop_pose(choice["reach"])
+            if "reach" in choice
+            else np.radians(spec.rest),
             physics_hz=1000,
             drop_only=mode == "drop",
-            offset_mm=choice.get("offset_mm", 0),
+            angle_deg=choice.get("angle_deg", 0),
+            radial=choice.get("radial", 0),
+            reach=choice.get("reach", 0),
             grasp=choice.get("grasp"),
         )
         if not np.allclose(
@@ -681,6 +695,7 @@ async def run_trial(choice, queue, parent):
             arena.m.actuator_ctrlrange[:5],
             choice.get("trigger_pct"),
             tracked=choice.get("tracked", False),
+            reach=choice.get("reach", 0),
         )
         queue.put(("pose", arena.rest.copy(), None))
         t = Trial(arena, work, url, process)
@@ -706,7 +721,7 @@ async def run_trial(choice, queue, parent):
                 result["stop_reason"] = "RUA stopped before confirming the jaw waypoint"
         measure_drop(arena, samples, result)
     result.update(mode=mode, hz=hz, physics_hz=1000)
-    if "offset_mm" in choice:
+    if "angle_deg" in choice:
         # The reviewer gets only camera images and encoder/control readings.
         # Match these to actual frame times, without sampling by pill events.
         result["encoders"] = {
@@ -749,7 +764,7 @@ def main():
     parent = os.getppid()
     choice = None
     if len(sys.argv) != 3:
-        if len(sys.argv) not in (6, 7, 8) or sys.argv[3] != "--trial":
+        if len(sys.argv) not in (6, 7, 8, 10) or sys.argv[3] != "--trial":
             raise ValueError("Use --trial with a listed motion and frequency")
         choice = config.select(
             sys.argv[4],
@@ -757,24 +772,31 @@ def main():
             float(sys.argv[6]) if len(sys.argv) >= 7 else None,
         )
     dropping = choice is not None and choice["mode"] == "drop"
-    observing = len(sys.argv) == 8
+    observing = len(sys.argv) in (8, 10)
     if observing:
         if not dropping:
             raise ValueError("Expected pan camera mode")
         offset = int(sys.argv[7])
-        config.cup_at(offset)
+        radial, reach = map(int, sys.argv[8:]) if len(sys.argv) == 10 else (0, 0)
+        config.cup_at(offset, radial)
         choice.update(
-            offset_mm=offset,
+            angle_deg=offset,
+            radial=radial,
+            reach=reach,
             tracked=bool(
-                offset and choice["trigger_pct"] != config.DROP_TRIGGERS[choice["hz"]]
+                radial and choice["trigger_pct"] != config.DROP_TRIGGERS[choice["hz"]]
             ),
         )
     playback = (
         Arena(
             folder,
-            posture=np.radians(config.MODES[choice["mode"]].rest),
+            posture=config.drop_pose(choice["reach"])
+            if observing
+            else np.radians(config.MODES[choice["mode"]].rest),
             drop_only=dropping,
-            offset_mm=choice.get("offset_mm", 0),
+            angle_deg=choice.get("angle_deg", 0),
+            radial=choice.get("radial", 0),
+            reach=choice.get("reach", 0),
             stocked=observing,
             physics_hz=1000,
         )
@@ -936,6 +958,13 @@ def main():
                 mj.mj_forward(m, d)
                 renderer.update_scene(d, camera=cam)
                 image = camera_jpeg(90 if observing else 84)
+                if observing and idx == 0:
+                    import rim
+
+                    estimate = rim.measure(
+                        np.asarray(Image.open(io.BytesIO(base64.b64decode(image))))
+                    )
+                    send(camera_fit=estimate)
                 time.sleep(max(0, start + t / rate - time.monotonic()))
                 if dropping:
                     ms = round(1000 * (t - drop.get("start_s", t)))

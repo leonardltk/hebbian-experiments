@@ -190,6 +190,9 @@ def finish_reset():
     state.pop("preview", None)
     state.update(
         lane=0,
+        radial=0,
+        reach=0,
+        cameraFit=None,
         runNumber=1,
         pillNumber=1,
         practiceStatus="",
@@ -558,9 +561,9 @@ viewer_pose = None
 
 
 def describe_lane(offset):
-    if not offset:
+    if not state.get("radial"):
         return "Center"
-    return f"{abs(offset)} mm {'left' if offset < 0 else 'right'}"
+    return f"{offset:+}° · {state['radial']} mm outside"
 
 
 def remember(rec, hit):
@@ -574,6 +577,7 @@ def remember(rec, hit):
             hit=hit,
             hz=rec["hz"],
             pct=rec["trigger_pct"],
+            reach=rec["reach"],
             lane=describe_lane(state["lane"]),
         )
     )
@@ -586,6 +590,8 @@ async def camera_attempt(n, trial, offset, *, second=False):
     state.update(
         trial=trial,
         settings=trial,
+        reach=trial.get("reach", 0),
+        cameraFit=None,
         lane=offset,
         runNumber=n,
         phase="Simulating",
@@ -601,7 +607,7 @@ async def camera_attempt(n, trial, offset, *, second=False):
             "The controller did not return a completed recording."
         )
     rec = pan_review.record(n, trial["hz"], trial["trigger_pct"], frames)
-    rec["pickup"] = prefix
+    rec.update(pickup=prefix, fit=state["cameraFit"], reach=state["reach"])
     remember(rec, measured["hit"])
     return rec, measured
 
@@ -613,13 +619,16 @@ async def camera_session(trial, practice):
     try:
         if not practice:
             offset = state["lane"]
-            n = state.get("runNumber", 0) + 1 if offset else 1
+            if state.get("radial"):
+                trial = dict(trial, reach=state["reach"])
+            n = state.get("runNumber", 0) + 1 if state["radial"] else 1
             rec, report = await camera_attempt(n, trial, offset)
-            if not offset and trial == seed and report["hit"]:
+            if not state["radial"] and trial == seed and report["hit"]:
                 reference = dict(rec, reference=True)
             return
         baseline = [reference] if reference and reference["hz"] == hz else []
-        offset = secrets.choice((-flight.SIDE_MM, flight.SIDE_MM))
+        offset = secrets.randbelow(45) - 22
+        state["radial"] = 18 + secrets.randbelow(23)
         say(
             "event",
             f"New cup · {describe_lane(offset)} · Starting at {seed['trigger_pct']:g}%",
@@ -656,6 +665,10 @@ async def camera_session(trial, practice):
                 raise pan_review.ReviewError(
                     "Practice limit reached. The last drop missed."
                 )
+            if not rec["fit"]:
+                raise pan_review.ReviewError(
+                    "Cup rim not visible. No reach change applied."
+                )
             recent.append(rec)
             window = baseline + recent[-(pan_review.MAX_HISTORY - len(baseline)) :]
             state.update(
@@ -673,7 +686,8 @@ async def camera_session(trial, practice):
                 state["reviewing"] = False
             state["clips"][-1]["advice"] = advice
             next_trial = flight.select("drop", hz, advice["trigger_pct"])
-            adjustment = f"{advice['direction'].title()} · {rec['trigger_pct']:g}% → {advice['trigger_pct']:g}%"
+            next_trial["reach"] = advice["reach"]
+            adjustment = f"Reach {rec['reach']} → {advice['reach']} mm · {advice['direction'].title()} · {rec['trigger_pct']:g}% → {advice['trigger_pct']:g}%"
             state["practiceStatus"] = adjustment
             say(
                 "arm",
@@ -698,7 +712,9 @@ async def camera_session(trial, practice):
     finally:
         state.update(trial=None, reviewing=False, practicing=False, phase=sweep_phase())
         if not state.get("preview"):
-            state.update(lane=0, runNumber=1, settings=seed)
+            state.update(
+                lane=0, radial=0, reach=0, cameraFit=None, runNumber=1, settings=seed
+            )
 
 
 def start_training(trial=None, *, practice=False):
@@ -753,7 +769,13 @@ async def train_flick(
         if trial and trial["mode"] == "drop":
             options.append(str(trial["trigger_pct"]))
             if SWEEP:
-                options.append(str(offset))
+                options.extend(
+                    [
+                        str(offset),
+                        str(0 if reset_only else state["radial"]),
+                        str(trial.get("reach", 0)),
+                    ]
+                )
         checkpoint.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(
             prefix="flick-", dir="/private/tmp"
@@ -875,6 +897,14 @@ async def train_flick(
                             say(
                                 "arm",
                                 f"Hit on attempt {stats['bestN']} · training stopped. Replaying the saved motion.",
+                            )
+                    elif SWEEP and "camera_fit" in update:
+                        fit = update["camera_fit"]
+                        state["cameraFit"] = fit
+                        if fit and state["radial"]:
+                            say(
+                                "event",
+                                f"Camera · Cup {fit['outside_mm']} mm outside original arc at {fit['pan_deg']:+}° · Reach +{state['reach']} mm",
                             )
                     elif "frame" in update:
                         if SWEEP:
@@ -1272,6 +1302,9 @@ async def main():
                         phase="Ready at rest",
                         pillLocation="cap",
                         lane=0,
+                        radial=0,
+                        reach=0,
+                        cameraFit=None,
                         runNumber=1,
                         clips=[],
                         practiceStatus="",

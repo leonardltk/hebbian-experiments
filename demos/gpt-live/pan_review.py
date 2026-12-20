@@ -14,9 +14,9 @@ Identify where the capsule passes the rim before it bounces. Compare with the re
 The camera is high on the arm's right, looking down. Near the cup, increasing
 pan carries the hand from the far side (upper image) toward the camera
 (lower image). Motion in depth matters more than horizontal screen position.
-The rim is 73.5 mm across. The closed grasp travels on a 201 mm radius arc.
+The rim is 73.5 mm across. The dotted path has a 201 mm radius. The fitted camera rim reports the estimated cup center outside this path in mm and pan angle (increasing toward B). Reach_mm is the current extra radius. Choose an absolute extra radius 0 to 50 mm for the next grasp at A, plus a jaw waypoint. The arm presets reach before A and holds it during the pan. Account for the outward drift caused by the tangential flight and the changed sweep speed. Use estimated distances, not ground truth. Explain the signed change in reach in mm and how timing changes the along-arc error.
 Pan increases continuously from -110 to +110 degrees. You select the jaw waypoint
-as percent of that sweep. Choose earlier or later in pan travel, and the actual
+as percent of that sweep. Choose earlier, same or later in pan travel, and the actual
 percentage to try. Estimate an adjustment from image displacement, measured
 pan speed and jaw delay. The free capsule keeps moving as it falls. RUA retimes the
 path for each waypoint. Adjusted runs have a no-grip follow-through waypoint
@@ -31,7 +31,7 @@ TOOL = dict(
     type="function",
     name="choose_release",
     strict=True,
-    description="Choose the next jaw opening for one simulated pan sweep.",
+    description="Choose the next reach and jaw opening for one simulated pan sweep.",
     parameters=dict(
         type="object",
         additionalProperties=False,
@@ -40,12 +40,19 @@ TOOL = dict(
             "signals",
             "direction",
             "trigger_tenths",
+            "reach_mm",
             "prediction",
         ],
         properties=dict(
             observation=dict(type="string"),
             signals=dict(type="string"),
-            direction=dict(type="string", enum=["earlier", "later", "unclear"]),
+            direction=dict(type="string", enum=["earlier", "later", "same", "unclear"]),
+            reach_mm=dict(
+                type="integer",
+                minimum=0,
+                maximum=50,
+                description="Absolute extra radius from original arc, mm",
+            ),
             trigger_tenths=dict(
                 type="integer",
                 minimum=int(10 * flight.DROP_RANGE[0]),
@@ -121,6 +128,8 @@ def camera_input(recordings):
             reference=bool(rec.get("reference")),
             hz=rec["hz"],
             waypoint_pct=rec["trigger_pct"],
+            reach_mm=rec.get("reach", 0),
+            camera_rim=rec.get("fit"),
             columns=["frame_ms", "pan_deg", "pan_rad_s", "jaw_deg", "jaw_target_deg"],
         )
         content.append(dict(type="input_text", text=json.dumps(header)))
@@ -142,7 +151,11 @@ def camera_input(recordings):
 async def choose(client, model, recordings):
     content = camera_input(recordings)
     previous = recordings[-1]["trigger_pct"]
-    used = [r["trigger_pct"] for r in recordings]
+    used = [
+        (r["trigger_pct"], r.get("reach", 0))
+        for r in recordings
+        if not r.get("reference")
+    ]
     for revision in range(2):
         response = await client.responses.create(
             model=model,
@@ -170,12 +183,18 @@ async def choose(client, model, recordings):
         if type(value) != int or not flight.valid_trigger(value / 10):
             raise ReviewError("Invalid opening waypoint")
         pct = value / 10
-        if pct not in used and direction == ("earlier" if pct < previous else "later"):
+        reach = out["reach_mm"]
+        if type(reach) is not int or not 0 <= reach <= 50:
+            raise ReviewError("Invalid reach")
+        if (pct, reach) not in used and direction == (
+            "earlier" if pct < previous else "later" if pct > previous else "same"
+        ):
             for field in ("observation", "signals", "prediction"):
                 if not isinstance(out[field], str) or not out[field].strip():
                     raise ReviewError("GPT feedback is incomplete")
             return dict(
                 direction=direction,
+                reach=reach,
                 trigger_pct=pct,
                 observation=out["observation"][:420],
                 signals=out["signals"][:300],

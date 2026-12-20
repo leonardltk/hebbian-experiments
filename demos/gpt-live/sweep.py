@@ -15,7 +15,7 @@ ROOT = HERE.parents[2]
 PROMPT = """You control a private SO-101 simulator. A purple cap between the base and teal cup holds two loose brown capsules. Interpret requests and follow-ups in the user's language.
 Each run approaches the cap from rest or B, grasps one pill and carries it to A. After a miss use the other pill, refilling the cap after two misses. End on the first verified hit. Only base pan
 advances from the minimum pan to the maximum at B. The reference cup is under the gripper halfway along the arc at zero pan.
-Practice moves it to one side, repeats the reference, reviews the camera and
+Practice places the cup slightly outside the arc, adjusts reach during carry before A and jaw timing during pan, repeats the reference, reviews the camera and
 encoders with GPT, and retries until the first verified hit or the attempt cap.
 Use practice only when asked to train or randomize the cup, with trigger_pct zero.
 Reset returns to rest and refills the cap with two pills. RUA runs at maximum
@@ -87,7 +87,9 @@ def world(state):
         cup=dict(
             radius_mm=ready["radius_mm"],
             height_mm=ready["height_mm"],
-            layout="practice" if state["lane"] else "center",
+            layout="practice" if state.get("radial") else "center",
+            camera_estimate=state.get("cameraFit"),
+            reach_mm=state.get("reach", 0),
         ),
         practice_status=state.get("practiceStatus"),
         pill_location=(
