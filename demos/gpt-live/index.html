@@ -96,16 +96,38 @@ body.sweep #inset.preview{top:auto;bottom:12px}
 body.sweep #score.verified{max-width:66%}
 body.sweep form{margin-top:12px}
 @media(max-width:850px){body.sweep #feed{max-height:max(275px,calc(100dvh - 359px));object-fit:contain}body.sweep figure{background:#bcb4a3}body.sweep header{padding:10px 0}body.sweep nav{height:46px}body.sweep footer{padding:10px 14px}body.sweep main{gap:12px}body.sweep aside{height:410px}}
+body.sweep #labTitle+div::before{content:none}
+body.sweep #lab #practice{margin-left:auto;background:#ffda40;border-color:#efce3a;color:#262922;font-weight:650;white-space:nowrap}
+body.sweep #lab #practice:hover{background:#ffd523}
+body.sweep #lab #run{min-width:0;padding:7px 10px}
+body.sweep #watch{font-size:12px;padding:5px 9px;color:#165850}
+body.sweep #endpoints{white-space:nowrap}
+body.sweep #score{max-width:76%}
+body.sweep #labTitle span{font-variant-numeric:tabular-nums}
+body.sweep #review{margin-top:5px}
+body.sweep .arm.advice{border:1px solid #bee3d9;background:#edf8f4;color:#16433c;font-size:13px}
+#cameraDialog{color:#172c29;border:none;border-radius:17px;padding:18px;width:min(94vw,618px);max-height:94dvh;box-shadow:0 16px 70px #142d3344}
+#cameraDialog::backdrop{background:#12262799}
+#cameraDialog button{font-size:12px}
+#cameraDialog #closeRec{margin-left:auto;padding:5px 9px}
+#chooseClip{width:100%;border:1px solid #d5e1da;border-radius:8px;background:#f4f7f6;padding:8px;font:13px system-ui;color:#16433c;margin:10px 0}
+#film{background:#cec6b3;position:relative;border-radius:10px;overflow:hidden;margin-bottom:9px}
+#still{width:100%;object-fit:contain;max-height:46dvh}
+#stamp{position:absolute;top:9px;left:9px;padding:5px 7px;border-radius:6px;color:white;background:#0e2426df;font-size:11px}
+#timeline{min-width:50px;accent-color:#12554e;padding:0;cursor:pointer}
+#readings{font:12px/1.75 ui-monospace,monospace;margin:10px 0;color:#115c54}
+#explanation{border-top:1px solid #dee7e4;padding-top:10px;font-size:13px;white-space:pre-line}
+@media(max-width:475px){body.sweep nav{padding:0 11px;gap:5px}body.sweep #viewTitle{font-size:10px}body.sweep #lab #practice,body.sweep #lab #run{font-size:11px;padding:6px 7px}body.sweep #lab .row{gap:4px}}
 </style>
 <header><span class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 23h13M9 22l-4-9 10-8 5 5m-3 5 1-5 5-1"/><circle cx="5" cy="13" r="3" fill="#ffda40"/></svg></span><h1>Arm Studio</h1><small class="tag">SIMULATION ONLY</small></header>
-<main><article><nav><h2>SO-101</h2><button id="back" hidden>Back to live</button><small id="viewTitle">MuJoCo / Overview</small></nav>
+<main><article><nav><h2>SO-101</h2><button id="back" hidden>Back to live</button><small id="viewTitle">MuJoCo / Overview</small><button id="watch" hidden disabled>Recordings</button></nav>
 <figure><div id="score" hidden></div><img id="feed" alt="Simulated arm"><small id="live">Connecting</small><div id="inset" hidden><img id="cup" alt="Top view into the cup"><small id="cupLabel">Inside cup</small></div></figure>
 <footer id="metrics"></footer>
 <div id="lab">
 <div id="labTitle"><b>Cup 2 · 20 cm</b><span>Native RUA · Simulation only</span></div>
 <div class="row"><select id="profile" aria-label="Arm motion" disabled></select>
 <select id="hz" aria-label="RUA control frequency" disabled></select>
-<button id="run" disabled title="Run this motion in a fresh simulation">▶ Run drop</button></div>
+<button id="run" disabled title="Run this motion in a fresh simulation">▶ Run drop</button><button id="practice" title="Move the cup left or right, replay the first timing and ask GPT to review misses" hidden disabled>↻ Reset &amp; train</button></div>
 <div id="timing" hidden>
 <span id="endpoints"></span>
 <label for="trigger">Open at <output id="triggerValue" for="trigger"></output></label>
@@ -123,6 +145,14 @@ body.sweep form{margin-top:12px}
 <div class="row" id="ideas"><button>Wave hello</button><button id="movePill">Move pill to cup</button><button id="shortShot" title="Swing toward the other container and release halfway">Throw pill</button><button id="longShot" title="Run the pan-only drop into Cup 2 at the selected frequency">Drop into cup 2</button></div>
 <form><input id="command" aria-label="Command" maxlength="1200" placeholder="Describe a goal or ask a question…" autocomplete="off" required><button id="send" aria-label="Send" disabled>↑</button></form></section>
 </aside></main><p>Local simulation · Commands, joint feedback and live voice audio go to OpenAI. Voice is AI-generated. The drop and throw controls run locally. GPT training sends up to five recorded attempts to OpenAI. API charges apply.</p>
+<dialog id="cameraDialog" aria-labelledby="recTitle">
+ <div class="row"><h2 id="recTitle">Right webcam</h2><button id="closeRec" aria-label="Close recordings">✕</button></div>
+ <select id="chooseClip" aria-label="Recorded run"></select>
+ <div id="film"><img id="still" alt="Recorded view from the virtual webcam on the right stand"><small id="stamp"></small></div>
+ <div class="row"><button id="playClip">Play 1×</button><input id="timeline" aria-label="Recording frame" type="range" min="0" step="1" value="0"><button id="sample">Next sample</button></div>
+ <div id="readings"></div>
+ <div id="explanation"></div>
+</dialog>
 <script>
 const $=id=>document.getElementById(id)
 let last='',busy=true,setup
@@ -145,13 +175,120 @@ $('hz').onchange=()=>{$('trigger').value=calibratedTrigger();timing()}
 $('profile').onchange=()=>{timing();$('run').textContent=$('timing').hidden?'▶ Run throw':'▶ Run drop'}
 function buttons(lock){
  busy=lock
- for(const b of document.querySelectorAll('#ideas button,#send,#reset,#train,#profile,#hz,#run,#back,#trigger'))b.disabled=lock
+ for(const b of document.querySelectorAll('#ideas button,#send,#reset,#train,#profile,#hz,#run,#practice,#back,#trigger'))b.disabled=lock
  timing()
 }
 const metrics=['Pan','Lift','Elbow','Bend','Roll','Grip'].map(name=>{
  let box=document.createElement('div'),label=document.createElement('label'),v=document.createElement('strong')
  label.textContent=name;v.textContent='—';box.append(label,v);$('metrics').append(box);return v
 })
+let recordings=[],recording=null,animation=0,fetchId=0,lastPosition=''
+function pauseClip(){
+ cancelAnimationFrame(animation); animation=0
+ $('playClip').textContent='Play 1×'
+}
+function viewFrame(i){
+ if(!recording)return
+ const frame=recording.frames[i]
+ const [ms,pan,speed,jaw,target]=frame.sensor
+ $('timeline').value=i
+ $('still').src='data:image/jpeg;base64,'+frame.frame
+ const sampled=recording.selected.includes(i)
+ $('stamp').textContent=frame.stage||ms+' ms'+(sampled?' · Sample':'')
+ $('readings').textContent='Pan '+pan.toFixed(1)+'°  ·  '+speed.toFixed(2)+' rad/s  ·  Jaw '+jaw.toFixed(1)+'°  ·  Target '+target.toFixed(1)+'°'
+}
+async function loadClip(){
+ pauseClip()
+ const ticket=++fetchId
+ const meta=recordings.find(c=>c.id===Number($('chooseClip').value))
+ recording=null
+ $('stamp').textContent='Loading…';$('readings').textContent='';$('explanation').textContent=''
+ try{
+  const response=await fetch('/recording/'+meta.id)
+  if(!response.ok)throw Error()
+  const clip=await response.json()
+  if(ticket!==fetchId)return
+  const prefix=clip.pickup||[]
+  if(prefix.length){
+   clip.frames=prefix.concat(clip.frames)
+   clip.selected=clip.selected.map(i=>i+prefix.length)
+   if(clip.opening_index!=null)clip.opening_index+=prefix.length
+  }
+  recording=clip
+  $('timeline').max=clip.frames.length-1
+  const a=meta.advice
+  $('explanation').textContent=a?'GPT review · '+a.direction+' · '+meta.pct+'% → '+a.trigger_pct+'% · '+a.frames+' samples\n'+a.observation+'\n'+a.signals+'\n'+a.prediction:'Run '+meta.n+' · '+(meta.hit?'Verified hit':'No verified hit')+' · '+meta.hz+' Hz · '+meta.pct+'% waypoint'
+  viewFrame(Math.min((clip.opening_index??0)+8,clip.frames.length-1))
+ }catch{if(ticket===fetchId)$('stamp').textContent='Recording unavailable'}
+}
+$('watch').onclick=()=>{
+ const list=$('chooseClip')
+ list.replaceChildren()
+ for(const c of recordings.slice().reverse()){
+  list.add(new Option('Run '+c.n+' · '+c.lane+' · '+c.pct+'% · '+(c.advice?'GPT review':c.hit?'Hit':'No hit'),c.id))
+ }
+ const lastReview=recordings.slice().reverse().find(c=>c.advice)
+ if(lastReview)list.value=lastReview.id
+ $('cameraDialog').showModal();loadClip()
+}
+$('chooseClip').onchange=loadClip
+$('timeline').oninput=()=>{pauseClip();viewFrame(Number($('timeline').value))}
+$('sample').onclick=()=>{
+ if(!recording)return
+ pauseClip();viewFrame(recording.selected.find(i=>i>Number($('timeline').value))??0)
+}
+$('playClip').onclick=()=>{
+ if(!recording)return
+ if(animation)return pauseClip()
+ let i=Number($('timeline').value)
+ const f=recording.frames
+ if(i===f.length-1||i===(recording.opening_index??0)+8)i=0
+ const start=performance.now()-f[i].sensor[0]
+ $('playClip').textContent='Pause';viewFrame(i)
+ function tick(now){
+  const before=i
+  while(i+1<f.length&&f[i+1].sensor[0]<=now-start)i++
+  if(i!==before)viewFrame(i)
+  if(i+1<f.length)animation=requestAnimationFrame(tick)
+  else pauseClip()
+ }
+ animation=requestAnimationFrame(tick)
+}
+$('closeRec').onclick=()=>$('cameraDialog').close()
+$('cameraDialog').onclose=()=>{pauseClip();++fetchId;recording=null}
+$('practice').onclick=()=>{if(!busy)post('/practice',null,{hz:Number($('hz').value)})}
+function displayPractice(s,shot){
+ recordings=s.clips||[]
+ $('watch').disabled=!recordings.length||s.busy
+ const position=s.lane?Math.abs(s.lane)/10+' cm '+(s.lane<0?'left':'right'):'Center'
+ $('labTitle').querySelector('b').textContent='Teal cup · '+position
+ $('labTitle').querySelector('span').textContent='Run '+s.runNumber+' · Depth 20 cm'
+ const key=[s.lane,s.runNumber,s.settings.hz,s.settings.trigger_pct,s.clips.length].join(':')
+ if(key!==lastPosition){
+  $('hz').value=s.settings.hz;$('trigger').value=s.settings.trigger_pct
+  lastPosition=key
+ }
+ $('viewTitle').textContent='Right webcam · 1×'
+ $('endpoints').textContent='Pan −110° → +110°'
+ $('limits').textContent='Pan only · RUA limit 2.5 rad/s'
+ $('practice').textContent=s.practicing?(s.reviewing?'Reviewing…':'Training…'):'↻ Reset & train'
+ if(s.preview?.returning){
+  $('live').textContent=s.trainingActive?s.preview.stage.toUpperCase():'STOPPED'
+  $('phase').textContent=s.trainingActive?s.preview.stage:'Stopped'
+ }else if(s.reviewing){
+  $('phase').textContent='GPT review'
+  $('live').textContent='REVIEW · RUN '+s.runNumber
+ }
+ const last=shot?.drop
+ if(s.practiceStatus==='Stopped'){
+  $('live').textContent='STOPPED';$('phase').textContent='Stopped'
+ }
+ if(s.preview?.returning&&s.trainingActive)$('stats').textContent='Pill '+(s.pillNumber||1)+' of 2 · '+s.preview.stage
+ else if(s.practiceStatus)$('stats').textContent=s.practiceStatus
+ else if(last?.release_ms!=null)$('stats').textContent='Open +'+last.command_ms+' ms · Free +'+last.release_ms+' ms · Peak '+shot.peak_rad_s[0].toFixed(2)+' rad/s'
+ else if(!s.trial)$('stats').textContent='Two pills in cap · Ready to pick up'
+}
+
 async function poll(){
  try{
  const s=await (await fetch('/state',{signal:AbortSignal.timeout(4000)})).json()
@@ -162,13 +299,15 @@ async function poll(){
    setup=s.dropSetup
    if(s.sweep){
      document.body.classList.add('sweep')
+     $('practice').hidden=false
+     $('watch').hidden=false
      $('labTitle').querySelector('b').textContent='Teal cup · 20 cm'
      $('labTitle').querySelector('span').textContent='Ø '+(2*s.sweep.radius_mm).toFixed(1)+' mm · '+s.sweep.height_mm+' mm high'
-     $('reset').textContent='↻  Reset to A'
-     $('reset').title='Return to A with the pill held between the jaws'
+     $('reset').textContent='↻  Reset to rest'
+     $('reset').title='Return to rest, refill the cap and center the cup'
      $('command').placeholder='Ask for a drop or change the release point…'
      $('calibrated').title='Restore the calibrated opening point'
-     document.querySelector('main+p').textContent='Local simulation · 1× playback · Chat and live voice use OpenAI. Voice is AI-generated. Run drop stays local.'
+     document.querySelector('main+p').textContent='Simulation only · Run drop stays local. Reset & train sends sampled virtual webcam frames and joint readings to GPT. Chat and AI voice use OpenAI.'
    }
    $('trigger').min=setup.limits[0]
    $('trigger').max=setup.limits[1]
@@ -179,10 +318,10 @@ async function poll(){
  }
  const t=s.training
  const trial=s.trial
- const training=s.trainingActive&&!trial
+ const training=s.trainingActive&&!trial&&!s.sweep
  const shot=p?.trial
  const showing=!!(p?.result&&!s.trainingActive)
- const shownHit=!!(showing&&p.overhead&&(shot?shot.hit:true))
+ const shownHit=!!(showing&&(s.sweep?shot?.hit:p.overhead&&(shot?shot.hit:true)))
  if(trial){$('profile').value=trial.mode;$('hz').value=trial.hz;if(trial.mode==='drop')$('trigger').value=trial.trigger_pct}
  $('back').hidden=!showing
  $('viewTitle').textContent=p?'RUA / '+(trial?.hz||shot?.hz||50)+' Hz':s.sweep?'MuJoCo / Position A':'MuJoCo / Overview'
@@ -197,13 +336,13 @@ async function poll(){
  if(p){
  s.image=p.frame;s.cupView=p.overhead;s.degrees=p.degrees.slice(0,5)
  }
- $('live').textContent=shownHit?'CUP 2 HIT':showing?'REPLAY ENDED':p?(p.attempt?(trial?'RUA REPLAY':'REPLAY #'+p.attempt):'AT REST'):s.live?(s.sweep?'A · PILL HELD':'LIVE'):'Camera offline'
+ $('live').textContent=shownHit?'CUP 2 HIT':showing?'REPLAY ENDED':p?(p.attempt?(trial?'RUA REPLAY':'REPLAY #'+p.attempt):'AT REST'):s.live?(s.sweep?'REST · 2 PILLS':'LIVE'):'Camera offline'
  $('live').className=s.live?'on':''
  $('score').hidden=!p&&(s.trainingActive||!s.shots?.length)
  if(s.shots?.length)$('score').textContent='Cup 2 · '+s.shots.map(r=>r.hit?'Hit':r.mm+' mm').join(' → ')
  $('score').classList.toggle('verified',shownHit)
  if(p)$('score').textContent=shot?.headline||p.result||p.stage||'Flick'
- if(s.image)$('feed').src='data:image/jpeg;base64,'+s.image
+ if(s.image&&$('feed').src!=='data:image/jpeg;base64,'+s.image)$('feed').src='data:image/jpeg;base64,'+s.image
  if(!s.busy)$('movePill').textContent=s.pillLocation==='cup'?'Return pill to cap':'Move pill to cup'
  $('inset').classList.toggle('preview',!!p)
  $('cupLabel').textContent=s.sweep?'Teal cup · Overhead':p?'Cup 2 · Overhead':s.pillLocation==='far_cup'?'Inside cup 2 · Teal':'Inside cup 1 · Burgundy'
@@ -219,10 +358,11 @@ async function poll(){
    metrics[5].textContent=values.length===6?values[5]+'°':s.grip<0?'Closed':s.grip>100?'Open':s.grip+'%'
  }
  $('phase').textContent=shownHit?'Cup 2 hit':trial?(p?.attempt?'Replaying…':'Simulating…'):s.trainingActive?(s.reviewing?'GPT planning…':t?.hits?'Hit · Replay':'Training…'):s.phase;buttons(s.busy||!s.live);$('stop').disabled=!s.busy
+ if(s.sweep)displayPractice(s,shot)
  if(JSON.stringify(s.messages)!==last){
  last=JSON.stringify(s.messages);const chat=$('chat');chat.replaceChildren()
- for(const [role,text] of [['arm',s.sweep?'The pill starts at A. Pan sweeps from its minimum to its maximum, passing over the teal cup at 0°. Run a drop or ask me to adjust the timing.':'What would you like me to do? Describe the result you want, or ask about the scene.'],...s.messages]){
- const el=document.createElement('div');el.className=role;el.textContent=text;chat.append(el)
+ for(const [role,text] of [['arm',s.sweep?'Run drop picks up one pill and carries it to A. Reset & train moves the cup left or right. I’ll review each miss, try the next pill and stop on the first hit. The cap refills after two misses.':'What would you like me to do? Describe the result you want, or ask about the scene.'],...s.messages]){
+ const el=document.createElement('div');el.className=role;if(text.startsWith('GPT review ·'))el.classList.add('advice');el.textContent=text;chat.append(el)
  }
  chat.scrollTop=chat.scrollHeight
  }

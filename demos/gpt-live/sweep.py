@@ -12,11 +12,13 @@ import flight
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-PROMPT = """You control a private SO-101 simulator. Only a brown capsule, one teal cup
-and the arm are present. Interpret requests and follow-ups in the user's language.
-Each sweep starts from rest at A with the capsule between both jaws. Only base pan
-advances from the minimum pan to the maximum at B. The teal cup is directly
-under the gripper halfway along that arc at zero pan. RUA runs at maximum
+PROMPT = """You control a private SO-101 simulator. A purple cap between the base and teal cup holds two loose brown capsules. Interpret requests and follow-ups in the user's language.
+Each run approaches the cap from rest or B, grasps one pill and carries it to A. After a miss use the other pill, refilling the cap after two misses. End on the first verified hit. Only base pan
+advances from the minimum pan to the maximum at B. The reference cup is under the gripper halfway along the arc at zero pan.
+Practice moves it to one side, repeats the reference, reviews the camera and
+encoders with GPT, and retries until the first verified hit or the attempt cap.
+Use practice only when asked to train or randomize the cup, with trigger_pct zero.
+Reset returns to rest and refills the cap with two pills. RUA runs at maximum
 permitted settings. Gravity and contact determine
 the outcome. Use simulate once for a requested sweep or reset. A request to drop the
 pill in the cup means sweep. For an earlier or later release adjust the current
@@ -24,7 +26,7 @@ trigger percentage of pan travel, within the permitted range. Use the current
 settings if no adjustment was requested. To change just the rate, give zero
 for trigger_pct so the simulator selects the calibrated jaw timing for that rate.
 A run begins with a fresh grasp even if the
-last pill landed elsewhere. Reset returns to A without a sweep. Explain unsupported
+last pill landed elsewhere. Reset returns to rest without a sweep. Explain unsupported
 motions and clarify ambiguous goals. Answer questions using measured evidence.
 Do not treat startup as a hit. Report only the new attempt's measured result when
 available. A prior sweep is history. Never move hardware. Keep replies short."""
@@ -32,14 +34,14 @@ TOOL = dict(
     type="function",
     name="simulate",
     strict=True,
-    description="Run one A-to-B pan drop or reset to A. Use zero to retain current timing or control rate.",
+    description="Run one pan drop, reset to centered A, or start randomized camera practice. Use zero to retain current timing or control rate.",
     parameters=dict(
         type="object",
         additionalProperties=False,
         required=["ack", "action", "hz", "trigger_pct"],
         properties=dict(
             ack=dict(type="string", description="Brief acknowledgement."),
-            action=dict(type="string", enum=["drop", "reset"]),
+            action=dict(type="string", enum=["drop", "reset", "practice"]),
             hz=dict(type="integer", enum=[0, *flight.RATES]),
             trigger_pct=dict(
                 type="number",
@@ -61,6 +63,8 @@ def validate(args, settings):
         raise ValueError("Invalid sweep request")
     if args["action"] == "reset" and args["hz"] == args["trigger_pct"] == 0:
         return None
+    if args["action"] == "practice" and args["trigger_pct"] == 0:
+        return flight.select("drop", args["hz"] or settings["hz"])
     if args["action"] != "drop":
         raise ValueError("Use drop or reset")
     hz = args["hz"] or settings["hz"]
@@ -80,17 +84,22 @@ def world(state):
         pan_A_deg=flight.PAN_A,
         pan_B_deg=flight.PAN_B,
         calibrated_trigger_by_hz=flight.DROP_TRIGGERS,
-        cup=ready,
+        cup=dict(
+            radius_mm=ready["radius_mm"],
+            height_mm=ready["height_mm"],
+            layout="practice" if state["lane"] else "center",
+        ),
+        practice_status=state.get("practiceStatus"),
         pill_location=(
             ("teal cup" if measured["hit"] else "see measured result")
             if measured
             else "in motion"
             if state.get("trial")
-            else "between both jaws at A"
+            else "two pills in the cap"
         ),
         displayed_joints_deg=p.get("degrees", state["degrees"]),
-        last_result=measured,
-        prior_run=state.get("lastReplay"),
+        last_result=measured.get("details") if measured else None,
+        prior_run=(state.get("lastReplay") or {}).get("details"),
     )
 
 
@@ -115,7 +124,7 @@ async def ready():
         )
         try:
             data = json.loads(await asyncio.wait_for(p.stdout.readline(), 30))
-            if not data["held"] or data["profile"] != "so101-mujoco":
+            if data["stock"] != 2 or data["profile"] != "so101-mujoco":
                 raise RuntimeError("Start pose not verified")
             yield p, Path(tmp), data
         finally:
@@ -132,14 +141,20 @@ def idle_scene():
     import base64, io
     import numpy as np
     from PIL import Image
-    from flick import Arena, Trial, controller, mj, sweep_camera
+    from flick import Arena, Trial, controller, mj, observer_camera
 
     with controller(Path.cwd(), flight.DEFAULT_HZ, sweep=True) as (work, url, process):
-        a = Arena(work, posture=np.radians(flight.MODES["drop"].rest), drop_only=True)
+        a = Arena(
+            work,
+            posture=np.radians(flight.MODES["drop"].rest),
+            drop_only=True,
+            stocked=True,
+        )
         a.reset()
         geometry = a.check_sweep()
+        camera = observer_camera(a.m)
         with mj.Renderer(a.m, 480, 640) as renderer:
-            renderer.update_scene(a.d, camera=sweep_camera(a.cfg))
+            renderer.update_scene(a.d, camera=camera)
             buf = io.BytesIO()
             Image.fromarray(renderer.render()).save(buf, format="JPEG", quality=92)
         t = Trial(a, work, url, process)
@@ -149,15 +164,22 @@ def idle_scene():
             if (
                 arm.mode.value != "disabled"
                 or max(abs(a.rest[-6:-1] - arm.measured_joints)) > 0.002
-                or not a.pads <= a.contacts()
+                or a.pads.intersection(a.contacts())
+                or any(
+                    np.linalg.norm(
+                        a.d.joint(name + "_pose").qpos[:3] - [x, 0.117, 0.00842]
+                    )
+                    > 0.001
+                    for name, x in [("pill", 0.032), ("spare", 0.064)]
+                )
                 or a.d.qvel.any()
             ):
-                raise RuntimeError("Stationary grasp not confirmed")
+                raise RuntimeError("Two-pill rest not confirmed")
             print(
                 json.dumps(
                     dict(
                         image=base64.b64encode(buf.getvalue()).decode(),
-                        held=True,
+                        stock=2,
                         profile="so101-mujoco",
                         degrees=np.degrees(a.rest[-6:]).round(2).tolist(),
                         sweep=dict(

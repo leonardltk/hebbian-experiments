@@ -119,7 +119,7 @@ def vessel(obj, bottom, top, height, color, mass, cup=False):
         ).attrib.pop("pos")
 
 
-def environment(*, drop_only=False):
+def environment(*, drop_only=False, with_cap=False):
     xml = ET.parse(FIXTURE / "environment.xml")
     ET.SubElement(xml.getroot(), "size", memory="64M")
     world = xml.find("worldbody")
@@ -169,6 +169,25 @@ def environment(*, drop_only=False):
         name="capsule",
         condim="6",
     ).attrib.pop("pos")
+    if with_cap:
+        import copy
+
+        vessel(
+            ET.SubElement(world, "body", name="cap", pos=".048 .117 0"),
+            0.038,
+            0.038,
+            0.010,
+            PURPLE,
+            0.02,
+        )
+        pill.set("pos", vec(0.032, 0.117, 0.009))
+        pill.find("geom").set("fromto", "0 -.0076 0 0 .0076 0")
+        spare = copy.deepcopy(pill)
+        spare.set("name", "spare")
+        spare.set("pos", vec(0.064, 0.117, 0.009))
+        spare.find("freejoint").set("name", "spare_pose")
+        spare.find("geom").set("name", "capsule2")
+        world.append(spare)
     if not drop_only:
         vessel(
             body(world, "cup", 0.251, 0.044, 0.0004),
@@ -248,10 +267,10 @@ def fingers(urdf):
     return path, board
 
 
-def build_scene(configs, settings, *, drop_only=False):
+def build_scene(configs, settings, *, drop_only=False, with_cap=False):
 
     path = Path.cwd() / "tabletop.xml"
-    environment(drop_only=drop_only).write(path)
+    environment(drop_only=drop_only, with_cap=with_cap).write(path)
     previous = scene.simulated_arm_model
     scene.simulated_arm_model = fingers
     configs["arm"].simulation_model.initial_joint_positions_radians = [

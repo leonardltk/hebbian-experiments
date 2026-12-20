@@ -6,6 +6,16 @@ from math import cos, degrees, radians, sin, sqrt
 RATES = (50, 100, 200, 500, 1000)
 DEFAULT_HZ = 200
 CUP_XY = (0.055, 0.20)
+# Practice translates only the free cup. Keep its original 20 cm depth.
+SIDE_MM = 60
+
+
+def cup_at(offset_mm):
+    if type(offset_mm) is not int or offset_mm not in (-SIDE_MM, 0, SIDE_MM):
+        raise ValueError("Choose a valid practice lane")
+    return (CUP_XY[0] + offset_mm / 1000, CUP_XY[1])
+
+
 # Half the previous opening area means sqrt(1/2) on each horizontal axis.
 CUP_WIDTH_SCALE = sqrt(0.5)
 CUP_HEIGHT_SCALE = 0.5

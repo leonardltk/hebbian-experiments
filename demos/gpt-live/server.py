@@ -30,6 +30,8 @@ URL = "http://127.0.0.1:" + PORT
 MODEL = "gpt-6.3-astra"
 import intent
 import sweep
+import secrets
+import pan_review
 
 SWEEP = "--sweep" in sys.argv
 PROMPT, TOOL = (sweep.PROMPT, sweep.TOOL) if SWEEP else (intent.PROMPT, intent.TOOL)
@@ -175,17 +177,50 @@ async def practice(target, percent, speed, limit):
 def sweep_phase():
     preview = state.get("preview")
     if not preview:
-        return "Ready at A"
+        return "Ready at rest"
     drop = (preview.get("trial") or {}).get("drop") or {}
     if not drop:
         return "Simulating"
     return "At B" if drop.get("at_b") else "Sweep stopped"
 
 
-def return_to_a():
+def finish_reset():
+    global viewer_pose
+    viewer_pose = None
     state.pop("preview", None)
-    state["phase"] = "Ready at A"
-    say("event", "At A · Pill held · Teal cup empty")
+    state.update(
+        lane=0,
+        runNumber=1,
+        pillNumber=1,
+        practiceStatus="",
+        settings=flight.select("drop", state["settings"]["hz"]),
+    )
+    state["phase"] = "Ready at rest"
+    say("event", "At rest · Two pills in cap · Teal cup empty")
+
+
+def return_to_a():
+    global trainer
+    if viewer_pose is None:
+        finish_reset()
+        return
+    if training_active():
+        raise ValueError("Motion already active")
+    state.update(phase="Returning to rest", practiceStatus="")
+    trainer = asyncio.create_task(reset_viewer())
+
+
+async def reset_viewer():
+    try:
+        seed = flight.select("drop", state["settings"]["hz"])
+        if await train_flick(seed, reset_only=True):
+            finish_reset()
+        else:
+            state["practiceStatus"] = "Paused"
+    except asyncio.CancelledError:
+        state.update(phase="Stopped", practiceStatus="Stopped")
+        say("event", "Reset stopped")
+        raise
 
 
 async def run_plan(args, spoken=False):
@@ -200,14 +235,14 @@ async def run_plan(args, spoken=False):
             return_to_a()
             return dict(
                 completed=True,
-                finished=[
-                    dict(operation="reset", status="Restored stationary grasp at A")
-                ],
+                finished=[dict(operation="reset", status=state["phase"])],
             )
-        start_training(request)
+        start_training(request, practice=args["action"] == "practice")
         return dict(
             completed=True,
-            finished=[dict(operation="drop", status="Sweep started, outcome pending.")],
+            finished=[
+                dict(operation=args["action"], status="Sweep started, outcome pending.")
+            ],
         )
     try:
         steps = intent.validate(args, world())
@@ -513,30 +548,196 @@ def training_active():
     return trainer is not None and not trainer.done()
 
 
-def start_training(trial=None):
+# The only inputs to pan_review.choose are camera recordings with synchronized
+# encoders. Keep the simulator verification report in a separate object.
+reference = None
+clips = {}
+clip_id = 0
+# Carry the final simulated scene into the next pickup.
+viewer_pose = None
+
+
+def describe_lane(offset):
+    if not offset:
+        return "Center"
+    return f"{abs(offset)} mm {'left' if offset < 0 else 'right'}"
+
+
+def remember(rec, hit):
+    global clip_id
+    clip_id += 1
+    clips[clip_id] = rec
+    state.setdefault("clips", []).append(
+        dict(
+            id=clip_id,
+            n=rec["n"],
+            hit=hit,
+            hz=rec["hz"],
+            pct=rec["trigger_pct"],
+            lane=describe_lane(state["lane"]),
+        )
+    )
+    while len(clips) > pan_review.MAX_HISTORY + 1:
+        clips.pop(next(iter(clips)))
+        state["clips"].pop(0)
+
+
+async def camera_attempt(n, trial, offset, *, second=False):
+    state.update(
+        trial=trial,
+        settings=trial,
+        lane=offset,
+        runNumber=n,
+        phase="Simulating",
+        pillNumber=2 if second else 1,
+    )
+    frames = []
+    prefix = []
+    measured = await train_flick(
+        trial, offset=offset, capture=frames, pickup=prefix, second=second
+    )
+    if not measured:
+        raise pan_review.ReviewError(
+            "The controller did not return a completed recording."
+        )
+    rec = pan_review.record(n, trial["hz"], trial["trigger_pct"], frames)
+    rec["pickup"] = prefix
+    remember(rec, measured["hit"])
+    return rec, measured
+
+
+async def camera_session(trial, practice):
+    global reference
+    hz = trial["hz"]
+    seed = flight.select("drop", hz)
+    try:
+        if not practice:
+            offset = state["lane"]
+            n = state.get("runNumber", 0) + 1 if offset else 1
+            rec, report = await camera_attempt(n, trial, offset)
+            if not offset and trial == seed and report["hit"]:
+                reference = dict(rec, reference=True)
+            return
+        baseline = [reference] if reference and reference["hz"] == hz else []
+        offset = secrets.choice((-flight.SIDE_MM, flight.SIDE_MM))
+        say(
+            "event",
+            f"New cup · {describe_lane(offset)} · Starting at {seed['trigger_pct']:g}%",
+        )
+        recent = []
+        next_trial = seed
+        for attempt in range(1, pan_review.MAX_ATTEMPTS + 1):
+            n = attempt + len(baseline)
+            second = attempt % 2 == 0
+            if attempt > 1:
+                say(
+                    "event",
+                    "Picking up the remaining pill"
+                    if second
+                    else "Two misses · Refilling the cap with two pills",
+                )
+            rec, report = await camera_attempt(n, next_trial, offset, second=second)
+            if report["hit"]:
+                state["practiceStatus"] = f"Hit on run {n} · Training complete"
+                say(
+                    "arm",
+                    f"Run {n} landed in the cup. Training stopped at the first verified hit.",
+                )
+                return
+            if (
+                not report["drop"].get("at_b")
+                or not report["drop"].get("release_ms")
+                or rec["opening_index"] is None
+            ):
+                raise pan_review.ReviewError(
+                    "No completed drop to review. Check the controller report."
+                )
+            if attempt == pan_review.MAX_ATTEMPTS:
+                raise pan_review.ReviewError(
+                    "Practice limit reached. The last drop missed."
+                )
+            recent.append(rec)
+            window = baseline + recent[-(pan_review.MAX_HISTORY - len(baseline)) :]
+            state.update(
+                phase="GPT reviewing",
+                reviewing=True,
+                practiceStatus=f"Run {n} missed · Reviewing {len(rec['selected'])} frames and encoders",
+            )
+            say(
+                "event",
+                f"Run {n} missed · GPT is reviewing the right camera and joint readings",
+            )
+            try:
+                advice = await pan_review.choose(ai, MODEL, window)
+            finally:
+                state["reviewing"] = False
+            state["clips"][-1]["advice"] = advice
+            next_trial = flight.select("drop", hz, advice["trigger_pct"])
+            adjustment = f"{advice['direction'].title()} · {rec['trigger_pct']:g}% → {advice['trigger_pct']:g}%"
+            state["practiceStatus"] = adjustment
+            say(
+                "arm",
+                f"GPT review · {adjustment}\n{advice['observation']}\n{advice['signals']}\n{advice['prediction']}",
+            )
+    except asyncio.CancelledError:
+        state["practiceStatus"] = "Stopped"
+        say("event", "Stopped · No further drop is scheduled")
+        raise
+    except pan_review.ReviewError as exc:
+        state["practiceStatus"] = "Paused"
+        say("event", f"Paused · {exc}")
+    except Exception as exc:
+        print(
+            "Camera review interrupted",
+            type(exc).__name__,
+            getattr(exc, "status_code", None),
+            flush=True,
+        )
+        state["practiceStatus"] = "Paused"
+        say("event", "Review unavailable. Paused without guessing a new release.")
+    finally:
+        state.update(trial=None, reviewing=False, practicing=False, phase=sweep_phase())
+        if not state.get("preview"):
+            state.update(lane=0, runNumber=1, settings=seed)
+
+
+def start_training(trial=None, *, practice=False):
     global trainer
     if training_active():
         raise ValueError("Training already active")
     if SWEEP:
         if not trial or trial["mode"] != "drop" or station.returncode is not None:
             raise ValueError("Only the pan drop is available in this scene")
-        state["settings"] = trial
-        state.pop("preview", None)
+        state.update(practicing=practice, practiceStatus="", reviewing=False)
+        trainer = asyncio.create_task(camera_session(trial, practice))
+        return
     state.update(reviewed=0, trial=trial)
     trainer = asyncio.create_task(train_flick(trial))
 
 
-async def train_flick(trial):
+async def train_flick(
+    trial, *, offset=0, capture=None, reset_only=False, pickup=None, second=False
+):
+    global viewer_pose
+    measured = None
     proc = None
     keep_preview = False
-    if trial:
+    if reset_only:
+        say("event", "Returning to rest · Centering cup")
+    elif SWEEP:
+        say(
+            "event",
+            f"Run {state['runNumber']} · {describe_lane(offset)} · {trial['hz']} Hz · Open at {trial['trigger_pct']:g}%",
+        )
+    elif trial:
         say(
             "event",
             f"{trial['label']} · Native RUA at {trial['hz']} Hz · 2.5 rad/s limit · Simulating from rest",
         )
     else:
         say("event", "Cup 2 · RUA 50 Hz · learning rest tilt and wrist-only release")
-    state.pop("preview", None)
+    if not SWEEP:
+        state.pop("preview", None)
     state.pop("training", None)
     try:
         if SWEEP:
@@ -551,10 +752,18 @@ async def train_flick(trial):
         options = ["--trial", trial["mode"], str(trial["hz"])] if trial else []
         if trial and trial["mode"] == "drop":
             options.append(str(trial["trigger_pct"]))
+            if SWEEP:
+                options.append(str(offset))
         checkpoint.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(
             prefix="flick-", dir="/private/tmp"
         ) as scratch:
+            if SWEEP and viewer_pose is not None:
+                (Path(scratch) / "viewer.json").write_text(
+                    json.dumps(
+                        dict(pose=viewer_pose, reset_only=reset_only, second=second)
+                    )
+                )
             proc = await asyncio.create_subprocess_exec(
                 ROOT / "rua/.venv/bin/python",
                 "-B",
@@ -668,7 +877,29 @@ async def train_flick(trial):
                                 f"Hit on attempt {stats['bestN']} · training stopped. Replaying the saved motion.",
                             )
                     elif "frame" in update:
+                        if SWEEP:
+                            viewer_pose = update.pop("viewer_pose", None)
+                        if pickup is not None and update.get("loading_sensor"):
+                            pickup.append(
+                                dict(
+                                    frame=update["frame"],
+                                    sensor=update["loading_sensor"],
+                                    stage=update["stage"],
+                                )
+                            )
+                            if update["stage"] == "Lift from cap" and (
+                                len(pickup) == 1
+                                or pickup[-2]["stage"] != update["stage"]
+                            ):
+                                say(
+                                    "event",
+                                    "Both jaws in contact · Lifting pill from cap",
+                                )
                         state["preview"] = update
+                        if capture is not None and update.get("sensor") is not None:
+                            capture.append(
+                                dict(frame=update["frame"], sensor=update["sensor"])
+                            )
                     elif "overhead" in update:
                         state["preview"]["overhead"] = update["overhead"]
                     elif "replay" in update:
@@ -696,7 +927,14 @@ async def train_flick(trial):
                             state["preview"]["result"] = measured["headline"]
                             state["preview"]["trial"] = measured
                             keep_preview = True
-                            say("event", measured["details"])
+                            if SWEEP:
+                                say(
+                                    "event",
+                                    measured["headline"]
+                                    + (" · Verified" if measured["hit"] else ""),
+                                )
+                            else:
+                                say("event", measured["details"])
                             continue
                         if result["verification"]:
                             label += (
@@ -709,6 +947,8 @@ async def train_flick(trial):
                         state["preview"]["result"] = label
                 if await proc.wait() != 0:
                     raise RuntimeError("Worker failed")
+                if reset_only:
+                    return True
             finally:
                 state["reviewing"] = False
                 if pending_review is not None:
@@ -721,6 +961,8 @@ async def train_flick(trial):
                         pass
                     await proc.communicate()
     except asyncio.CancelledError:
+        if SWEEP:
+            raise
         say(
             "event",
             "Trial stopped" if trial else "Training stopped · completed attempts saved",
@@ -731,9 +973,10 @@ async def train_flick(trial):
     finally:
         state["trial"] = None
         if SWEEP:
-            state["phase"] = sweep_phase() if keep_preview else "Ready at A"
-        if not keep_preview:
+            state["phase"] = sweep_phase() if keep_preview else "Stopped"
+        if not SWEEP and not keep_preview:
             state.pop("preview", None)
+    return measured
 
 
 async def camera():
@@ -861,7 +1104,19 @@ async def route(path, body):
                 ),
             )
         ).encode()
-    if path in ("/train", "/trial"):
+    if SWEEP and path.startswith("/recording/"):
+        key = path.removeprefix("/recording/")
+        if not key.isdecimal() or int(key) not in clips:
+            raise ValueError("Recording unavailable")
+        return json.dumps(clips[int(key)]).encode()
+    if SWEEP and path == "/practice":
+        if state["busy"] or not state["live"] or training_active():
+            raise ValueError("Arm unavailable")
+        request = json.loads(body)
+        if not isinstance(request, dict) or set(request) != {"hz"}:
+            raise ValueError("Select a rate")
+        start_training(flight.select("drop", request["hz"]), practice=True)
+    elif path in ("/train", "/trial"):
         if state["busy"] or not state["live"] or training_active():
             raise ValueError
         if SWEEP and path != "/trial":
@@ -935,6 +1190,7 @@ class Handler(BaseHTTPRequestHandler):
                         "/reset",
                         "/train",
                         "/trial",
+                        "/practice",
                         "/live",
                     )
                     or self.headers.get("Origin") != "http://" + HOST
@@ -945,7 +1201,11 @@ class Handler(BaseHTTPRequestHandler):
                 if not 0 <= size <= 8192:
                     raise ValueError
                 body = self.rfile.read(size)
-            elif html or self.path == "/state":
+            elif (
+                html
+                or self.path == "/state"
+                or (SWEEP and self.path.startswith("/recording/"))
+            ):
                 body = b""
             else:
                 raise ValueError
@@ -1009,8 +1269,13 @@ async def main():
                     state.update(
                         **ready,
                         live=True,
-                        phase="Ready at A",
-                        pillLocation="gripper",
+                        phase="Ready at rest",
+                        pillLocation="cap",
+                        lane=0,
+                        runNumber=1,
+                        clips=[],
+                        practiceStatus="",
+                        practicing=False,
                         settings=flight.select("drop", flight.DEFAULT_HZ),
                     )
                     threading.Thread(target=server.serve_forever, daemon=True).start()

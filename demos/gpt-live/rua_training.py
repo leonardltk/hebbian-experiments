@@ -128,7 +128,7 @@ def build_job(start, motion, limits):
     return release_job(start, end, motion["release_fraction"], motion["opening"])
 
 
-def trial_job(start, mode, limits, trigger_pct=None):
+def trial_job(start, mode, limits, trigger_pct=None, *, tracked=False):
     spec = flight.MODES[mode]
     if np.shape(start) != (6,) or not np.allclose(
         start[:5], np.radians(spec.rest), atol=0.002
@@ -154,7 +154,19 @@ def trial_job(start, mode, limits, trigger_pct=None):
         if mode != "drop" or not flight.valid_trigger(trigger_pct):
             raise Rejected("Invalid pan opening waypoint")
         fraction = trigger_pct / 100
-    return release_job(start, goal, fraction, spec.opening)
+    job = release_job(start, goal, fraction, spec.opening)
+    if tracked:
+        if mode != "drop":
+            raise Rejected("Tracking is only available for pan drops")
+        # A position-only follow-through point lets the continuous planner
+        # track later jaw waypoints without relaxing feedback or speed limits.
+        follow = start[:5] + (fraction + 0.25) * (goal - start[:5])
+        if not start[0] < follow[0] < goal[0]:
+            raise Rejected("Invalid follow-through")
+        job.steps[0].arms["arm"].waypoints.append(
+            JobWaypoint(at=JobJointsGoal(joints=follow.round(6).tolist()))
+        )
+    return job
 
 
 def release_job(start, end, fraction, opening):

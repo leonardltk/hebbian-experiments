@@ -6,7 +6,19 @@ Start from the prepared hackathon root. The pan studio launches its own private 
 
     hackathon/.venv/bin/python -B experiments/demos/gpt-live/server.py --sweep
 
-Open http://127.0.0.1:18893/ and select **Run drop**. **Reset to A** returns to a stationary two-jaw grasp. The only loose objects are the capsule and the teal cup. GPT chat and voice can start a sweep, change the release waypoint, report the previous result or reset. All motion stays local and simulated. Stop this process before launching the separate transfer scene on the same UI port.
+Open http://127.0.0.1:18893/. The arm starts at rest with two free capsules in the fixed purple cap between its base and the teal cup. **Run drop** does one local pickup and sweep. **Reset to rest** centers the cup and refills the cap. Stop the process before starting the separate transfer scene on the same port.
+
+### Reset & train with a fixed camera
+
+**Reset & train** starts a fresh pair with the cup 6 cm left or right, at 20 cm depth. It uses a centered reference if one has already been recorded at this control rate. A verified hit ends training immediately. After a miss GPT chooses the next timing. The arm returns from B to pick up the other pill while the first stays where it landed. After two misses the simulator clears the spent pills and refills the cap at rest before the next pickup. The cup stays in place throughout the challenge.
+
+Pickup uses calibrated joint targets at 200 Hz in the local MuJoCo plant, with 1 ms physics steps. It checks both pad contacts, lift height and stable grasp at A. At the controller handoff the measured grasp is aligned to the lower pan stop within 0.002 radians. The A-to-B sweep runs through native RUA at the selected rate. Only the sweep is pan-only. **Recordings** shows the pickup and sweep. The GPT timing review receives only samples from the sweep.
+
+The right-side virtual webcam approximates the black clamp stand. Its lens is about 52 cm above the table, looking down 45° with a 61° vertical field of view. Every 30 ms the replay records a frame and the same tick’s pan angle, pan speed, jaw angle and jaw target. **Recordings** lets you replay recent drops at 1×, scrub by frame, or step through time samples with the joint readings. The clip viewer keeps up to six clips in memory. Restarting the server clears them.
+
+On a missed drop, the server submits chronological JPEG samples from the displayed camera with matched readings to GPT. It includes up to five attempts (including the centered reference when available), with more frames around jaw motion. No cup offset, privileged object poses, trajectory trail, contact flags or overhead image enter this review. GPT selects an earlier or later opening waypoint and predicts its effect. A changed practice waypoint includes a second pan-only tracking point 25 percentage points farther along the same continuous sweep. The controller may retime the path. Pan limits, the other arm targets, tracking checks, gravity and contact physics stay the same.
+
+MuJoCo independently checks the result. Practice stops on the first verified hit, after six attempts on the moved target, on a controller stop, or if GPT or the evidence is unavailable. A command to train sends simulation images and signals to OpenAI and incurs API usage. No physical webcam or robot is accessed.
 
 ## Original transfer scene
 
@@ -71,7 +83,7 @@ The fixed simulator mount faces the existing cup when the encoder reads **0°**,
 
 These are simulator measurements. Timing starts when measured pan first exceeds 0.01 rad/s towards B. The opening command is the first increase over the held jaw target by more than 1 microradian. Separation is the first sample after final arm contact. Each run measures these events again. At 200 Hz the encoder settled at +109.914° for the upper-limit goal. At 50 Hz using 41.2% caused RUA to stop because it could not confirm the waypoint in time. The simulator preserves the stop and reports it.
 
-The replay runs at 1× throughout and traces the measured pill path in gold. A hit requires a clean downward release during the sweep, a downward crossing inside the rim, at least 200 ms settled in contact with the upright cup, and the pan stopped within 0.25° of B. A slip, arm recontact or obstruction before rim crossing invalidates the drop. **Stop** cancels the run. In the sweep studio **Reset to A** restores the original stationary scene. Pan drops never enter the wrist-learning or Silver Lane export path.
+The replay runs at 1×. The separate transfer studio uses a gold trajectory trace. Camera practice uses clean frames. A hit requires a clean downward release during the sweep, a downward crossing inside the rim, at least 200 ms settled in contact with the upright cup, and the pan stopped within 0.25° of B. A slip, arm recontact or obstruction before rim crossing invalidates the drop. **Stop** cancels the run. In the sweep studio **Reset to rest** restores two pills in the cap. Pan drops never enter the wrist-learning or Silver Lane export path.
 
 ### Other motions and limits
 

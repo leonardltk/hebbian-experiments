@@ -11,6 +11,7 @@ import asyncio, tempfile
 from collections import deque
 from coach import validate, compact, Rejected, WINDOW
 import recording
+import loading
 import flight as config
 from rua_training import controller, Trial, build_job, trial_job, Job
 from hebbian_rua.client.contract.server_api import JobRunCompleted
@@ -34,6 +35,9 @@ class Arena:
         posture=None,
         physics_hz=1000,
         drop_only=False,
+        offset_mm=0,
+        stocked=False,
+        grasp=None,
     ):
         self.tilt = tilt
         self.start = START.copy()
@@ -55,21 +59,60 @@ class Arena:
             self.cfg,
             tabletop.run.MujocoSettings(timestep_seconds=1 / physics_hz),
             drop_only=drop_only,
+            with_cap=stocked or grasp is not None,
         )
         self.m, self.d = m, d
+        if offset_mm and not drop_only:
+            raise Rejected("Only pan practice can move Cup 2")
+        self.offset_mm = offset_mm
+        self.target_xy = config.cup_at(offset_mm)
+        if offset_mm:
+            # Place the loose cup before the stationary grasp settles. No
+            # object state is written while the controller is running.
+            d.joint("far_cup_pose").qpos[:2] = self.target_xy
         self.pill = m.body("pill").geomadr[0]
         self.pads = {m.geom("arm_" + s + "_pad").id for s in ("fixed", "moving")}
         self.cup = m.body("far_cup").id
-        d.ctrl[:] = d.qpos[-6:] = self.start
-        d.qpos[-1] = 0.022
-        mj.mj_forward(m, d)
-        a, b = [d.geom("arm_" + s + "_pad") for s in ("fixed", "moving")]
+        self.stocked = stocked
+        if stocked:
+            d.ctrl[:] = d.qpos[-6:] = loading.HOME
+            mj.mj_step(m, d, nstep=300)
+            self.rest = d.qpos.copy()
+            self.reset()
+            return
         j = d.joint("pill_pose")
-        j.qpos[:3] = (a.xpos + b.xpos) / 2
-        rot = a.xmat.reshape(3, 3) @ d.geom(self.pill).xmat.reshape(3, 3).T
-        mj.mju_mat2Quat(j.qpos[3:], rot.flatten())
-        mj.mj_step(m, d, nstep=round(0.9 / m.opt.timestep))
-        self.rest = d.qpos.copy()
+        if grasp is not None:
+            self.start[-1] = loading.PINCH
+            d.qpos[:] = grasp
+            # Align the stationary controller encoder to its exact lower stop.
+            # Transform the whole grasp together, without centering the pill.
+            old = d.qpos[-6]
+            angle = old - self.start[0]
+            if abs(angle) > 0.002:
+                raise Rejected("Pickup did not reach A")
+            origin = [config.PAN_AXIS_X, 0]
+            c, s = math.cos(angle), math.sin(angle)
+            j.qpos[:2] = origin + np.array([[c, -s], [s, c]]) @ (j.qpos[:2] - origin)
+            mj.mju_mulQuat(
+                j.qpos[3:],
+                np.array([math.cos(angle / 2), 0, 0, math.sin(angle / 2)]),
+                j.qpos[3:].copy(),
+            )
+            d.qpos[-6] = self.start[0]
+            d.ctrl[:] = self.start
+            mj.mj_forward(m, d)
+            self.rest = d.qpos.copy()
+        else:
+            d.ctrl[:] = d.qpos[-6:] = self.start
+            d.qpos[-1] = 0.022
+            mj.mj_forward(m, d)
+            a, b = [d.geom("arm_" + s + "_pad") for s in ("fixed", "moving")]
+            j = d.joint("pill_pose")
+            j.qpos[:3] = (a.xpos + b.xpos) / 2
+            rot = a.xmat.reshape(3, 3) @ d.geom(self.pill).xmat.reshape(3, 3).T
+            mj.mju_mat2Quat(j.qpos[3:], rot.flatten())
+            mj.mj_step(m, d, nstep=round(0.9 / m.opt.timestep))
+            self.rest = d.qpos.copy()
         if drop_only:
             # MuJoCo soft constraints can settle nanoradians outside a stop.
             # Initialize the static scene at the actual legal encoder value.
@@ -98,20 +141,24 @@ class Arena:
     def check_sweep(self):
         """Verify the real two-pad tool centre at the middle of the pan arc."""
         m = self.m
-        if m.nq != 20 or any(
-            mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, n) >= 0 for n in ("cup", "cap")
+        if m.nq not in (20, 27) or any(
+            mj.mj_name2id(m, mj.mjtObj.mjOBJ_BODY, n) >= 0 for n in ("cup",)
         ):
-            raise Rejected("Expected only the pill, teal cup and arm")
+            raise Rejected("Unexpected sweep fixture")
         probe = mj.MjData(m)
         probe.qpos[:] = self.rest
-        probe.qpos[-6] += config.MODES["drop"].travel[0] / 2
+        probe.qpos[-6:] = np.r_[0.0, self.start[1:5], 0.02041]
         mj.mj_forward(m, probe)
         mid = (probe.geom("arm_fixed_pad").xpos + probe.geom("arm_moving_pad").xpos) / 2
         cup = probe.joint("far_cup_pose").qpos[:3]
         gap = math.dist(mid[:2], cup[:2])
-        if gap > 0.0001 or math.dist(cup[:2], config.CUP_XY) > 0.0001:
-            raise Rejected("Cup must be under the midpoint of the pan arc")
+        if (
+            math.dist(mid[:2], config.CUP_XY) > 0.0001
+            or math.dist(cup[:2], self.target_xy) > 0.0001
+        ):
+            raise Rejected("Gripper midpoint or cup outside the selected layout")
         return dict(
+            lane_mm=self.offset_mm,
             midpoint_xyz=mid.tolist(),
             cup_xyz=cup.tolist(),
             offset_mm=round(gap * 1000, 5),
@@ -126,8 +173,10 @@ class Arena:
         m, d = self.m, self.d
         mj.mj_resetData(m, d)
         d.qpos[:] = self.rest
-        d.ctrl[:] = self.start
+        d.ctrl[:] = loading.HOME if self.stocked else self.start
         mj.mj_forward(m, d)
+        if self.stocked:
+            return
         if not self.pads <= self.contacts() or d.qvel.any():
             raise Rejected(
                 f"Missing stationary two-pad contact at {self.tilt:g}°. Revise the tilt."
@@ -617,9 +666,11 @@ async def run_trial(choice, queue, parent):
             posture=np.radians(spec.rest),
             physics_hz=1000,
             drop_only=mode == "drop",
+            offset_mm=choice.get("offset_mm", 0),
+            grasp=choice.get("grasp"),
         )
         if not np.allclose(
-            arena.d.joint("far_cup_pose").qpos[:2], config.CUP_XY, atol=0.0001
+            arena.d.joint("far_cup_pose").qpos[:2], arena.target_xy, atol=0.0001
         ):
             raise Rejected("Unexpected Cup 2 position")
         if mode == "drop":
@@ -629,6 +680,7 @@ async def run_trial(choice, queue, parent):
             mode,
             arena.m.actuator_ctrlrange[:5],
             choice.get("trigger_pct"),
+            tracked=choice.get("tracked", False),
         )
         queue.put(("pose", arena.rest.copy(), None))
         t = Trial(arena, work, url, process)
@@ -654,7 +706,20 @@ async def run_trial(choice, queue, parent):
                 result["stop_reason"] = "RUA stopped before confirming the jaw waypoint"
         measure_drop(arena, samples, result)
     result.update(mode=mode, hz=hz, physics_hz=1000)
-    # Trial results never enter the GPT checkpoint or the review export path.
+    if "offset_mm" in choice:
+        # The reviewer gets only camera images and encoder/control readings.
+        # Match these to actual frame times, without sampling by pill events.
+        result["encoders"] = {
+            round(1000 * t): [
+                round(1000 * t),
+                round(math.degrees(q[-6]), 3),
+                round(float(v[-6]), 4),
+                round(math.degrees(q[-1]), 3),
+                round(math.degrees(ctrl[-1]), 3),
+            ]
+            for t, q, v, _, _, ctrl in samples
+        }
+    # Trial results never enter the wrist checkpoint or the review export path.
     queue.put((dict(n=1, hit=result["hit"]), result, frames, None, None))
 
 
@@ -662,6 +727,16 @@ def sweep_camera(cfg):
     cam = tabletop.overview(cfg)
     cam.lookat[:] = [0.044, 0.018, 0.16]
     cam.distance, cam.azimuth, cam.elevation = 0.66, 60, -68
+    return cam
+
+
+def observer_camera(model):
+    # Approximate the external webcam on the right-hand table clamp.
+    # One fixed, unmirrored lens for playback and visual feedback.
+    model.vis.global_.fovy = 61
+    cam = mj.MjvCamera()
+    cam.lookat[:] = [0.04, 0.069, 0.135]
+    cam.distance, cam.azimuth, cam.elevation = 0.55, 195, -45
     return cam
 
 
@@ -674,19 +749,33 @@ def main():
     parent = os.getppid()
     choice = None
     if len(sys.argv) != 3:
-        if len(sys.argv) not in (6, 7) or sys.argv[3] != "--trial":
+        if len(sys.argv) not in (6, 7, 8) or sys.argv[3] != "--trial":
             raise ValueError("Use --trial with a listed motion and frequency")
         choice = config.select(
             sys.argv[4],
             int(sys.argv[5]),
-            float(sys.argv[6]) if len(sys.argv) == 7 else None,
+            float(sys.argv[6]) if len(sys.argv) >= 7 else None,
         )
     dropping = choice is not None and choice["mode"] == "drop"
+    observing = len(sys.argv) == 8
+    if observing:
+        if not dropping:
+            raise ValueError("Expected pan camera mode")
+        offset = int(sys.argv[7])
+        config.cup_at(offset)
+        choice.update(
+            offset_mm=offset,
+            tracked=bool(
+                offset and choice["trigger_pct"] != config.DROP_TRIGGERS[choice["hz"]]
+            ),
+        )
     playback = (
         Arena(
             folder,
             posture=np.radians(config.MODES[choice["mode"]].rest),
             drop_only=dropping,
+            offset_mm=choice.get("offset_mm", 0),
+            stocked=observing,
             physics_hz=1000,
         )
         if choice
@@ -696,6 +785,8 @@ def main():
         playback.check_sweep()
     m, d = playback.m, mj.MjData(playback.m)
     cam = sweep_camera(playback.cfg) if dropping else tabletop.overview(playback.cfg)
+    if observing:
+        cam = observer_camera(m)
     if not dropping:
         cam.lookat[:] = [0.084, 0.096, 0.20]
         cam.distance, cam.azimuth, cam.elevation = 0.825, 216, -26
@@ -720,15 +811,20 @@ def main():
 
     with mj.Renderer(m, 480, 640) as renderer:
 
+        def camera_jpeg(quality):
+            rgb = renderer.render()
+            buf = io.BytesIO()
+            Image.fromarray(rgb).save(buf, format="JPEG", quality=quality)
+            return base64.b64encode(buf.getvalue()).decode()
+
         def show_rest(q, tilt):
             d.qpos[:] = q
             d.mocap_pos[:] = [0, 0, -1]
             mj.mj_forward(m, d)
             renderer.update_scene(d, camera=cam)
-            buf = io.BytesIO()
-            Image.fromarray(renderer.render()).save(buf, format="JPEG", quality=90)
             send(
-                frame=base64.b64encode(buf.getvalue()).decode(),
+                frame=camera_jpeg(90),
+                viewer_pose=q.tolist() if observing else None,
                 attempt=None,
                 stage=(
                     f"A · {config.PAN_A:.2f}° · Pill held between jaws"
@@ -743,8 +839,58 @@ def main():
             )
 
         ready = (playback.rest.copy(), playback.tilt)
-        show_rest(*ready)
-        Thread(target=train, daemon=True).start()
+        snapshot = Path("viewer.json")
+        previous = (
+            json.loads(snapshot.read_text())
+            if observing and snapshot.is_file()
+            else None
+        )
+        reset_only = previous and previous["reset_only"]
+        setup = []
+        if observing:
+            second = bool(previous and previous.get("second"))
+            try:
+                setup = loading.prepare(
+                    playback,
+                    mj,
+                    previous["pose"] if previous else None,
+                    reset_only,
+                    second,
+                )
+            except ValueError as error:
+                send(paused=str(error))
+                return
+            if not reset_only:
+                choice["grasp"] = playback.d.qpos.copy()
+        if not reset_only:
+            Thread(target=train, daemon=True).start()
+        start = time.monotonic()
+        for idx, (label, q, speed, jaw_target) in enumerate(setup):
+            d.qpos[:] = q
+            d.mocap_pos[:] = [0, 0, -1]
+            mj.mj_forward(m, d)
+            renderer.update_scene(d, camera=cam)
+            jpeg = camera_jpeg(90)
+            time.sleep(max(0, start + idx * 0.03 - time.monotonic()))
+            send(
+                frame=jpeg,
+                viewer_pose=q.tolist(),
+                attempt=None,
+                returning=True,
+                stage=label,
+                loading_sensor=[
+                    (idx - len(setup)) * 30,
+                    round(math.degrees(q[-6]), 3),
+                    round(speed, 4),
+                    round(math.degrees(q[-1]), 3),
+                    round(math.degrees(jaw_target), 3),
+                ],
+                degrees=np.degrees(q[-6:]).round(1).tolist(),
+            )
+        if reset_only:
+            return
+        if not observing:
+            show_rest(*ready)
         while (packet := queue.get()) is not None:
             if isinstance(packet, dict):
                 if "consult" in packet:
@@ -777,6 +923,7 @@ def main():
             start = time.monotonic()
             release = result["clear_s"] or 0.0
             drop = result.get("drop", {})
+            encoders = result.pop("encoders", {})
             for idx, (t, q, trace) in enumerate(frames):
                 if rate > 1 and idx % 10 and idx != len(frames) - 1:
                     continue
@@ -784,12 +931,11 @@ def main():
                     continue
                 d.qpos[:] = q
                 d.mocap_pos[:] = [0, 0, -1]
-                for i, pt in enumerate(trace[-26:]):
+                for i, pt in enumerate([] if observing else trace[-26:]):
                     d.mocap_pos[i] = pt
                 mj.mj_forward(m, d)
                 renderer.update_scene(d, camera=cam)
-                buf = io.BytesIO()
-                Image.fromarray(renderer.render()).save(buf, format="JPEG", quality=84)
+                image = camera_jpeg(90 if observing else 84)
                 time.sleep(max(0, start + t / rate - time.monotonic()))
                 if dropping:
                     ms = round(1000 * (t - drop.get("start_s", t)))
@@ -817,12 +963,14 @@ def main():
                 else:
                     stage = "Jaw opening" if not release or t < release else "Released"
                 send(
-                    frame=base64.b64encode(buf.getvalue()).decode(),
+                    frame=image,
+                    viewer_pose=q.tolist() if observing else None,
+                    sensor=encoders.get(round(t * 1000)),
                     attempt=sample["n"],
                     stage=f"{rate}× · " + stage,
                     degrees=np.degrees(q[-6:]).round(1).tolist(),
                 )
-            if result["hit"]:
+            if result["hit"] and not observing:
                 overhead = mj.MjvCamera()
                 overhead.azimuth, overhead.elevation = 180, -89.95
                 overhead.distance = 0.174
