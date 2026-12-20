@@ -23,40 +23,10 @@ from connection import fresh_state, require_simulator
 HOST = "127.0.0.1:18893"
 URL = "http://127.0.0.1:18892"
 MODEL = "gpt-6.3-astra"
-ACTIONS = [
-    "wave",
-    "nod",
-    "center",
-    "pan",
-    "lift",
-    "elbow",
-    "bend",
-    "roll",
-    "grip",
-    "observe",
-    "transfer_pill",
-]
-TOOL = dict(
-    type="function",
-    name="simulate",
-    strict=True,
-    description="transfer_pill picks the pill out of the purple cap and drops it in the cup with measured verification. Wave or nod once, center in greeting pose, observe, set grip 0 closed to 100 open, or adjust one joint by signed degrees (-35 to 35). Positive pan goes left on screen. Speed 1 slow, 2 normal, 3 fast.",
-    parameters=dict(
-        type="object",
-        additionalProperties=False,
-        required=["action", "amount", "speed", "ack"],
-        properties=dict(
-            action=dict(type="string", enum=ACTIONS),
-            amount=dict(type="integer"),
-            speed=dict(type="integer", enum=[1, 2, 3]),
-            ack=dict(
-                type="string",
-                description="Short first-person acknowledgment in future tense.",
-            ),
-        ),
-    ),
-)
-PROMPT = """You operate only the SO-101 MuJoCo simulator. Use simulate for commands and fresh observations. For requests to move the pill from the cap into the cup, use simulate action transfer_pill once with amount 0 and speed 2. This performs the entire pickup, carry and drop with contact checks. Do not substitute single-joint motions or repeat a failed transfer. If only asked to pick up, clarify whether to drop it in the cup. No vision. Never claim motion without a completed tool. Respect the requested count, do not repeat successes. At most six calls. For unsupported actions explain limits. Finish with a brief natural report grounded in measured results. Joint order pan lift elbow bend roll (degrees)."""
+import intent
+
+PROMPT, TOOL = intent.PROMPT, intent.TOOL
+ACTIONS = ["wave", "nod", "center", *intent.JOINTS, "grip", "observe"]
 state = dict(messages=[], busy=False, phase="Connecting", live=False)
 history = []
 task = None
@@ -132,11 +102,118 @@ def plan(action, amount, speed, q):
     ]
 
 
-async def execute(action, amount, speed, ack):
+recent = []
+
+
+def world():
+    _, s = transfer.telemetry(launcher)
+    return dict(
+        phase=state["phase"],
+        live=state["live"],
+        pill_location=transfer.location(s),
+        objects={
+            "cap": "purple shallow lid",
+            "cup": "tall burgundy drinking vessel",
+            "pill": "brown capsule",
+        }
+        if s
+        else {},
+        positions_mm={
+            name: [round(x * 1000, 1) for x in s[name]]
+            for name in ("pill", "cup", "cap")
+        }
+        if s
+        else {},
+        joint_order=intent.JOINTS,
+        degrees=state.get("degrees"),
+        grip=state.get("grip"),
+        recent_actions=recent[-8:],
+    )
+
+
+async def run_plan(args, spoken=False):
+    try:
+        steps = intent.validate(args, world())
+    except ValueError as error:
+        return dict(completed=False, reason=str(error), finished=[])
+    if args["ack"] and not spoken:
+        say("arm", args["ack"][:180])
+    done = []
+    for index, item in enumerate(steps, 1):
+        op, t, v, speed = (item[k] for k in intent.FIELDS)
+        a = await check()
+        snapshot = world()
+        snapshot.update(read(a))
+        start = snapshot["pill_location"]
+        state["phase"] = f"Step {index}/{len(steps)} · {op} {t}"
+        try:
+            intent.validate(dict(ack="", steps=[item]), snapshot)
+            if op in ("hold", "place"):
+                result = await transfer.transfer(
+                    sys.modules[__name__], "", "gripper" if op == "hold" else t
+                )
+            elif op == "toss":
+                result = await transfer.toss(sys.modules[__name__], t, v, speed)
+            elif op == "pause":
+                await asyncio.sleep(v)
+                result = dict(completed=True)
+            elif op == "inspect":
+                result = dict(completed=True)
+            else:
+                action = {
+                    "gesture": t,
+                    "opening": "grip",
+                    "adjust": t,
+                    "angle": "angle",
+                    "hover": "hover",
+                }[op]
+                result = await execute(action, v, speed, "", t)
+        except ValueError as e:
+            result = dict(completed=False, reason=str(e) or "Invalid motion")
+        if not result.get("completed"):
+            return dict(
+                completed=False,
+                finished=done,
+                failed_step=index,
+                reason=result.get("reason", "Interrupted"),
+                scene=world(),
+            )
+        end = world()
+        end.update(read(await check()))
+        record = dict(
+            **item,
+            before=start,
+            after=end["pill_location"],
+            degrees_before=snapshot["degrees"],
+            degrees_after=end["degrees"],
+            grip_before=snapshot["grip"],
+            grip_after=end["grip"],
+        )
+        if op == "toss":
+            record.update(result)
+        done.append(record)
+        if op not in ("inspect", "pause"):
+            recent.append(record)
+            del recent[:-8]
+    return dict(completed=True, finished=done, scene=end)
+
+
+async def execute(action, amount, speed, ack, target=None):
     a = await check()
-    if action == "transfer_pill":
-        return await transfer.transfer(sys.modules[__name__], ack)
-    steps = plan(action, amount, speed, a.measured_joints)
+    if action in ("angle", "hover"):
+        if action == "hover":
+            q = transfer.CARRY if target == "cup" else transfer.CAP_HIGH
+        else:
+            q = list(a.measured_joints)
+            q[intent.JOINTS.index(target)] = amount / 57.29578
+        steps = [
+            JobMove(
+                goal=JobJointsGoal(joints=q),
+                max_joint_speed=[0.55, 1.0, 1.45][speed - 1],
+            )
+        ]
+    else:
+        steps = plan(action, amount, speed, a.measured_joints)
     if ack:
         say("arm", ack[:180])
     samples = [read(a)]
@@ -165,7 +242,7 @@ async def execute(action, amount, speed, ack):
     return dict(
         completed=True,
         measurements=samples,
-        pill_verified_in_cup=bool(state.get("cupView")),
+        pill_location=transfer.location(transfer.telemetry(launcher)[1]),
     )
 
 
@@ -177,16 +254,16 @@ async def chat(text):
     global history
     messages = history + [dict(role="user", content=text)]
     try:
-        async with asyncio.timeout(150):
-            for i in range(7):
+        async with asyncio.timeout(300):
+            for i in range(2):
                 state["phase"] = (
                     "GPT is thinking" if not i else "GPT is reviewing feedback"
                 )
                 r = await ai.responses.create(
                     model=MODEL,
                     input=messages,
-                    instructions=PROMPT,
-                    tools=[TOOL] if i < 6 else [],
+                    instructions=PROMPT + " Current world: " + json.dumps(world()),
+                    tools=[TOOL] if i == 0 else [],
                     parallel_tool_calls=False,
                     store=False,
                 )
@@ -210,7 +287,7 @@ async def chat(text):
                 if call.name != "simulate":
                     raise ValueError
                 try:
-                    result = await execute(**json.loads(call.arguments))
+                    result = await run_plan(json.loads(call.arguments))
                 except ValueError:
                     result = {"error": "Outside allowed range. No motion confirmed."}
                 messages.append(
@@ -246,13 +323,7 @@ async def chat(text):
 async def voice_action(name, args):
     global task
     if name == "status":
-        return dict(
-            phase=state["phase"],
-            pill_verified_in_cup=bool(state.get("cupView")),
-            live=state["live"],
-            degrees=state.get("degrees"),
-            grip=state.get("grip"),
-        )
+        return world()
     if name == "stop":
         if not state["busy"]:
             return dict(idle=True)
@@ -260,22 +331,15 @@ async def voice_action(name, args):
         await route("/stop", b"")
         await asyncio.gather(active, return_exceptions=True)
         return dict(result=state["messages"][-1][1])
-    if (
-        name != "simulate"
-        or not isinstance(args, dict)
-        or set(args) != {"action", "amount", "speed", "ack"}
-        or not isinstance(args["ack"], str)
-    ):
+    if name != "simulate":
         raise ValueError
     if state["busy"] or not state["live"]:
         return dict(error="Busy or camera offline. Do not retry.")
-    if args["action"] == "observe":
-        return await voice_action("status", {})
     state.update(busy=True, phase="Voice command")
     task = asyncio.current_task()
     try:
-        async with asyncio.timeout(100):
-            return await execute(**{**args, "ack": ""})
+        async with asyncio.timeout(300):
+            return await run_plan(args, spoken=True)
     except (Exception, asyncio.CancelledError) as exc:
         try:
             confirmed = (
@@ -303,6 +367,7 @@ async def camera():
                     a = (await view.state()).arms[0]
                     frame = (await view.camera_jpeg("sim_overview")).jpeg
                     folder, objects = transfer.telemetry(launcher)
+                    state["pillLocation"] = transfer.location(objects)
                     state["cupView"] = None
                     if transfer.inside(objects) and (folder / "cup.jpg").is_file():
                         state["cupView"] = base64.b64encode(

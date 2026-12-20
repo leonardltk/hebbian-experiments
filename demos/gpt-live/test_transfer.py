@@ -1,5 +1,5 @@
 import unittest
-from transfer import inside, aligned, cup_ready
+from transfer import inside, aligned, cup_ready, location, backwards
 
 
 class PillTests(unittest.TestCase):
@@ -15,6 +15,28 @@ class PillTests(unittest.TestCase):
         self.assertFalse(aligned(dict(scene, axis=[0, 1, 0])))
         self.assertFalse(aligned(dict(scene, pill=[0.251, -0.092, 0.0084])))
         self.assertFalse(cup_ready(dict(scene, upright=0.8)))
+
+    def test_direction_and_pose(self):
+        s = dict(
+            held=False,
+            cup_contact=True,
+            upright=1.0,
+            cup=[0.251, 0.044, 0],
+            cap=[0.245, -0.094, 0],
+            pill=[0.2624, 0.045, 0.0086],
+            axis=[0.2534, -0.9673, 0],
+        )
+        self.assertEqual(location(s), "cup")
+        path = dict(backwards(s))
+        self.assertLess(path["Pinch"], path["Release"])
+        self.assertIsNone(backwards(dict(s, axis=[1, 0, 0])))
+        self.assertIsNone(backwards(dict(s, pill=[0.251, 0.044, 0.009])))
+        self.assertEqual(location(dict(s, held=True)), "gripper")
+        self.assertEqual(location(dict(s, cup_contact=False)), "unconfirmed")
+        self.assertEqual(
+            location(dict(s, cup_contact=False, pill=[0.2467, -0.0967, 0.0084])), "cap"
+        )
+        self.assertEqual(location(None), "unknown")
 
     def test_verify(self):
         scene = dict(

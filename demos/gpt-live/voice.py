@@ -13,8 +13,12 @@ from websockets.asyncio.server import serve
 from websockets.exceptions import ConnectionClosed
 
 MODEL = "gpt-realtime-2.1"
-PROMPT = """You are the simulated SO-101 arm. Speak naturally and briefly in the user's language.
-You can talk while moving. On a clear motion request briefly announce the action aloud then call simulate. Never move on background speech or unclear requests. Use amount 0 for gestures. Call status for current progress, including during motion. Call stop immediately on requests to stop motion. Never repeat or retry interrupted or busy actions. Wait for measured completion before claiming success. After completion give a short spoken result. For requests to move the pill from the cap into the cup, use simulate action transfer_pill once with amount 0 and speed 2. This performs the entire pickup, carry and drop with contact checks. Do not substitute single-joint motions or repeat a failed transfer. If only asked to pick up, clarify whether to drop it in the cup. No camera access. Joint order pan lift elbow bend roll in degrees."""
+import intent
+
+PROMPT = (
+    intent.PROMPT
+    + """ Speak briefly. Announce a clear request aloud before acting. Use status for progress while moving. Use stop immediately to halt. Don't start another plan until the user asks."""
+)
 
 
 def config(tool):
@@ -80,13 +84,21 @@ async def bridge(browser, app):
             transcribing = set()
             speaking = responding = follow = False
             calls = 0
+            planned = False
 
             async def respond():
                 nonlocal responding, follow
                 if follow and not responding and not speaking and not transcribing:
                     responding = True
                     follow = False
-                    await send("response.create")
+                    await send(
+                        "response.create",
+                        response=dict(
+                            instructions=PROMPT
+                            + " Current world: "
+                            + json.dumps(app.world())
+                        ),
+                    )
 
             async def tool(item):
                 nonlocal follow
@@ -113,7 +125,7 @@ async def bridge(browser, app):
                 await respond()
 
             async def receive():
-                nonlocal speaking, responding, follow, calls
+                nonlocal speaking, responding, follow, calls, planned
                 async for raw in ws:
                     event = json.loads(raw)
                     kind = event["type"]
@@ -155,6 +167,7 @@ async def bridge(browser, app):
                                 await notice("Listening")
                         else:
                             calls = 0
+                            planned = False
                             app.say("you", text)
                             await notice("Thinking")
                             if responding:
@@ -176,6 +189,11 @@ async def bridge(browser, app):
                                 if calls > 6 and item["name"] != "stop":
                                     await notice("Voice action limit reached")
                                     return
+                                if item["name"] == "simulate":
+                                    if planned:
+                                        await notice("Voice plan already processed")
+                                        return
+                                    planned = True
                                 job = asyncio.create_task(tool(item))
                                 pending.add(job)
                                 job.add_done_callback(pending.discard)

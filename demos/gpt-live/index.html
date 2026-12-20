@@ -40,8 +40,8 @@ p{margin:9px 0}
 <aside><nav><h2>GPT Live</h2><small id="voiceStatus" role="status">Mic off</small><button id="talk">Start voice</button></nav>
 <div id="chat" role="log"></div>
 <section><div class="row"><span id="phase">Connecting…</span><button id="stop" disabled>■ &nbsp;Stop</button></div>
-<div class="row" id="ideas"><button>Wave hello</button><button>Move pill to cup</button><button>Open gripper</button></div>
-<form><input id="command" aria-label="Command" maxlength="1200" placeholder="Tell the arm what to do…" autocomplete="off" required><button id="send" aria-label="Send" disabled>↑</button></form></section>
+<div class="row" id="ideas"><button>Wave hello</button><button id="movePill">Move pill to cup</button><button>Open gripper</button></div>
+<form><input id="command" aria-label="Command" maxlength="1200" placeholder="Describe a goal or ask a question…" autocomplete="off" required><button id="send" aria-label="Send" disabled>↑</button></form></section>
 </aside></main><p>Local simulation · Commands, joint feedback and live voice audio go to OpenAI. Voice is AI-generated. Camera images stay on this Mac.</p>
 <script>
 const $=id=>document.getElementById(id)
@@ -59,13 +59,14 @@ async function poll(){
  const s=await (await fetch('/state',{signal:AbortSignal.timeout(4000)})).json()
  $('live').textContent=s.live?'LIVE':'Camera offline';$('live').className=s.live?'on':''
  if(s.image)$('feed').src='data:image/jpeg;base64,'+s.image
+ if(!s.busy)$('movePill').textContent=s.pillLocation==='cup'?'Return pill to cap':'Move pill to cup'
  $('inset').hidden=!s.cupView||!s.live
  if(s.cupView)$('cup').src='data:image/jpeg;base64,'+s.cupView
  if(s.degrees)[...s.degrees,s.grip].forEach((v,i)=>metrics[i].textContent=i===5?(v<0?'Closed':v>100?'Open':v+'%'):v+'°')
  $('phase').textContent=s.phase;buttons(s.busy||!s.live);$('stop').disabled=!s.busy
  if(JSON.stringify(s.messages)!==last){
  last=JSON.stringify(s.messages);const chat=$('chat');chat.replaceChildren()
- for(const [role,text] of [['arm','What should I do? Try a wave, a nod, or a small turn.'],...s.messages]){
+ for(const [role,text] of [['arm','What would you like me to do? Describe the result you want, or ask about the scene.'],...s.messages]){
  const el=document.createElement('div');el.className=role;el.textContent=text;chat.append(el)
  }
  chat.scrollTop=chat.scrollHeight
